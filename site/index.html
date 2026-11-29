@@ -1,27 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Ireland 1912–1923: the revolutionary decade</title><meta name="description" content="An index to Ireland's revolutionary decade: every event, person and place from the Home Rule crisis to the end of the Civil War, each linked to its sources."><link rel="stylesheet" href="ih.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Ireland: a history, indexed</title><meta name="description" content="The history of Ireland in ten eras, from Newgrange to the Good Friday Agreement: every event, person and place, each linked to the archive that holds the evidence."><link rel="stylesheet" href="ih.css"></head><body>
+<div class="hero"><img src="img/clonmacnoise.jpg" alt="High cross and ruined churches at Clonmacnoise, County Offaly" width="960" height="640" fetchpriority="high"><span class="cap">Clonmacnoise, County Offaly</span>
+<div class="in"><div><span class="kick">From Newgrange to the Good Friday Agreement</span><h1>The history of Ireland</h1></div><p>Every event, person and place, each linked to the archive that holds the evidence.</p></div></div>
 <main id="main">
-<p class="label">1912 to 1923</p>
-<h1>Ireland's revolutionary decade</h1>
-<p class="lede">From the third Home Rule Bill to the end of the Civil War: events, people and places on one timeline and one map, each linked to the archives that hold the evidence.</p>
-<div class="grid g4" id="stats" aria-live="polite"></div>
-<h2>On this day</h2><div class="card"><ul class="tl" id="otd"><li>Loading…</li></ul></div>
-<h2>The decade in nine parts</h2><div class="grid g3" id="chapters"></div>
-<h2>Year by year</h2><div class="filters" id="years"></div>
-<h2>Turning points</h2><div class="card"><ul class="tl" id="anchors"></ul><p><a href="timeline/">Full timeline</a></p></div>
+<h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px">Ten eras <span class="label" style="margin:0;color:var(--ink)">One open · nine to come</span></h2>
+<div class="eras" id="eras"></div>
+<h2>On this day</h2><div class="card" id="otdcard" style="border-left:12px solid var(--mark)"><ul class="tl" id="otd"><li>Loading…</li></ul></div>
+<p class="credit"><a href="about/#credits">Image credits</a></p>
 </main>
 <script src="ih.js"></script><script>
 IH.shell('');
-Promise.all([IH.json('events'),IH.json('people'),IH.json('chapters'),IH.json('sources')]).then(function(r){
-  var ev=r[0],pp=r[1],ch=r[2],src=r[3],E=IH.esc;
-  var places=ev.filter(function(e){return e.lat!=null}).length, ns=src.reduce(function(a,g){return a+g.items.length},0);
-  document.getElementById('stats').innerHTML=[[ev.length,'events','timeline/'],[pp.length,'people','people/'],[places,'mapped places','map/'],[ns,'source collections','sources/']].map(function(s){return '<a class="card stat chap" href="'+s[2]+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></a>'}).join('');
+IH.json('eras').then(function(d){
+  var E=IH.esc,dark=function(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+  function draw(){
+    document.getElementById('eras').innerHTML=d.eras.map(function(e){
+      var pics=e.img.map(function(i){return '<img loading="lazy" src="img/'+E(i.f)+'-s.jpg" alt="'+E(i.cap)+'" style="object-position:'+E(e.pos)+'">'}).join('');
+      var cap=e.img.map(function(i){return i.cap}).join(' and ');
+      var inner='<span class="pic">'+pics+'</span><span class="txt"><span class="yrs">'+E(e.yrs)+'</span><b>'+E(e.t)+'</b><span class="cap">'+E(cap)+'</span><span class="st">'+(e.open?'Open':'To come')+'</span></span>';
+      var st=' style="--era:'+(dark()?e.cd:e.c)+'"';
+      return e.open?'<a class="era" href="'+E(e.id)+'/"'+st+'>'+inner+'</a>':'<div class="era"'+st+'>'+inner+'</div>';
+    }).join('');
+  }
+  draw();document.getElementById('ihTheme').addEventListener('click',draw);
+});
+IH.json('events').then(function(ev){
   var now=new Date(),md=('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
   var otd=ev.filter(function(e){return e.d.length===10&&e.d.slice(5)===md});
   if(!otd.length){var mo=md.slice(0,2);otd=ev.filter(function(e){return e.d.length>=7&&e.d.slice(5,7)===mo&&e.a}).slice(0,5);}
   document.getElementById('otd').innerHTML=otd.length?otd.map(function(e){return IH.evRow(e,true)}).join(''):'<li>Nothing recorded for today.</li>';
-  document.getElementById('chapters').innerHTML=ch.map(function(c){return '<a class="card chap" href="timeline/?part='+c.id+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
-  var ys='';for(var y=1912;y<=1923;y++)ys+='<a href="timeline/?year='+y+'"><button type="button" tabindex="-1">'+y+'</button></a>';
-  document.getElementById('years').innerHTML=ys;
-  document.getElementById('anchors').innerHTML=ev.filter(function(e){return e.a}).map(function(e){return IH.evRow(e,true)}).join('');
 }).catch(function(e){document.getElementById('otd').innerHTML='<li>Could not load the data ('+IH.esc(e.message)+').</li>'});
 </script></body></html>

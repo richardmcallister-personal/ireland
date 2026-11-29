@@ -12,6 +12,14 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
 - Checked at 1280 light and 390 dark: no errors, no overflow. Wikipedia leads and portraits could not be seen from the
   build container (Wikimedia blocks it); check them in a real browser after the first deploy.
 
+- 29 Nov (live): redesign to the whole-history shell. Home is now the ten-era page (hero: Clonmacnoise; cards with
+  images); 1912–1923 lives at /1912-1923/ with an era bar (Overview, Timeline, People, Map, Sources). The other
+  pages keep their root paths and are still 1912–1923 only: when a second era opens they must move under the era
+  path or take an era parameter, and ih.js `ERA` becomes a lookup. Fonts self-hosted in site/fonts. Image credits on
+  /about/#credits. Design mockups: claude.ai/artifact/MjnKDsFvKr9HZKdcvXfyZF.
+- Era names and date boundaries in eras.json are a first cut for Richard to confirm. The Viking age card uses a round
+  tower (of that age, not Viking): replace with a Viking Dublin image if one with a clear licence turns up.
+
 ## Known gaps
 
 - Coverage follows Wikipedia: the unionist and Home Rule sides are thin (10 Ulster Volunteers, 1 Home Rule person);

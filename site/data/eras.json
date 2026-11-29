@@ -1,0 +1,198 @@
+{
+ "hero": {
+  "f": "clonmacnoise",
+  "cap": "Clonmacnoise, County Offaly",
+  "by": "Ingo Mehling",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Clonmacnoise_6.jpg"
+ },
+ "eras": [
+  {
+   "id": "prehistory",
+   "yrs": "To AD 400",
+   "t": "Prehistory",
+   "c": "#5d6b3a",
+   "cd": "#a9b97a",
+   "pos": "center",
+   "img": [
+    {
+     "f": "newgrange",
+     "cap": "Newgrange, County Meath",
+     "by": "Tjp finn",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Irelands_history.jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "early-christian",
+   "yrs": "400–795",
+   "t": "Early Christian Ireland",
+   "c": "#8a6d1f",
+   "cd": "#d9b95a",
+   "pos": "center 22%",
+   "img": [
+    {
+     "f": "kells",
+     "cap": "Book of Kells, folio 32v",
+     "by": "Unknown, about AD 800",
+     "lic": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:KellsFol032vChristEnthroned.jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "viking-age",
+   "yrs": "795–1169",
+   "t": "The Viking age",
+   "c": "#2f5f7a",
+   "cd": "#7fb4d1",
+   "pos": "center",
+   "img": [
+    {
+     "f": "glendalough",
+     "cap": "Round tower, Glendalough",
+     "by": "Denzillacey",
+     "lic": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:St._Kevin's_Kitchen,_Glendalough,_Co._Wicklow_(2023).jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "normans",
+   "yrs": "1169–1534",
+   "t": "Normans and Gaelic lordships",
+   "c": "#7a4a2a",
+   "cd": "#d09a72",
+   "pos": "center",
+   "img": [
+    {
+     "f": "trim",
+     "cap": "Trim Castle, County Meath",
+     "by": "Andrew Parnell",
+     "lic": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Trim_Castle_6.jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "conquest",
+   "yrs": "1534–1691",
+   "t": "Conquest and plantation",
+   "c": "#6b2d3e",
+   "cd": "#d68aa0",
+   "pos": "center",
+   "img": [
+    {
+     "f": "derry",
+     "cap": "The siege of Derry, 1689",
+     "by": "Engraving published 1893",
+     "lic": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:WALKER(1893)_p187_VIEW_OF_LONDONDERRY_DURING_THE_SIEGE_OF_1688-89.jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "ascendancy",
+   "yrs": "1691–1845",
+   "t": "Ascendancy and Union",
+   "c": "#4a4a7a",
+   "cd": "#a3a3dc",
+   "pos": "center 35%",
+   "img": [
+    {
+     "f": "parliament-house",
+     "cap": "Parliament House, Dublin",
+     "by": "Engraving published 1896",
+     "lic": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:GILBERT(1896)_p109_PROSPECTIVE_VIEW_OF_THE_PARLIAMENT_HOUSE,_DUBLIN.jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "famine",
+   "yrs": "1845–1912",
+   "t": "Famine to Home Rule",
+   "c": "#3d3d3d",
+   "cd": "#bdbdbd",
+   "pos": "center 18%",
+   "img": [
+    {
+     "f": "skibbereen",
+     "cap": "Skibbereen, 1847",
+     "by": "James Mahony",
+     "lic": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Skibbereen_by_James_Mahony,_1847.JPG"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "1912-1923",
+   "yrs": "1912–1923",
+   "t": "The revolutionary decade",
+   "c": "#8c1c13",
+   "cd": "#e2695c",
+   "pos": "center",
+   "img": [
+    {
+     "f": "gpo-1916",
+     "cap": "The GPO after the Rising, 1916",
+     "by": "Keogh Brothers Ltd.",
+     "lic": "No known copyright restrictions",
+     "page": "https://commons.wikimedia.org/wiki/File:The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_(6937669789).jpg"
+    }
+   ],
+   "open": true
+  },
+  {
+   "id": "two-states",
+   "yrs": "1923–1968",
+   "t": "Two states",
+   "c": "#1f5d50",
+   "cd": "#6fc2ae",
+   "pos": "center",
+   "img": [
+    {
+     "f": "leinster-house",
+     "cap": "Leinster House",
+     "by": "David Kernan",
+     "lic": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Leinster_House_in_Dublin,_seat_of_the_Oireachtas.jpg"
+    },
+    {
+     "f": "stormont",
+     "cap": "Stormont",
+     "by": "Robert Paul Young (Flickr)",
+     "lic": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:StormontGeneral.jpg"
+    }
+   ],
+   "open": false
+  },
+  {
+   "id": "troubles",
+   "yrs": "1968–today",
+   "t": "Troubles and peace",
+   "c": "#2a4d7a",
+   "cd": "#86b0e6",
+   "pos": "center",
+   "img": [
+    {
+     "f": "peace-line",
+     "cap": "Peace line, Belfast",
+     "by": "Ross (Geograph)",
+     "lic": "CC BY-SA 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Peace_Line,_Belfast_-_geograph_-_1254138.jpg"
+    }
+   ],
+   "open": false
+  }
+ ]
+}

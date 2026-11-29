@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Event · Ireland 1912–1923</title><link rel="stylesheet" href="../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Event · Ireland 1912–1923 · Ireland: a history</title><link rel="stylesheet" href="../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
 <main id="main"><p class="label" id="when">Event</p><h1 id="h">Loading…</h1>
 <div class="two"><div><p class="label" id="bg" hidden>Background</p><div class="card" id="lead"></div><h2>People mentioned</h2><div class="people" id="people"></div><h2>Around the same time</h2><div class="card"><ul class="tl" id="near"></ul></div></div>
 <aside><div class="card"><dl class="facts" id="facts"></dl></div><div id="mapwrap" hidden><h2>Where</h2><div id="mini" class="mini"></div></div><h2>Sources</h2><div class="card"><ul class="src" id="src"></ul></div></aside></div></main>
@@ -8,7 +8,7 @@ Promise.all([IH.json('events'),IH.json('people')]).then(function(r){
   var ev=r[0],pp=r[1],E=IH.esc,id=IH.qs('id'),i=ev.findIndex(function(e){return e.id===id}),e=ev[i];
   if(!e){document.getElementById('h').textContent='Event not found';return;}
   document.title=e.t+' · Ireland 1912–1923';
-  document.getElementById('h').textContent=e.t;document.getElementById('when').textContent=IH.fmtDate(e.d);
+  document.getElementById('h').textContent=e.t;if(e.src)document.getElementById('h').className='long';document.getElementById('when').textContent=IH.fmtDate(e.d);
   if(e.desc)document.getElementById('lead').innerHTML='<p>'+E(e.desc)+'</p>';
   if(e.w)IH.wikiLead(e.w,document.getElementById('lead'));if(e.src||/^a\d/.test(e.id))document.getElementById('bg').hidden=false;
   var f='<dt>Date</dt><dd>'+E(IH.fmtDate(e.d))+(e.ds==='text'?' <span class="tag">from article text</span>':'')+'</dd>';

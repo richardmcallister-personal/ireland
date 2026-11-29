@@ -1,8 +1,8 @@
-# Ireland 1912–1923 — working notes for Claude
+# Ireland: a history, indexed — working notes for Claude
 
-Richard's Irish history site. First slice: the revolutionary decade, 1912 to 1923. The aim is the best-connected
-index to the period (one page per event and person, one timeline, one map, every page linked to its sources),
-then widen period by period. Modelled on manutd.wiki's working pattern, with its own design.
+Richard's Irish history site. It will cover all of Irish history in ten eras (site/data/eras.json); the first open
+era is the revolutionary decade, 1912 to 1923. The aim is the best-connected index (one page per event and person,
+one timeline, one map, every page linked to its sources), widened era by era. Modelled on manutd.wiki's working pattern, with its own design.
 
 ## Layout
 
@@ -10,7 +10,10 @@ then widen period by period. Modelled on manutd.wiki's working pattern, with its
 site/                 the site, served as static assets (no Hugo, no Worker script yet)
 site/ih.css ih.js     shared tokens + shell (IH.shell, IH.json, IH.evRow, IH.pCard, IH.wikiLead)
 site/data/            events.json, people.json (built) · chapters.json, sources.json (hand-written)
-site/<page>/index.html  timeline, event (?id=), people, person (?id=), map, sources, about
+site/index.html       whole-history home: hero + ten era cards from eras.json
+site/1912-1923/       era home (stats, on this day, nine parts, turning points)
+site/<page>/index.html  timeline, event (?id=), people, person (?id=), map, sources (all still 1912–1923 only), about
+site/img/ site/fonts/ era images (Wikimedia Commons, credited in eras.json) · self-hosted fonts (@fontsource, OFL)
 tools/                Python builders; tools/update.sh runs them in order
 tools/data/anchors.json  70 hand-entered turning points (date, title, article, place)
 wrangler.jsonc        assets-only config
@@ -31,9 +34,14 @@ wrangler.jsonc        assets-only config
 
 ## Design
 
-Tokens in `ih.css` `:root` (`--bg --paper --ink --muted --rule --accent --tint --band --mark`), dark variants below.
-Never hard-code a colour in a page (the map markers are the one exception to fix). Serif headings, system body text,
-44px tap targets, sentence case.
+Chosen 29 Nov 2026 from the Design canvas (board E): one shell for every era, imagery-led, one colour per era.
+Limestone ground, ink band, index cards (square, offset shadow), Playfair Display 900 headings, Oswald letterspaced
+labels, Source Serif 4 body; all three self-hosted. Tokens in `ih.css` `:root` (`--bg --paper --ink --muted --rule
+--shadow --accent --accent-ink --tint --band --on-band --mark --gold`), dark variants below. `--accent` is the era
+colour: `IH.shell(cur)` sets `data-era` on `<html>` for era pages and `ih.css` has one colour block per open era
+(light `c`, dark `cd` from eras.json). Never hard-code a colour in a page. Every image needs its credit in eras.json;
+the about page lists them. Period-specific heading faces per era (broadside for 1912–1923, uncial for Early
+Christian) were discussed but are not built. 44px tap targets, sentence case.
 
 ## Checks before pushing
 

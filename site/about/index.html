@@ -1,14 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>About · Ireland 1912–1923</title><link rel="stylesheet" href="../ih.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>About · Ireland 1912–1923 · Ireland: a history</title><link rel="stylesheet" href="../ih.css"></head><body>
 <main id="main"><p class="label">About</p><h1>Method and limits</h1>
 <div class="card" style="max-width:74ch">
-<p>This is an index to the decade, not a new history of it. It gathers what is already public, puts it on one timeline and one map, and sends you to the source.</p>
-<h3>Where the data comes from</h3>
+<p>This site is an index to Irish history, built one era at a time. The first open era is 1912 to 1923; nine more are planned. It is an index, not a new history. It gathers what is already public, puts it on one timeline and one map, and sends you to the source.</p>
+<h3>Where the 1912 to 1923 data comes from</h3>
 <p>Events and people are drawn from English Wikipedia's categories for the period. Dates, coordinates and birth and death years come from Wikidata. Where Wikidata has no date for an event, the date is read from the opening sentences of the article and marked "from article text". About 70 turning points were entered by hand and are shown on the home page.</p>
 <h3>What that means</h3>
 <p>Coverage follows Wikipedia's, so well-documented counties and the military side of the story are fuller than, say, labour, the land question or women's organisations. "People mentioned" on an event page means the article links to that person, not that they took part. Casualty figures and contested events should be checked against the sources linked on each page.</p>
 <h3>Wording</h3>
 <p>Place and organisation names follow the form used at the time or in the linked article. Descriptions aim to state what happened and when, and to leave judgement to the reader.</p>
-<h3>Licences</h3>
+<h3 id="credits">Image credits</h3>
+<ul class="src" id="cred"></ul>
+<h3 style="margin-top:14px">Licences</h3>
 <p>Wikipedia text and images are shown under CC BY-SA 4.0 with a link to the article. Wikidata is CC0. Map tiles are &copy; OpenStreetMap contributors. The external collections keep their own terms; this site links to them and does not copy them.</p>
 </div></main>
-<script src="../ih.js"></script><script>IH.shell('about');</script></body></html>
+<script src="../ih.js"></script><script>IH.shell('about');
+IH.json('eras').then(function(d){var E=IH.esc,all=[d.hero];d.eras.forEach(function(e){e.img.forEach(function(i){all.push(i)})});document.getElementById('cred').innerHTML=all.map(function(i){return '<li><a href="'+E(i.page)+'">'+E(i.cap)+'</a><small>'+E(i.by)+' · '+E(i.lic)+' · via Wikimedia Commons</small></li>'}).join('')});</script></body></html>

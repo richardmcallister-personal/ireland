@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Map · Ireland 1912–1923</title><meta name="description" content="Events of Ireland's revolutionary decade on a map, year by year."><link rel="stylesheet" href="../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Map · Ireland 1912–1923 · Ireland: a history</title><meta name="description" content="Events of Ireland's revolutionary decade on a map, year by year."><link rel="stylesheet" href="../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
 <main id="main"><p class="label">Map</p><h1>Where it happened</h1>
 <div class="filters" id="fy" role="group" aria-label="Year"></div><p class="credit" id="count" aria-live="polite"></p><div id="map"></div>
 <h2>Events shown</h2><div class="card"><ul class="tl" id="list"></ul></div></main>
@@ -11,7 +11,7 @@ IH.json('events').then(function(all){
     var fy='<button type="button" data-v="" aria-pressed="'+(year==='')+'">All years</button>';for(var y=1912;y<=1923;y++)fy+='<button type="button" data-v="'+y+'" aria-pressed="'+(year===''+y)+'">'+y+'</button>';
     document.getElementById('fy').innerHTML=fy;layer.clearLayers();
     var rows=ev.filter(function(e){return !year||e.d.slice(0,4)===year});
-    rows.forEach(function(e){L.circleMarker([e.lat,e.lon],{radius:7,color:'#14553b',weight:2,fillColor:'#b4572a',fillOpacity:.75}).bindPopup('<b><a href="'+IH.evHref(e)+'">'+IH.esc(e.t)+'</a></b><br>'+IH.esc(IH.fmtDate(e.d))).addTo(layer)});
+    rows.forEach(function(e){L.circleMarker([e.lat,e.lon],{radius:7,color:IH.cssVar('--ink'),weight:2,fillColor:IH.cssVar('--accent'),fillOpacity:.8}).bindPopup('<b><a href="'+IH.evHref(e)+'">'+IH.esc(e.t)+'</a></b><br>'+IH.esc(IH.fmtDate(e.d))).addTo(layer)});
     document.getElementById('count').textContent=rows.length+' mapped events';
     document.getElementById('list').innerHTML=rows.map(function(e){return IH.evRow(e,true)}).join('');
   }
