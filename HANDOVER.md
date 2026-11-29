@@ -45,6 +45,15 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
   its own so the Rock of Cashel stands in; early-christian people still lack DIB links. The fetch took about
   3 hours because of Wikimedia rate limits and crashed once (now run inside an until-loop).
 
+- 29 Nov late (live): Normans and Gaelic lordships opened as the fifth era at /normans/. 641 dated entries (261 of
+  them fourteenth century), 757 people (198 with a Dictionary of Irish Biography link), 157 places and records
+  (129 mapped: 57 abbeys and friaries, 44 castles, 17 battles, 16 manuscripts), 26 key dates, 10 source collections.
+  Gaps: no Ulster castles beyond Carrickfergus, Dundrum, Greencastle and Dunluce; the Northern Ireland monastery
+  categories were not crawled; Magna Carta Hiberniae, the Remonstrance of 1317 and Baginbun have no article and so no
+  page; CIRCLE (chancery.tcd.ie) was left out of the sources because it did not answer; monastic.ie only answers over
+  http. Five eras remain: conquest (1534–1691), ascendancy (1691–1845), famine (1845–1912), two states (1923–1968),
+  troubles (1968–today).
+
 ## Known gaps
 
 - Coverage follows Wikipedia: the unionist and Home Rule sides are thin (10 Ulster Volunteers, 1 Home Rule person);

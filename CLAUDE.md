@@ -16,6 +16,8 @@ site/erakit.js        ERAKIT(era): site card, person card, key-date row, links; 
 site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/
 site/early-christian/ Early Christian era (400–795): the same pages plus people/ and person/ (?id=)
 site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
+site/normans/         Normans and Gaelic lordships era (1169–1534): same page set, generated from viking-age then reworded
+site/data/normans/    events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/viking-age/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/early-christian/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/prehistory/ sites.json (built) · periods.json, milestones.json, sources.json (hand-written)
@@ -68,6 +70,16 @@ wrangler.jsonc        assets-only config
   categories for battles, high crosses, round towers and monasteries. A monastery or battle is kept only if a date
   inside 795–1169 was found. Never call a place "raided" or a "Viking base" without an annal entry behind it.
 - Dictionary of Irish Biography links: Wikidata P6829 resolved through doi.org into tools/data/viking-age/dib.json.
+
+## Normans and Gaelic lordships rules (1169–1534)
+
+- tools/nm_fetch.py then tools/nm_build.py. Events come only from the "<year> in Ireland" pages for 1169–1534
+  (Events sections). Five century filters, 12th (from 1169) to 16th (to 1534).
+- Places: hand list in tools/data/normans/extra_titles.json is always kept if on the island; category items (religious
+  houses, battles, castles) only when a date inside the period was found. TOWNS, LAW, LAND, MS, OBJ, CFORCE and DROPS
+  in nm_build.py are the overrides. Houses founded before 1169 (Mellifont, Boyle) stay in the Viking age era.
+- Use neutral names for the two communities: "the colony" or "the Lordship" and "Gaelic lords"; avoid "the English"
+  for settler families who had been in Ireland for generations.
 
 ## Design
 

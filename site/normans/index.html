@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Normans and Gaelic lordships, 1169–1534 · Ireland: a history</title><meta name="description" content="Ireland from the Norman landing of 1169 to the Kildare rebellion of 1534: castles, walled towns, abbeys, Gaelic lords and the great earls, each linked to its sources."><link rel="stylesheet" href="../ih.css"></head><body>
+<main id="main">
+<div class="erahero"><img src="../img/trim.jpg" alt="Trim Castle on the River Boyne, County Meath" width="960" height="640" style="object-position:center 45%"><div><span class="kick">1169–1534</span><h1>Normans and Gaelic lordships</h1></div></div>
+<p class="lede">From the landing at Bannow Bay in 1169 to the revolt of Silken Thomas in 1534. Norman barons carved out lordships, built castles, towns and abbeys, and brought English law. They never took the whole island, and for three centuries Ireland was shared between an English colony and the Gaelic lordships beyond it, each borrowing from the other.</p>
+<div class="grid g4" id="stats" aria-live="polite"></div>
+<h2>Five parts</h2><div class="grid g2" id="periods"></div>
+<h2>Places and records to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and records</a></p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
+<h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
+<p class="credit">Photograph: Andrew Parnell, CC BY 2.0. <a href="../about/#credits">Image credits</a></p>
+</main>
+<script src="../ih.js"></script><script src="../erakit.js"></script><script>var K=ERAKIT("normans");</script><script>
+IH.shell('nm');
+Promise.all([IH.json('normans/sites'),IH.json('normans/periods'),IH.json('normans/milestones'),IH.json('normans/sources'),IH.json('normans/people'),IH.json('normans/events')]).then(function(r){
+  var s=r[0],per=r[1],ms=r[2],src=r[3],pp=r[4],ev=r[5],E=IH.esc,byW=K.index(s.concat(pp));
+  var ns=src.reduce(function(a,g){return a+g.items.length},0);
+  document.getElementById('stats').innerHTML=[[ev.length,'dated events','timeline/'],[pp.length,'people','people/'],[s.length,'places and records','sites/'],[ns,'source collections','sources/']].map(function(x){return '<a class="card stat chap" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('');
+  document.getElementById('periods').innerHTML=per.map(function(c){return '<a class="card chap" href="timeline/?c='+encodeURIComponent(c.id)+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
+  var want=['Trim Castle','Carrickfergus Castle','Kilkenny Castle','Jerpoint Abbey','St Patrick\'s Cathedral, Dublin','Statutes of Kilkenny','Book of Ballymote','Bunratty Castle'];
+  document.getElementById('feat').innerHTML=want.map(function(w){return byW[w]}).filter(Boolean).map(K.card).join('');
+  document.getElementById('ms').innerHTML=ms.filter(function(m){return m.k}).map(function(m){return K.mRow(m,byW)}).join('');
+  var pw=['Richard de Clare, 2nd Earl of Pembroke','Aoife MacMurrough','Ruaidrí Ua Conchobair','William Marshal, 1st Earl of Pembroke','Edward Bruce','Art Óg Mac Murchadha Caomhánach','Gerald FitzGerald, 8th Earl of Kildare','Thomas FitzGerald, 10th Earl of Kildare'];
+  document.getElementById('pfeat').innerHTML=pw.map(function(w){return byW[w]}).filter(Boolean).map(K.pCard).join('');
+});
+</script></body></html>

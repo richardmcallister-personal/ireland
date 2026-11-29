@@ -1,0 +1,72 @@
+[
+ {
+  "g": "Texts and records",
+  "items": [
+   {
+    "n": "CELT: Corpus of Electronic Texts",
+    "u": "https://celt.ucc.ie/",
+    "by": "University College Cork",
+    "d": "The Annals of Connacht, Loch Cé, Ulster and the Four Masters, Gerald of Wales and bardic poetry, in the original and in translation."
+   },
+   {
+    "n": "Virtual Record Treasury of Ireland",
+    "u": "https://virtualtreasury.ie/",
+    "by": "Trinity College Dublin and partner archives",
+    "d": "The medieval exchequer and chancery records of the Lordship, destroyed in 1922 and rebuilt from copies and surviving originals."
+   },
+   {
+    "n": "Irish Script on Screen",
+    "u": "https://www.isos.dias.ie/",
+    "by": "Dublin Institute for Advanced Studies",
+    "d": "Images of the Book of Ballymote, the Yellow Book of Lecan, Leabhar Breac and the other great Gaelic manuscripts."
+   },
+   {
+    "n": "Dictionary of Irish Biography",
+    "u": "https://www.dib.ie/",
+    "by": "Royal Irish Academy",
+    "d": "Scholarly lives of the barons, earls, Gaelic lords, churchmen and poets."
+   }
+  ]
+ },
+ {
+  "g": "Castles, abbeys and towns",
+  "items": [
+   {
+    "n": "Monastic Ireland",
+    "u": "http://monastic.ie/",
+    "by": "Discovery Programme and partners",
+    "d": "The abbeys, priories and friaries of the later medieval orders, with histories and plans."
+   },
+   {
+    "n": "Irish Walled Towns Network",
+    "u": "https://irishwalledtownsnetwork.ie/",
+    "by": "The Heritage Council",
+    "d": "The surviving medieval town walls across the island."
+   },
+   {
+    "n": "Heritage Ireland",
+    "u": "https://heritageireland.ie/",
+    "by": "Office of Public Works",
+    "d": "Visitor information for Trim, Cahir, Kilkenny and the other state-care castles and abbeys."
+   },
+   {
+    "n": "National Monuments Service",
+    "u": "https://www.archaeology.ie/",
+    "by": "Government of Ireland",
+    "d": "The Sites and Monuments Record for the Republic and its map viewer."
+   },
+   {
+    "n": "Historic environment of Northern Ireland",
+    "u": "https://www.communities-ni.gov.uk/topics/historic-environment",
+    "by": "Department for Communities",
+    "d": "The Historic Environment Record of Northern Ireland, including Carrickfergus and Dundrum."
+   },
+   {
+    "n": "Excavations.ie",
+    "u": "https://excavations.ie/",
+    "by": "Database of Irish Excavation Reports",
+    "d": "Summaries of excavations in the medieval towns, castles and religious houses."
+   }
+  ]
+ }
+]

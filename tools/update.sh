@@ -21,3 +21,7 @@ python3 tools/ec_build.py      # -> site/data/early-christian/{events,people,sit
 # Viking age era
 until python3 tools/vk_fetch.py; do sleep 60; done   # very slow: Wikimedia rate limits
 python3 tools/vk_build.py      # -> site/data/viking-age/{events,people,sites}.json
+
+# Normans and Gaelic lordships era
+until python3 tools/nm_fetch.py; do sleep 60; done   # slow: Wikimedia rate limits
+python3 tools/nm_build.py      # -> site/data/normans/{events,people,sites}.json

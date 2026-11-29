@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>People · Normans and Gaelic lordships · Ireland: a history</title><meta name="description" content="Norman barons, earls, Gaelic kings and lords, churchmen and poets of Ireland, 1169 to 1534."><link rel="stylesheet" href="../../ih.css"></head><body>
+<main id="main"><p class="label">People</p><h1>Barons, earls, Gaelic lords and poets</h1>
+<p class="lede">Everyone from these centuries with an encyclopaedia entry: the Norman barons and their descendants, the Gaelic kings and lords, royal governors, churchmen and poets.</p>
+<div class="filters" id="fr" role="group" aria-label="Role"></div>
+<div class="filters"><select id="fc" aria-label="Century"></select><input type="search" id="q" placeholder="Search by name" aria-label="Search people"></div>
+<p class="credit" id="count" aria-live="polite"></p><div class="people" id="list"></div><p><button type="button" id="more" class="btn" hidden>Show more</button></p></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("normans");</script><script>
+IH.shell('nm-people');
+IH.json('normans/people').then(function(pp){
+  var role=IH.qs('role')||'',n=120,roles={},E=IH.esc,C=['12th century','13th century','14th century','15th century','16th century'];
+  pp.forEach(function(p){(p.r||[]).forEach(function(x){roles[x]=(roles[x]||0)+1})});
+  var rk=Object.keys(roles).sort(function(a,b){return roles[b]-roles[a]});
+  document.getElementById('fc').innerHTML='<option value="">All centuries</option>'+C.map(function(c){return '<option'+(c===IH.qs('c')?' selected':'')+'>'+c+'</option>'}).join('');
+  function draw(){
+    document.getElementById('fr').innerHTML='<button type="button" data-v="" aria-pressed="'+(role==='')+'">Everyone</button>'+rk.map(function(k){return '<button type="button" data-v="'+E(k)+'" aria-pressed="'+(role===k)+'">'+E(k)+' ('+roles[k]+')</button>'}).join('');
+    var q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fc').value;
+    var rows=pp.filter(function(p){return (!role||(p.r||[]).indexOf(role)>=0)&&(!c||p.c===c)&&(!q||p.n.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' people';
+    document.getElementById('list').innerHTML=rows.slice(0,n).map(K.pCard).join('');
+    document.getElementById('more').hidden=rows.length<=n;
+  }
+  document.getElementById('fr').onclick=function(e){var b=e.target.closest('button');if(b){role=b.dataset.v;n=120;draw()}};
+  document.getElementById('q').oninput=function(){n=120;draw()};document.getElementById('fc').onchange=function(){n=120;draw()};
+  document.getElementById('more').onclick=function(){n+=240;draw()};draw();
+});
+</script></body></html>
