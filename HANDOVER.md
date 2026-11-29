@@ -20,6 +20,15 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
 - Era names and date boundaries in eras.json are a first cut for Richard to confirm. The Viking age card uses a round
   tower (of that age, not Viking): replace with a Viking Dublin image if one with a clear licence turns up.
 
+- 29 Nov pm (live): Prehistory opened as the second era at /prehistory/. 169 sites and finds (147 mapped), 24 key
+  dates, 4 periods, 10 source collections. ih.js `ERAS` is now a lookup and `IH.shell(cur)` picks the era from the
+  page key (`pre`, `pre-timeline`, `pre-sites`, `pre-map`, `pre-sources`). Home counts open eras from eras.json.
+  Not seen from the build container: Commons thumbnails on site cards and Wikipedia leads (Wikimedia blocks it);
+  check in a real browser. tools/pre_wd.py (Wikidata query for every megalith on the island) never returned: the
+  query service timed out for over 30 minutes. Rerun it and merge to lift coverage well past 169.
+  Thin spots: Mesolithic (4 sites), wedge tombs (6), rock art (1). heritagemaps.ie and museum.ie did not answer
+  the link check cleanly; check by hand.
+
 ## Known gaps
 
 - Coverage follows Wikipedia: the unionist and Home Rule sides are thin (10 Ulster Volunteers, 1 Home Rule person);

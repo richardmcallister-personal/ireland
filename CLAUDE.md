@@ -12,6 +12,8 @@ site/ih.css ih.js     shared tokens + shell (IH.shell, IH.json, IH.evRow, IH.pCa
 site/data/            events.json, people.json (built) · chapters.json, sources.json (hand-written)
 site/index.html       whole-history home: hero + ten era cards from eras.json
 site/1912-1923/       era home (stats, on this day, nine parts, turning points)
+site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/ + pre.js helpers
+site/data/prehistory/ sites.json (built) · periods.json, milestones.json, sources.json (hand-written)
 site/<page>/index.html  timeline, event (?id=), people, person (?id=), map, sources (all still 1912–1923 only), about
 site/img/ site/fonts/ era images (Wikimedia Commons, credited in eras.json) · self-hosted fonts (@fontsource, OFL)
 tools/                Python builders; tools/update.sh runs them in order
@@ -31,6 +33,16 @@ wrangler.jsonc        assets-only config
 - Contested events: state what happened and when, neutral wording, source on the page. No unsourced casualty figures.
 - Wikimedia rate-limits this kind of container hard. Use tools/wd.py (curl, contact user agent, retries); never spoof
   a browser. Everything is cached in tools/data/cache.
+
+## Prehistory rules
+
+- No calendar dates. Milestones carry a display label `d` (a range or "c.") and a sort number `y`; every date must
+  be supported by the intro of the linked article (tools/data/prehistory/intros.json holds the text checked).
+- Sites: tools/pre_fetch.py (categories) + extra_titles.json (hand list) -> tools/pre_build.py -> sites.json.
+  `ty` type, `p` period, `pt:1` when the period is only the usual one for that type (shown with an asterisk).
+  FORCE / PERF / DROP in pre_build.py are the hand overrides. Medieval items (ringforts, crannogs, shrines,
+  croziers) are excluded on purpose.
+- Site-card photos are hot-linked Commons thumbnails (IH.thumb, width 330); the site page credits the image.
 
 ## Design
 

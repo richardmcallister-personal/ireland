@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Sites and finds · Prehistory · Ireland: a history</title><meta name="description" content="Prehistoric monuments and finds across Ireland: passage tombs, dolmens, stone circles, hillforts, hoards and bog bodies."><link rel="stylesheet" href="../../ih.css"></head><body>
+<main id="main"><p class="label">Sites and finds</p><h1>Monuments, hoards and bog bodies</h1>
+<p class="lede">Every prehistoric site and find on the island that has an encyclopaedia article so far. Ireland has thousands more recorded monuments; the Sources page links to the full registers.</p>
+<div class="filters"><select id="fp" aria-label="Period"></select><select id="ft" aria-label="Type"></select><select id="fc" aria-label="County"></select><input type="search" id="q" placeholder="Search by name" aria-label="Search sites"></div>
+<p class="credit" id="count" aria-live="polite"></p><div class="sites" id="list"></div></main>
+<script src="../../ih.js"></script><script src="../pre.js"></script><script>
+IH.shell('pre-sites');
+IH.json('prehistory/sites').then(function(s){
+  var E=IH.esc;
+  function opts(id,label,vals,cur){document.getElementById(id).innerHTML='<option value="">'+label+'</option>'+vals.map(function(v){return '<option'+(v===cur?' selected':'')+' value="'+E(v)+'">'+E(PRE.cap(v))+'</option>'}).join('')}
+  function uniq(k){var o={};s.forEach(function(x){if(x[k])o[x[k]]=1});return Object.keys(o).sort()}
+  opts('fp','All periods',['Mesolithic','Neolithic','Bronze Age','Iron Age'],IH.qs('period')||'');opts('ft','All types',uniq('ty'),IH.qs('type')||'');opts('fc','All counties',uniq('co'),IH.qs('county')||'');
+  function draw(){
+    var p=document.getElementById('fp').value,t=document.getElementById('ft').value,c=document.getElementById('fc').value,q=document.getElementById('q').value.trim().toLowerCase();
+    var rows=s.filter(function(x){return (!p||x.p===p)&&(!t||x.ty===t)&&(!c||x.co===c)&&(!q||x.n.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' sites and finds';
+    document.getElementById('list').innerHTML=rows.map(PRE.card).join('')||'<p>Nothing matches.</p>';
+  }
+  ['fp','ft','fc'].forEach(function(i){document.getElementById(i).onchange=draw});document.getElementById('q').oninput=draw;draw();
+});
+</script></body></html>

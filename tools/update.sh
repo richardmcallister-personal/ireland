@@ -9,3 +9,7 @@ python3 tools/years.py           # "<year> in Ireland" wikitext + coordinates
 python3 tools/assemble.py
 python3 tools/dib.py             # Dictionary of Irish Biography links via doi.org
 python3 tools/assemble.py        # final: site/data/events.json + people.json, prints a check report
+
+# Prehistory era
+python3 tools/pre_fetch.py     # categories + page details -> tools/data/prehistory/
+python3 tools/pre_build.py     # -> site/data/prehistory/sites.json (extra.json comes from the hand list; see HANDOVER)

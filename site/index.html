@@ -2,7 +2,7 @@
 <div class="hero"><img src="img/clonmacnoise.jpg" alt="High cross and ruined churches at Clonmacnoise, County Offaly" width="960" height="640" fetchpriority="high"><span class="cap">Clonmacnoise, County Offaly</span>
 <div class="in"><div><span class="kick">From Newgrange to the Good Friday Agreement</span><h1>The history of Ireland</h1></div><p>Every event, person and place, each linked to the archive that holds the evidence.</p></div></div>
 <main id="main">
-<h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px">Ten eras <span class="label" style="margin:0;color:var(--ink)">One open · nine to come</span></h2>
+<h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px">Ten eras <span class="label" id="openn" style="margin:0;color:var(--ink)"></span></h2>
 <div class="eras" id="eras"></div>
 <h2>On this day</h2><div class="card" id="otdcard" style="border-left:12px solid var(--mark)"><ul class="tl" id="otd"><li>Loading…</li></ul></div>
 <p class="credit"><a href="about/#credits">Image credits</a></p>
@@ -20,6 +20,7 @@ IH.json('eras').then(function(d){
       return e.open?'<a class="era" href="'+E(e.id)+'/"'+st+'>'+inner+'</a>':'<div class="era"'+st+'>'+inner+'</div>';
     }).join('');
   }
+  var n=d.eras.filter(function(e){return e.open}).length,W=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];document.getElementById('openn').textContent=W[n]+' open · '+W[d.eras.length-n].toLowerCase()+' to come';
   draw();document.getElementById('ihTheme').addEventListener('click',draw);
 });
 IH.json('events').then(function(ev){

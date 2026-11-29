@@ -1,14 +1,18 @@
 /* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
 var IH = (function () {
   var NAV = [['', 'Eras'], ['about/', 'About']];
-  var ERA = { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] };
+  var ERAS = {
+    '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },
+    'prehistory': { id: 'prehistory', yrs: 'To AD 400', t: 'Prehistory', nav: [['prehistory/', 'Overview', 'pre'], ['prehistory/timeline/', 'Timeline', 'pre-timeline'], ['prehistory/sites/', 'Sites', 'pre-sites'], ['prehistory/map/', 'Map', 'pre-map'], ['prehistory/sources/', 'Sources', 'pre-sources']] }
+  };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var KINDS = { politics: 'Politics', military: 'Conflict', labour: 'Labour', war: 'World War', society: 'Society', organisation: 'Organisations', election: 'Elections' };
   var root = document.currentScript.src.replace(/ih\.js.*$/, '');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shell(cur) {
     try { var t = localStorage.getItem('ih:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
-    var inEra = ERA.nav.some(function (n) { return n[2] === cur; });
+    var ERA = null; Object.keys(ERAS).forEach(function (k) { if (ERAS[k].nav.some(function (n) { return n[2] === cur; })) ERA = ERAS[k]; });
+    var inEra = !!ERA;
     if (inEra) document.documentElement.setAttribute('data-era', ERA.id);
     var h = document.createElement('header'); h.className = 'site';
     h.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="in"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a><nav class="main" aria-label="Site">' +
@@ -17,7 +21,7 @@ var IH = (function () {
         ERA.nav.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[2] === cur ? ' aria-current="page" style="text-decoration:underline;text-underline-offset:5px"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>' : '');
     document.body.insertBefore(h, document.body.firstChild);
     var f = document.createElement('footer'); f.className = 'site';
-    f.innerHTML = '<div class="in"><div>Ireland: a history, indexed. One era open, nine to come.<br>Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0); every page links to its sources. <a href="' + root + 'about/">Method, limits and image credits</a></div><div><button type="button" id="ihTheme">Light / dark</button></div></div>';
+    f.innerHTML = '<div class="in"><div>Ireland: a history, indexed.<br>Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0); every page links to its sources. <a href="' + root + 'about/">Method, limits and image credits</a></div><div><button type="button" id="ihTheme">Light / dark</button></div></div>';
     document.body.appendChild(f);
     document.getElementById('ihTheme').onclick = function () {
       var d = document.documentElement, now = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
@@ -60,5 +64,5 @@ var IH = (function () {
       }).catch(function () { });
   }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
-  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERA: ERA, thumb: thumb, life: life, root: root };
+  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();

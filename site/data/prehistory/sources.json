@@ -1,0 +1,15 @@
+[
+{"g":"Records of monuments","items":[
+ {"n":"National Monuments Service","u":"https://www.archaeology.ie/","by":"Government of Ireland","d":"The Sites and Monuments Record for the Republic, with the Historic Environment Viewer map of every recorded monument."},
+ {"n":"Historic environment of Northern Ireland","u":"https://www.communities-ni.gov.uk/topics/historic-environment","by":"Department for Communities","d":"The Historic Environment Record of Northern Ireland and its map viewer."},
+ {"n":"Heritage Maps","u":"https://www.heritagemaps.ie/","by":"The Heritage Council","d":"Monument, landscape and survey data for the whole island on one map."},
+ {"n":"Atlas of Hillforts of Britain and Ireland","u":"https://hillforts.arch.ox.ac.uk/","by":"Universities of Oxford, Edinburgh and Cork","d":"Every known hillfort, with descriptions and dating evidence."}]},
+{"g":"Excavation and research","items":[
+ {"n":"Excavations.ie","u":"https://excavations.ie/","by":"Database of Irish Excavation Reports","d":"Summary reports of licensed excavations across the island since 1970."},
+ {"n":"The Discovery Programme","u":"https://www.discoveryprogramme.ie/","by":"Centre for Archaeology and Innovation Ireland","d":"Long-running research projects on Tara, the western stone forts, the Late Iron Age and more."}]},
+{"g":"Museums and sites to visit","items":[
+ {"n":"National Museum of Ireland: Archaeology","u":"https://www.museum.ie/en-IE/Museums/Archaeology","by":"Kildare Street, Dublin","d":"The national collection of prehistoric gold, the bog bodies and the finds from the great excavations."},
+ {"n":"Ulster Museum","u":"https://www.ulstermuseum.org/","by":"National Museums NI, Belfast","d":"Prehistoric collections from the north, including finds from Mount Sandel."},
+ {"n":"Heritage Ireland","u":"https://heritageireland.ie/","by":"Office of Public Works","d":"Visitor information for state-care monuments, including Brú na Bóinne, Céide Fields and Dún Aonghasa."},
+ {"n":"World Heritage Ireland","u":"https://www.worldheritageireland.ie/","by":"Government of Ireland","d":"Brú na Bóinne, the UNESCO World Heritage property of Newgrange, Knowth and Dowth."}]}
+]

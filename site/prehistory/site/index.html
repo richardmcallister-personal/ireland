@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Site · Prehistory · Ireland: a history</title><link rel="stylesheet" href="../../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
+<main id="main"><p class="label" id="kind">Site</p><h1 id="h">Loading…</h1>
+<div class="two"><div><div class="card" id="lead"></div><h2 id="nh">Also in this county</h2><div class="sites" id="near"></div></div>
+<aside><div class="card"><dl class="facts" id="facts"></dl><p class="credit" id="note" hidden></p></div><div id="mapwrap" hidden><h2>Where</h2><div id="mini" class="mini"></div></div><h2>Sources</h2><div class="card"><ul class="src" id="src"></ul></div></aside></div></main>
+<script src="../../ih.js"></script><script src="../pre.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+IH.shell('pre-sites');
+IH.json('prehistory/sites').then(function(all){
+  var E=IH.esc,id=IH.qs('id'),s=all.filter(function(x){return x.id===id})[0];
+  if(!s){document.getElementById('h').textContent='Site not found';return;}
+  document.title=s.n+' · Prehistory · Ireland: a history';
+  document.getElementById('h').textContent=s.n;document.getElementById('kind').textContent=PRE.cap(s.ty)+(PRE.where(s)?' · '+PRE.where(s):'');
+  if(s.desc)document.getElementById('lead').innerHTML='<p>'+E(s.desc)+'</p>';
+  IH.wikiLead(s.w,document.getElementById('lead'));
+  var f='<dt>Type</dt><dd><a href="../sites/?type='+encodeURIComponent(s.ty)+'">'+E(PRE.cap(s.ty))+'</a></dd>';
+  if(s.p)f+='<dt>Period</dt><dd><a href="../sites/?period='+encodeURIComponent(s.p)+'">'+E(s.p)+'</a>'+(s.pt?' *':'')+'</dd>';
+  if(s.co)f+='<dt>County</dt><dd><a href="../sites/?county='+encodeURIComponent(s.co)+'">'+E(s.co)+'</a></dd>';
+  document.getElementById('facts').innerHTML=f;
+  if(s.pt){var n=document.getElementById('note');n.hidden=false;n.textContent='* The usual period for monuments of this type. This site may not have been dated itself.';}
+  var near=all.filter(function(x){return x!==s&&s.co&&x.co===s.co}).slice(0,6);
+  if(near.length)document.getElementById('near').innerHTML=near.map(PRE.card).join('');else document.getElementById('nh').hidden=true;
+  var r='<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(s.w.replace(/ /g,'_'))+'">Wikipedia: '+E(s.w)+'</a><small>Article and its references</small></li>';
+  if(/^Q\d+$/.test(s.id))r+='<li><a href="https://www.wikidata.org/wiki/'+s.id+'">Wikidata '+s.id+'</a><small>Structured record</small></li>';
+  r+=PRE.NI[s.co]?'<li><a href="https://www.communities-ni.gov.uk/topics/historic-environment">Historic Environment Record of Northern Ireland</a><small>The official monument record</small></li>':'<li><a href="https://www.archaeology.ie/">National Monuments Service</a><small>The official Sites and Monuments Record and map viewer</small></li>';
+  r+='<li><a href="https://excavations.ie/">Excavations.ie</a><small>Excavation summaries since 1970</small></li><li><a href="../sources/">All source collections</a></li>';
+  document.getElementById('src').innerHTML=r;
+  if(s.lat!=null&&window.L){document.getElementById('mapwrap').hidden=false;var m=L.map('mini',{scrollWheelZoom:false}).setView([s.lat,s.lon],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.marker([s.lat,s.lon]).addTo(m);}
+});
+</script></body></html>

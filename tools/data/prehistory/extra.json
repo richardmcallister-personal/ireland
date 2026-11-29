@@ -1,0 +1,979 @@
+{
+"p": {
+"Lough Gur": {
+"q": "Q604502",
+"dis": false,
+"desc": "Lake in County Limerick, Ireland",
+"lat": 52.51638056,
+"lon": -8.53327778,
+"img": "LoughGur_2002.jpg",
+"x": "Lough Gur (Irish: Loch Goir) is a lake in County Limerick, Ireland between the towns of Herbertstown and Bruff. The lake forms a horseshoe shape at the base of Knockadoon Hill and some rugged elevated countryside."
+},
+"Loughcrew": {
+"q": "Q202563",
+"dis": false,
+"desc": "Ancient cemetery in County Meath, Ireland",
+"lat": 53.744672,
+"lon": -7.112483,
+"img": "Cairns_S(?)_and_T,_Loughcrew.jpg",
+"x": "Loughcrew or Lough Crew (Irish: Loch Craobh, meaning 'lake of the tree') is an area of historical importance near Oldcastle, County Meath, Ireland. It is home to a group of ancient tombs from the 4th millennium BC, some decorated with rare megalithic art, which sit on top of a range of hills."
+},
+"Carrowmore": {
+"q": "Q260398",
+"dis": false,
+"desc": "Megalithic cemetery in County Sligo, Ireland",
+"lat": 54.25085556,
+"lon": -8.51916667,
+"img": "Carrowmore_Megalithic_Cemetery_P7_2015_09_08.jpg",
+"x": "Carrowmore (Irish: An Cheathrú Mhór, 'the great quarter') is a large group of megalithic monuments on the Coolera Peninsula to the west of Sligo, Ireland. They were built in the 4th millennium BC, during the Neolithic (New Stone Age)."
+},
+"Knocknarea": {
+"q": "Q1777377",
+"dis": false,
+"desc": "Hill in County Sligo, Ireland",
+"lat": 54.25888889,
+"lon": -8.57472222,
+"img": "Sligo.jpg",
+"x": "Knocknarea (; Irish: Cnoc na Riabh) is a large prominent hill west of Sligo town in County Sligo, Ireland, with a height of 327 metres (1,073 ft). Knocknarea is visually striking as it has steep limestone cliffs and stands on the Coolera Peninsula overlooking the Atlantic coast."
+},
+"Brú na Bóinne": {
+"q": "Q339489",
+"dis": false,
+"desc": "Archaeological site in County Meath, Ireland",
+"lat": 53.69284,
+"lon": -6.44932,
+"img": "Newgrange_-_538040135.jpg",
+"x": "Brú na Bóinne (Irish: [ˈbˠɾˠuː n̪ˠə ˈbˠoːn̠ʲə], \"mansion or palace of the Boyne\"), also called the Boyne Valley tombs, is an ancient monument complex and ritual landscape in County Meath, Ireland, located in a bend of the River Boyne. It is one of the world's most important Neolithic landscapes, comprising at least ninety monuments including passage tombs, burial mounds, standing stones and enclosures."
+},
+"Céide Fields": {
+"q": "Q1150321",
+"dis": false,
+"desc": "Archaeological site in Ireland",
+"lat": 54.30694444,
+"lon": -9.45777778,
+"img": "Céide_Fields_Visitor_Center.jpg",
+"x": "The Céide Fields (Irish: Achaidh Chéide, meaning 'flat-topped hill fields') is an extensive prehistoric archaeological landscape located on the north coast of County Mayo, Ireland.\nThe complex consists of buried stone-walled field systems, habitation evidence, enclosures, and megalithic monuments preserved beneath blanket bog."
+},
+"Ardgroom": {
+"q": "Q639261",
+"dis": false,
+"desc": "Village in County Cork, Ireland",
+"lat": 51.7343,
+"lon": -9.8969,
+"img": "Ardgroom_Stone_Circle.jpg",
+"x": "Ardgroom (Irish: Dhá Dhrom, meaning 'two drumlins') is a village on the Beara peninsula in County Cork, Ireland. Its name refers to two gravelly hills deposited by a glacier, Dromárd and Drombeg."
+},
+"Slieve Gullion": {
+"q": "Q823575",
+"dis": false,
+"desc": "Mountain in County Armagh, Northern Ireland",
+"lat": 54.13333333,
+"lon": -6.43333333,
+"img": "Slieve_Gullion.jpg",
+"x": "Slieve Gullion (from Irish Sliabh gCuillinn, meaning 'hill of the steep slope' or Sliabh Cuilinn, \"Culann's mountain\") is a mountain in the south of County Armagh, Northern Ireland. The mountain is the heart of the Ring of Gullion and is the highest point in the county, with an elevation of 573 metres (1,880 ft)."
+},
+"Staigue stone fort": {
+"q": "Q1422542",
+"dis": false,
+"desc": "Stone ringfort in Ireland",
+"lat": 51.80527778,
+"lon": -10.01583333,
+"img": "Staigue_Fort_aerial_view.jpg",
+"x": "Staigue or Staig (Irish: an Stéig or Caiseal Stéig) is a ruined stone ringfort eighteen kilometres west of Sneem, on the Iveragh peninsula in County Kerry, Ireland. The fort is thought to have been built during the late Iron Age, probably 100 BC, as a defensive stronghold for a local lord or king."
+},
+"Carrowkeel Megalithic Cemetery": {
+"q": "Q261318",
+"dis": false,
+"desc": "Cluster of tombs in County Sligo, Ireland",
+"lat": 54.05333333,
+"lon": -8.37777778,
+"img": "CarrowkeelIreland.jpg",
+"x": "Carrowkeel is a cluster of passage tombs in south County Sligo, Ireland. They were built in the 4th millennium BC, during the Neolithic era."
+},
+"Mount Sandel Mesolithic site": {
+"q": "Q1950705",
+"dis": false,
+"desc": "Excavated mesolithic huts in Coleraine, Northern Ireland",
+"lat": 55.1161,
+"lon": -6.6642,
+"img": "UlsterMuseumPrehistoryMe_(cropped).JPG",
+"x": "The Mount Sandel Mesolithic site is in Coleraine, County Londonderry, Northern Ireland, near the River Bann and just to the east of the Iron Age Mount Sandel Fort. It is one of the oldest archaeological sites in Ireland with carbon dating indicating an age of 9,000 years old (7,000BC)."
+},
+"Ballynahatty": {
+"q": "Q4852246",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Ballynahatty may refer to:"
+},
+"Corlea Trackway": {
+"q": "Q340086",
+"dis": false,
+"desc": "Iron Age trackway in Ireland",
+"lat": 53.62666667,
+"lon": -7.85333333,
+"img": "Corlea_Trackway_ii.jpg",
+"x": "The Corlea Trackway (Irish: Bóthar Chorr Liath) is an Iron Age trackway, or togher, near the village of Keenagh, south of Longford, County Longford, in Ireland. It was known locally as the Danes' Road."
+},
+"Mount Gabriel": {
+"q": "Q3778330",
+"dis": false,
+"desc": "Hill in County Cork, Ireland",
+"lat": 51.55,
+"lon": -9.5365,
+"img": "Mountgabriel,_Co._Cork,_Ireland_-_panoramio_(2).jpg",
+"x": "Mount Gabriel (Irish: Cnoc Osta) is a large hill on the Mizen Peninsula, north of the town of Schull in County Cork, Ireland. The name Cnoc Osta means 'hill of the encampment', and was historically anglicized as 'Knock Hast'."
+},
+"Boora Bog": {
+"q": "Q4943753",
+"dis": false,
+"desc": "Former peat bog in County Offaly, Ireland",
+"lat": 53.218,
+"lon": -7.728,
+"img": "Lough_Boora_Parklands.JPG",
+"x": "Boora Bog (Irish Portach na Buaraí) is a cutaway peat bog situated in County Offaly, Ireland. \nPeat was harvested for fuel between the 1950s and 1970s, and the land is now being reclaimed for agricultural and eco-tourism use."
+},
+"Mooghaun": {
+"q": "Q6907282",
+"dis": false,
+"desc": "Hillfort in Munster, Ireland",
+"lat": 52.783,
+"lon": -8.879,
+"img": "Mooghaun_View.jpg",
+"x": "Mooghaun (Irish: Múchán) is a late Bronze Age hill fort located in County Clare, Ireland. It is a well preserved, recently excavated site, occupying an entire hill with wide views of the surrounding lands."
+},
+"Kilclooney More": {
+"q": "Q3644603",
+"dis": false,
+"desc": "Townland of County Donegal",
+"lat": 54.817718,
+"lon": -8.4331537,
+"img": "Kilclooney_More_Portal_Tomb_Dg._70_North-Eastern_Chamber_SE_II_2016_08_30.jpg",
+"x": "Kilclooney More (Irish: Cill Chluanadh Mhór, meaning church of the pasture) is a townland in County Donegal, Ireland. It is situated halfway between Narin and Ardara, on the R261 road on the Loughrea Peninsula."
+},
+"Dunbeg Fort": {
+"q": "Q1265319",
+"dis": false,
+"desc": "Historic site in County Kerry, Ireland",
+"lat": 52.103415,
+"lon": -10.408551,
+"img": "Dunbeg-Promontory-Fort-2012.JPG",
+"x": "Dunbeg Fort (Irish: An Dún Beag) is a promontory fort built in the Iron Age near the modern village of Ventry in County Kerry, Ireland."
+},
+"Cashel Man": {
+"q": "Q14641170",
+"dis": false,
+"desc": "Bog body from Ireland",
+"x": "Cashel Man is the preserved remains of a young adult male discovered in 2011 in Cashel Bog, near Cashel in County Laois, Ireland. Radiocarbon dating places his death between 2141 and 1960 BCE, during the Early Bronze Age."
+},
+"Creevykeel Court Tomb": {
+"q": "Q2671896",
+"dis": false,
+"desc": "Megalithic tomb in County Sligo, Ireland",
+"lat": 54.4387,
+"lon": -8.4335,
+"img": "County_Sligo_-_Creevykeel_Court_Tomb_-_20190708134052.jpg",
+"x": "Creevykeel Court Tomb (Irish: Tuama Cúirte na Craobhaí Caoile) is one of the finest examples of a court tomb remaining in Ireland. The monument is located beside the N15 Donegal Town to Sligo road, 50 metres north of Creevykeel cross-roads, close to the village of Cliffoney in the north of County Sligo."
+},
+"Derrykeighan": {
+"q": "Q20712751",
+"dis": false,
+"desc": "Village in County Antrim, Northern Ireland",
+"img": "The_old_Church,_Derrykeighan,_County_Antrim_-_geograph.org.uk_-_114845.jpg",
+"x": "Derrykeighan (from Irish Doire Chaocháin, meaning 'Caochán’s oak-wood') is a village, civil parish and townland (of 161 acres) in County Antrim, Northern Ireland, 4 miles (7.5 km) north of Ballymoney. It is situated in the historic barony of Dunluce Lower."
+},
+"Killycluggin Stone": {
+"q": "Q1741375",
+"dis": false,
+"desc": "Ancient artifact found in Ireland",
+"lat": 54.0924,
+"lon": -7.6359,
+"img": "Killycluggin_Stone.jpg",
+"x": "The Killycluggin Stone is a large decorated stone dated probably from the second half of the first millennium BC, during what prehistorians call the Iron Age. The Killyclugin stone was found in the townland of Killycluggin, County Cavan, in Ireland."
+},
+"Castleruddery Stone Circle": {
+"q": "Q1049665",
+"dis": false,
+"desc": "Stone circle and National Monument in County Wicklow, Ireland",
+"lat": 52.991202,
+"lon": -6.636809,
+"img": "Digital_Eye–2015–Castleruddery_Embanked_Stone_Circle.jpg",
+"x": "Castleruddery Stone Circle is a recumbent stone circle and National Monument located in County Wicklow, Ireland."
+},
+"Rathcoran": {
+"q": "Q19835172",
+"dis": false,
+"desc": "Ancient monument in County Wicklow, Ireland",
+"lat": 52.947028,
+"lon": -6.683191,
+"x": "Rathcoran (Irish: Ráth Cuaráin) is an ancient passage tomb and surrounding hillfort atop Baltinglass Hill, County Wicklow, Ireland. The passage tomb is contemporaneous with Newgrange, i.e."
+},
+"Poulawack Cairn": {
+"q": "Q1025939",
+"dis": false,
+"desc": "Prehistoric monument in the Burren, County Clare, Ireland",
+"lat": 53.032,
+"lon": -9.14472,
+"img": "Poulawack_-_geograph.org.uk_-_289355.jpg",
+"x": "Poulawack Cairn is a prehistoric burial cairn located in the Burren area of County Clare, Ireland."
+},
+"Dún Conor": {
+"q": "Q1271570",
+"dis": false,
+"desc": "Stone ringfort in County Galway, Ireland",
+"lat": 53.08333333,
+"lon": -9.59472222,
+"img": "Stone_Fort_Inishmaan.JPG",
+"x": "Dún Conor is a stone ringfort (cashel) and national monument located on Inishmaan, Ireland."
+},
+"Navan Fort": {
+"q": "Q1274963",
+"dis": false,
+"desc": "Ceremonial and possible royal site near Armagh, Northern Ireland",
+"lat": 54.34805556,
+"lon": -6.69722222,
+"img": "Navan_Fort,_County_Armagh_-_geograph.org.uk_-_43871.jpg",
+"x": "Navan Fort (Old Irish: Emain Macha [ˈeβ̃ənʲ ˈβ̃axa]; Modern Irish: Eamhain Mhacha [ˌəunʲ ˈwaxə]) is an ancient ceremonial monument near Armagh, Northern Ireland. According to tradition it was one of the great royal sites of pre-Christian Gaelic Ireland and the capital of the Ulaidh."
+},
+"Glencolmcille": {
+"q": "Q958639",
+"dis": false,
+"desc": "Village and parish in County Donegal, Ireland",
+"lat": 54.709,
+"lon": -8.726,
+"img": "Glencolumbcille_-_geograph.org.uk_-_366316.jpg",
+"x": "Gleann Cholm Cille, known in English as Glencolmcille or Glencolumbkille, is a small district on the Atlantic coast of south-west County Donegal in Ulster, the northern province in Ireland. Named after Saint Colm Cille (Columba), it is also a civil parish in the historic barony of Banagh."
+},
+"Tlachtga": {
+"q": "Q929086",
+"dis": false,
+"desc": "Druidess in Irish mythology",
+"x": "Tlachtga (Modern Irish: Tlachta) was a powerful druidess in Irish mythology and the red-haired daughter of the arch-druid Mug Ruith. She accompanied him on his world travels, learning his magical secrets and discovering sacred stones in Italy."
+},
+"Cloghanmore": {
+"q": "Q1102172",
+"dis": false,
+"desc": "Megalithic court cairn in Ireland",
+"lat": 54.68916667,
+"lon": -8.74583333,
+"img": "Cloghanmore_Court_Tomb_-_panoramio.jpg",
+"x": "Cloghanmore (translated as \"the great stone heap\" is a megalithic chamber tomb of the court tomb (or court cairn) type located about 8 km east from Carrick in Malin More, Glencolmcille, in County Donegal, Ireland."
+},
+"Aghanaglack": {
+"q": "Q3986285",
+"dis": false,
+"desc": "Townland in County Fermanagh, Northern Ireland",
+"lat": 54.337,
+"lon": -7.84,
+"img": "Dual_Court_Tomb_Boho.jpg",
+"x": "Aghanaglack or Aghnaglack (from Irish  Achadh na Glaice 'field of the hollow'), is a townland in County Fermanagh, Northern Ireland. It is situated in the civil parish of Boho, as well as Fermanagh and Omagh district."
+},
+"Doolough": {
+"q": "Q5297043",
+"dis": false,
+"desc": "Townland in Connacht, Ireland",
+"lat": 54.14361,
+"lon": -9.929444,
+"x": "Doolough (Irish: Dumha Locha, meaning 'black lake') is a coastal townland covering an area of approximately 2,493 acres (10 km2) in the parish of Kiltane, Erris in north County Mayo, Ireland. It is southeast of Belmullet town and is part of the Mayo Gaeltacht."
+},
+"Cohaw": {
+"q": "Q1107054",
+"dis": false,
+"desc": "Historic site in Cootehill, County Cavan",
+"lat": 54.1,
+"lon": -7.05,
+"img": "View_towards_road_entrance.JPG",
+"x": "Cohaw is a Neolithic double court tomb located 4 kilometres south-east of Cootehill, County Cavan, Ireland. The tomb lies on a ridge overlooking a small tributary of the River Annalee which flows into Lough Oughter."
+},
+"Ballykeel Dolmen": {
+"q": "Q805410",
+"dis": false,
+"desc": "Neolithic tripod portal tomb, Northern Ireland",
+"lat": 54.136696,
+"lon": -6.471204,
+"img": "Ballykeel_Dolmen.jpg",
+"x": "Ballykeel Dolmen is a Neolithic tripod portal tomb and a State Care Historic Monument at the foot of the western flank of Slieve Gullion in Northern Ireland. It is located above a tributary of the Forkhill river, in the Newry, Mourne and Down District Council area, at grid ref: H9950 2132."
+},
+"Rath Meave": {
+"q": "Q22084216",
+"dis": false,
+"desc": "Archaeological site in Ireland",
+"lat": 53.566716,
+"lon": -6.609074,
+"img": "Enclosure,_Belpere,_Co_Meath_-_geograph.org.uk_-_1760618.jpg",
+"x": "Rath Meave is a henge located near the Hill of Tara in  County Meath, Ireland. It is a National Monument."
+},
+"Magheraghanrush Court Tomb": {
+"q": "Q1884051",
+"dis": false,
+"desc": "Court cairn in County Sligo, Ireland",
+"lat": 54.279326,
+"lon": -8.381069,
+"img": "Deer_Park_Court_Tomb_-_geograph.org.uk_-_985472.jpg",
+"x": "Magheraghanrush Court Tomb is a court cairn and National Monument located in County Sligo, Ireland."
+},
+"Cahergall": {
+"q": "Q1025762",
+"dis": false,
+"desc": "Stone ringfort in County Kerry, Ireland",
+"lat": 51.955977,
+"lon": -10.257733,
+"img": "Inside_Cahergall_Stone_Fort.jpg",
+"x": "Cahergall, sometimes spelled Cahergal, is a stone ringfort (cashel) and National Monument located in County Kerry, Ireland."
+},
+"Carrowcrom Wedge Tomb": {
+"q": "Q15853789",
+"dis": false,
+"desc": "Gallery grave in County Mayo, Ireland",
+"lat": 54.089952,
+"lon": -9.047893,
+"img": "County_Mayo_-_Carrowcrom_Tomb_-_20240915161141.jpg",
+"x": "Carrowcrom Wedge Tomb is a wedge-shaped gallery grave and National Monument located in County Mayo, Ireland."
+},
+"Audleystown Court Tomb": {
+"q": "Q758951",
+"dis": false,
+"desc": "Court cairn in Northern Ireland",
+"lat": 54.37781,
+"lon": -5.59698,
+"img": "Audleystown_Cairn_-_geograph.org.uk_-_243163.jpg",
+"x": "The Audleystown Court Tomb is a Neolithic dual court tomb located in Ballyculter parish, near the southern shore of Strangford Lough in County Down, Northern Ireland. The tomb was built around 3900–3500 BCE. It was first excavated by archaeologist A.E. Collins in 1952."
+},
+"Annaghmare Court Tomb": {
+"q": "Q123134330",
+"dis": false,
+"desc": "Court tomb in County Armagh, Northern Ireland",
+"lat": 54.10179,
+"lon": -6.61723,
+"img": "Achadh_an_Marbh-Annaghmare_Court_Tomb._Annaghmare_TD,_Crossmaglen_-_geograph.org.uk_-_4172647.jpg",
+"x": "Annaghmare Court Tomb, also known as The Black Castle, is a chamber tomb located near to the town of Crossmaglen in County Armagh, Northern Ireland. It is one of many megalithic tombs on the island of Ireland."
+},
+"Gallarus Oratory": {
+"q": "Q1492262",
+"dis": false,
+"desc": "Church in County Kerry, Ireland",
+"lat": 52.1725,
+"lon": -10.34944444,
+"img": "Gallarusoratory.jpg",
+"x": "The Gallarus Oratory (Irish: Séipéilín Ghallarais) is an oratory on the Dingle Peninsula, County Kerry, Ireland. It has been presented variously as an early-Christian stone church by antiquary Charles Smith, in 1756; a 12th-century Romanesque church by archaeologist Peter Harbison in 1970; a shelter for pilgrims by the same in 1994."
+},
+"Belderrig": {
+"q": "Q2084438",
+"dis": false,
+"desc": "Village in County Mayo, Ireland",
+"lat": 54.3,
+"lon": -9.55,
+"img": "McHales_Pub,_Belderg_(geograph_1854795).jpg",
+"x": "Béal Deirg (anglicized as Belderg or Belderrig) is a Gaeltacht village and townland in County Mayo, Ireland. At Belderrig Harbour there is a Mesolithic / Neolithic site dating to 4500-2500 cal."
+},
+"Ballinskelligs": {
+"q": "Q2474158",
+"dis": false,
+"desc": "Area in western County Kerry, Ireland",
+"lat": 51.825885,
+"lon": -10.272217,
+"img": "Ballinskelligs.jpg",
+"x": "Ballinskelligs, officially Baile an Sceilg (Irish for \"town (townland) of the craggy rock\"), is a townland in the civil parish of Prior, County Kerry, Ireland. It may also refer to the wider district around the townland."
+},
+"Bohonagh": {
+"q": "Q4938208",
+"dis": false,
+"desc": "Archaeological site in Ireland",
+"lat": 51.580102,
+"lon": -8.998987,
+"img": "BohonaghSteinkreis.jpg",
+"x": "Bohonagh is an axial stone circle located 2.4 km east of Rosscarbery, County Cork, Ireland. The circle is thought to date from the Bronze Age."
+},
+"Eightercua": {
+"q": "Q1644306",
+"dis": false,
+"desc": "Stone tomb in Ireland",
+"lat": 51.81491389,
+"lon": -10.158075,
+"img": "Eightercua_Stone_Alignment,_Ring_of_Kerry_(506549)_(27422902643).jpg",
+"x": "Eightercua Irish: Íoċtar Ċua (or possibly Íoċtar Ċuan), meaning ' \"the place or holy place or harbor\" that is Íoċ or \"below\" - the word is a specifically geographical term that does not adequately translate into English which does not designate a \"place down below\" with categorically geographical differentiation') is a four-stone alignment (stone-row) Megalithic tomb, located 1.5 km south-south-east of Waterville, Kerry, Ireland. The tallest stone reaches 10 feet in height, and the alignment streaches for 25 feet in an east-west direction."
+},
+"Grange stone circle": {
+"q": "Q2341283",
+"dis": false,
+"desc": "Stone circle in County Limerick, Ireland",
+"lat": 52.514238,
+"lon": -8.5418895,
+"img": "Grange_stone_circle.jpg",
+"x": "Grange stone circle (Irish: Lios na Gráinsí, meaning 'Fort of the Grange') is a stone circle in County Limerick, Ireland. It is located 300m west of Lough Gur, 4 km north of Bruff."
+},
+"Brownshill dolmen": {
+"q": "Q33313",
+"dis": false,
+"desc": "Dolmen in County Carlow, Ireland",
+"lat": 52.837337,
+"lon": -6.881004,
+"img": "Brownshill_Dolmen-1.jpg",
+"x": "Brownshill Dolmen (Irish: Dolmain Chnoc an Bhrúnaigh) is a very large megalithic portal tomb situated 3 km east of Carlow, in County Carlow, Ireland. Its capstone weighs an estimated 150 metric tons, and is reputed to be the heaviest in Europe."
+},
+"Mullaghmast": {
+"q": "Q6934083",
+"dis": false,
+"desc": "Hill and prehistoric site in Ireland",
+"lat": 53.01,
+"lon": -6.85222222,
+"img": "MULLAGHMAST_STANDING_STONE.JPG",
+"x": "Mullaghmast (Irish: Mullach Maistín; modern English spelling: Mullamast) is a hill in the south of County Kildare, Ireland, near the village of Ballitore and near the borders with counties Wicklow, Laois and Carlow. It was an important site in prehistory, in early history and again in more recent times."
+},
+"Hill of Allen": {
+"q": "Q1568968",
+"dis": false,
+"desc": "Hill in County Kildare, Ireland",
+"lat": 53.22944444,
+"lon": -6.86388889,
+"img": "HillofAllen25.JPG",
+"x": "The Hill of Allen (Cnoc Alúine in Modern Irish, earlier Cnoc Almaine; also Hill of Almu ) is a volcanic hill situated in the west of County Kildare, Ireland, beside the village of Allen. According to Irish Mythology, it was the seat of the hunter-warrior Fionn mac Cumhaill and the Fianna."
+},
+"Caherconree": {
+"q": "Q691575",
+"dis": false,
+"desc": "Mountain in County Kerry, Ireland",
+"lat": 52.20302889,
+"lon": -9.85372472,
+"img": "Caherconree_and_Caherconree_Fort.jpg",
+"x": "Caherconree (Irish: Cathair Conraoi, meaning ''Cú Roí’s stone fort') at 835 metres (2,740 ft), is the 20th–highest peak in Ireland on the Arderin scale, and the 27th–highest peak on the Vandeleur-Lynam scale.  Caherconree is the 2nd-highest mountain in the Slieve Mish Mountains in the Dingle Peninsula in County Kerry, Ireland, and one of its southerly spurs is the site of an ancient stone promontory fort, which is a protected National Monument."
+},
+"Longstone Rath": {
+"q": "Q25247613",
+"dis": false,
+"desc": "Ringfort in County Tipperary, Ireland",
+"lat": 52.506051,
+"lon": -8.297753,
+"img": "Longstone,_Cullen.jpg",
+"x": "Longstone Rath (Irish: Ráth na Cloiche Fada) is a ringfort (rath) and National Monument located in County Tipperary, Ireland."
+},
+"Punchestown Longstone": {
+"q": "Q24196389",
+"dis": false,
+"desc": "Standing stone in County Kildare, Ireland",
+"lat": 53.191839,
+"lon": -6.628381,
+"img": "PUNCHESTOWN_GREAT_STANDING_STONE.JPG",
+"x": "Punchestown Longstone is a menhir (standing stone) and  national monument near Naas in Ireland."
+},
+"Knockdrum Stone Fort": {
+"q": "Q24196450",
+"dis": false,
+"desc": "Circular stone ringfort in County Cork, Ireland",
+"lat": 51.5265,
+"lon": -9.1937,
+"img": "Knockdrum_2.jpg",
+"x": "Knockdrum Stone Fort is a circular stone rath, ringfort, or hilltop fort near Castletownshend in County Cork, Ireland. It was restored before 1860, and there were archaeological excavations from 1930–31."
+},
+"Shrough Passage Tomb": {
+"q": "Q28232039",
+"dis": false,
+"desc": "Passage grave in County Tipperary, Ireland",
+"lat": 52.42692,
+"lon": -8.232801,
+"x": "Shrough Passage Tomb () is a passage grave and National Monument located atop Slievenamuck, County Tipperary, Ireland."
+},
+"Kilmogue Portal Tomb": {
+"q": "Q1235940",
+"dis": false,
+"desc": "Dolmen in County Kilkenny, Ireland",
+"lat": 52.403143,
+"lon": -7.262261,
+"img": "Kilmogue_Dolmen_or_\"Leac_an_Scail\".jpg",
+"x": "Kilmogue Portal Tomb, also called Leac an Scail, is a dolmen (portal tomb) and National Monument located in County Kilkenny, Ireland."
+},
+"Altar Wedge Tomb": {
+"q": "Q2553968",
+"dis": false,
+"desc": "Wedge-shaped gallery grave in County Cork, Ireland",
+"lat": 51.513756,
+"lon": -9.644037,
+"img": "Altair_Burial_Tomb,_Schull,_Co._Cork.jpg",
+"x": "The Altar Wedge Tomb is a wedge-shaped gallery grave and national monument located outside the village of Schull, in County Cork, Ireland."
+},
+"Island Wedge Tomb": {
+"q": "Q30593624",
+"dis": false,
+"desc": "Wedge-shaped gallery grave in County Cork, Ireland",
+"lat": 52.0677,
+"lon": -8.5796,
+"img": "Megawal50.png",
+"x": "The Island Wedge Tomb is a wedge-shaped gallery grave and National Monument located southeast of Mallow in County Cork, Ireland."
+},
+"Dunmore Head": {
+"q": "Q26716192",
+"dis": false,
+"desc": "Place in Kerry, Ireland",
+"lat": 52.10861111,
+"lon": -10.48166667,
+"img": "Dunmore-Head_Dingle-Peninsula.jpg",
+"x": "Dunmore Head (Irish: An Dún Mór) is a promontory in the westernmost part of the Dingle Peninsula, located in the barony of Corca Dhuibhne in southwest County Kerry, Ireland. The headland, together with parts of Mount Eagle's northern slopes is formed from steeply dipping beds of the cross-bedded sandstones of the Eask Sandstone Formation, dating from the Devonian period and traditionally referred to as the Old Red Sandstone."
+},
+"Leacanabuaile": {
+"q": "Q1029426",
+"dis": false,
+"desc": "Stone ringfort in County Kerry, Ireland",
+"lat": 51.958258,
+"lon": -10.261868,
+"x": "Leacanabuaile is a stone ringfort (cashel) and National Monument in County Kerry, Ireland. Leacanabuaile is immediately northwest of Cahergal, 3 km (1.9 mi) northwest of Cahirciveen."
+},
+"Glanfahan": {
+"q": "Q55164942",
+"dis": false,
+"desc": "Townland on the Dingle Peninsula, Ireland",
+"lat": 52.100713,
+"lon": -10.434301,
+"img": "Bee_Hive_hut_near_Slea_Head_-_geograph.org.uk_-_1722904.jpg",
+"x": "Glanfahan is a townland on the Dingle Peninsula, Ireland, notable for its large collection of clocháns, which form a National Monument."
+},
+"Knockroe Passage Tomb": {
+"q": "Q15057068",
+"dis": false,
+"desc": "Neolithic passage tomb",
+"lat": 52.43166667,
+"lon": -7.39972222,
+"img": "County_Kilkenny_-_Knockroe_Passage_Tomb_-_20190909104959.jpg",
+"x": "Knockroe Passage Tomb is a prehistoric site, of the Neolithic period, in the townland of Knockroe in County Kilkenny, Ireland, about 10 km north of Carrick-on-Suir. It is known locally as \"The Caiseal\"."
+},
+"Clogher": {
+"q": "Q2283248",
+"dis": false,
+"desc": "Village in County Tyrone, Northern Ireland",
+"lat": 54.416667,
+"lon": -7.2,
+"img": "ClogherCathedral.JPG",
+"x": "Clogher (from Irish Clochar, meaning 'stony place'; , ) is a village and civil parish in the border area of south County Tyrone, Northern Ireland. It lies on the River Blackwater, about 6 miles (10 km) from the border crossing to County Monaghan."
+},
+"Dromore": {
+"q": "Q411874",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Dromore may refer to:"
+},
+"Donegore": {
+"q": "Q1702634",
+"dis": false,
+"desc": "Hill and parish in County Antrim, Northern Ireland",
+"lat": 54.735,
+"lon": -6.136,
+"x": "Donegore (historically Dunogcurra, from Irish  Dún Ó gCorra 'stronghold of the O'Corra') is the name of a hill, a townland, a small cluster of residences, and a civil parish in the historic barony of Antrim Upper, County Antrim, Northern Ireland. Donegore lies approximately 5 miles (8 km) east of Antrim town."
+},
+"Tara Brooch": {
+"q": "Q1922572",
+"dis": false,
+"desc": "Irish Celtic brooch",
+"img": "Spillone_di_tara,_da_bettystown,_contea_di_meath,_viii_secolo_02.jpg",
+"x": "The Tara Brooch is an Irish Celtic brooch, dated to the late 7th or early 8th century. It is of the pseudo-penannular type (with a fully closed head or hoop), and made from bronze, silver and gold."
+},
+"Giant's Ring": {
+"q": "Q822992",
+"dis": false,
+"desc": "Neolithic henge monument",
+"lat": 54.54027778,
+"lon": -5.95,
+"img": "Northern_Ireland_Belfast_Giants_Ring_001.jpg",
+"x": "The Giant's Ring is a henge monument at Ballynahatty, near Shaw's Bridge, Belfast, Northern Ireland. The site is a State Care Historic Monument and also a Site of Special Scientific Interest."
+},
+"Mount Stewart": {
+"q": "Q155885",
+"dis": false,
+"desc": "Historic residence in Northern Ireland",
+"lat": 54.555,
+"lon": -5.608,
+"img": "Mount_Stewart_April_2011.jpg",
+"x": "Mount Stewart is a 19th-century house and garden in County Down, Northern Ireland, owned by the National Trust. Situated on the east shore of Strangford Lough, a few miles outside the town of Newtownards and near Greyabbey, it was the Irish seat of the Stewart family, Marquesses of Londonderry."
+},
+"Boa Island": {
+"q": "Q887472",
+"dis": false,
+"desc": "Island in County Fermanagh, Northern Ireland",
+"lat": 54.51666667,
+"lon": -7.83333333,
+"img": "BoaIslandShore.jpg",
+"x": "Boa Island (from Irish Badhbha) is an island near the north shore of Lower Lough Erne in County Fermanagh, Northern Ireland. It is 16 miles (26 km) from Enniskillen town."
+},
+"Teltown": {
+"q": "Q104269676",
+"dis": false,
+"desc": "Townland in Leinster, Ireland",
+"lat": 53.700264,
+"lon": -6.766548,
+"x": "Teltown (Irish: Tailtin) is a townland in County Meath, Ireland. It lies, in a Gaeltacht area, between Oristown and Donaghpatrick, near Kells."
+},
+"Clermont Carn": {
+"q": "Q5131916",
+"dis": false,
+"desc": "Mountain in County Louth, Ireland",
+"lat": 54.0801,
+"lon": -6.3215,
+"img": "Clermont_Cairn_-_geograph.org.uk_-_980030.jpg",
+"x": "Clermont Carn (Irish: Carnán Mhaighréid Náir, meaning 'cairn of noble Margaret'), also known as Black Mountain, is a mountain that rises to 510 metres (1,670 ft) in the Cooley Mountains of County Louth, Ireland. It is at the border with Northern Ireland, and is also the location of the Clermont Carn transmission site."
+},
+"Haughey's Fort": {
+"q": "Q5682429",
+"dis": false,
+"desc": "Hill fort in County Armagh, Northern Ireland",
+"lat": 54.345,
+"lon": -6.759,
+"img": "NavanFortBronzeAgeVit_(2).JPG",
+"x": "Haughey's Fort is a hill fort in County Armagh, Northern Ireland, 2+1⁄4 miles (3.6 km) west of the city of Armagh. It is named after the farmer who owned the land it is situated on in the later 19th century."
+},
+"Faughart": {
+"q": "Q5438072",
+"dis": false,
+"desc": "Area in County Louth, Ireland",
+"lat": 54.04305556,
+"lon": -6.38472222,
+"img": "RoundTowerFaughart.jpg",
+"x": "Faughart or Fochart (Irish: Fochaird) is an area north of Dundalk in County Louth, Ireland. The Hill of Faughart is the site of early Christian church ruins and a medieval graveyard, as well as a shrine to Saint Brigid."
+},
+"Ballylumford Dolmen": {
+"q": "Q1235913",
+"dis": false,
+"desc": "Dolmen in County Antrim, Northern Ireland",
+"lat": 54.84166667,
+"lon": -5.77388889,
+"img": "BallylumfordDolmen(DonMcCluney)Jul2007.jpg",
+"x": "The Ballylumford Dolmen is a dolmen in County Antrim, Northern Ireland. It is near the north-west tip of the Islandmagee peninsula by Ballylumford power station."
+},
+"Goward Dolmen": {
+"q": "Q1422260",
+"dis": false,
+"desc": "Dolmen in Northern Ireland",
+"lat": 54.21305,
+"lon": -6.09441,
+"img": "Goward_Dolmen.jpg",
+"x": "Goward Dolmen is a megalithic dolmen or cromlech situated between Hilltown and Castlewellan in County Down, Northern Ireland, two miles from Hilltown. It is in a farmer's field in the townland of Goward, in the parish of Clonduff."
+},
+"Slieve na Calliagh": {
+"q": "Q7540441",
+"dis": false,
+"desc": "Hills and tombs in County Meath, Ireland",
+"lat": 53.74452,
+"lon": -7.11167,
+"img": "County_Meath_-_Loughcrew_-_20180623221841.jpg",
+"x": "Slieve na Calliagh (Irish: Sliabh na Caillí or Sliabh na Cailleach, meaning 'the Cailleach's mountain') are a range of hills and ancient burial site near Oldcastle, County Meath, Ireland. The summit is 276 metres (906 ft), the highest point in the county."
+},
+"Black Pig's Dyke": {
+"q": "Q2974579",
+"dis": false,
+"desc": "Linear earthworks in Ireland",
+"lat": 54.3886,
+"lon": -8.1097,
+"img": "Pirosmani._Boar.jpg",
+"x": "The Black Pig's Dyke (Irish: Claí na Muice Duibhe) or Worm's Ditch (Irish: Claí na Péiste) is a series of discontinuous linear earthworks in southwest Ulster and northeast Connacht, Ireland. Remnants can be found in north County Leitrim, north County Longford, County Cavan, County Monaghan and County Fermanagh (see the map below)."
+},
+"Annagassan": {
+"q": "Q2850660",
+"dis": false,
+"desc": "Village in County Louth, Ireland",
+"lat": 53.88333333,
+"lon": -6.35,
+"img": "Annagassan_bridge.jpg",
+"x": "Annagassan (Irish: Áth na gCasán, meaning 'ford of the paths') is a village in the townland of Ballynagassan, County Louth, Ireland. It sits where the River Glyde enters the Irish Sea."
+},
+"Knockninny": {
+"q": "Q4111469",
+"dis": false,
+"desc": "Place in Northern Ireland, United Kingdom",
+"lat": 54.1827,
+"lon": -7.5652,
+"img": "Minor_road_up_Knockninny_Hill_-_geograph.org.uk_-_382857.jpg",
+"x": "Knockninny (from Irish  Cnoc Ninnidh 'St. Ninnidh's hill') is a barony in County Fermanagh, Northern Ireland."
+},
+"Aghnaskeagh Cairns": {
+"q": "Q15053669",
+"dis": false,
+"desc": "Irish monument",
+"lat": 54.061279,
+"lon": -6.357918,
+"x": "Aghnaskeagh Cairns is a chambered cairn and portal tomb forming a national monument in County Louth, Ireland."
+},
+"Rockmarshall Court Tomb": {
+"q": "Q20758261",
+"dis": false,
+"desc": "Court cairn in County Louth, Ireland",
+"lat": 54.009185,
+"lon": -6.284757,
+"img": "Court_Tomb_at_Rockmarshall_-_geograph.org.uk_-_5552757.jpg",
+"x": "Rockmarshall Court Tomb is a court cairn and National Monument located on the Cooley Peninsula, Ireland."
+},
+"Dún Dealgan Motte": {
+"q": "Q28232396",
+"dis": false,
+"desc": "Motte and National Monument",
+"lat": 54.013889,
+"lon": -6.430278,
+"img": "Cuchulainn's_Castle1.jpg",
+"x": "Dún Dealgan Motte is a motte and National Monument in Dundalk, Ireland."
+},
+"Knockmany Passage Tomb": {
+"q": "Q1777348",
+"dis": false,
+"desc": "Neolithic monument in County Tyrone, Northern Ireland",
+"lat": 54.4475,
+"lon": -7.15944444,
+"img": "Queen_Anya's_Tomb_-_geograph.org.uk_-_150185.jpg",
+"x": "Knockmany passage tomb, or Anya's Cove, is an ancient burial monument on the summit of Knockmany Hill, near the village of Augher in County Tyrone, Northern Ireland. It is the remains of a Neolithic passage tomb and its stones are decorated with rare megalithic art."
+},
+"Dowth Hall": {
+"q": "Q110442918",
+"dis": false,
+"desc": "Georgian country house estate in County Meath, Ireland",
+"lat": 53.705428,
+"lon": -6.439984,
+"img": "Outing_to_Dowth,_Co._Meath_(3)_-_geograph.org.uk_-_2072061.jpg",
+"x": "Dowth Hall is a Georgian country house and estate near Dowth in County Meath, Ireland. Built in 1760 for the Netterville family, the 420 acre estate occupies a large part of the archaeological site which makes up the Brú na Bóinne UNESCO World Heritage Site landscape encompassing Dowth passage tomb."
+},
+"Rathlin Island": {
+"q": "Q1136111",
+"dis": false,
+"desc": "Island of County Antrim, Northern Ireland",
+"lat": 55.295,
+"lon": -6.1975,
+"img": "Rathlin_Island_by_Sentinel-2.jpg",
+"x": "Rathlin Island (Irish: Reachlainn, pronounced [ˈɾˠaxlən̠ʲ]; Local Irish dialect: Reachraidh, Irish pronunciation: [ˈɾˠaxɾˠi]; Scots: Racherie) is an island and civil parish off the coast of Northern Ireland. It is part of County Antrim and is Northern Ireland's northernmost point."
+},
+"Rathcroghan": {
+"q": "Q1009358",
+"dis": false,
+"desc": "Complex of archaeological sites in Roscommon, Ireland",
+"lat": 53.802,
+"lon": -8.304,
+"img": "Rathcroghan_Mound.png",
+"x": "Rathcroghan (Irish: Ráth Cruachan, meaning 'ringfort of Cruachan') is a complex of archaeological sites near Tulsk in County Roscommon, Ireland. It has been identified as the site of Cruachan or Cruachu, the traditional capital of the Connachta, the prehistoric and early medieval rulers of the kingdom of Connacht."
+},
+"Dunseverick": {
+"q": "Q1266261",
+"dis": false,
+"desc": "Hamlet in County Antrim, Northern Ireland",
+"lat": 55.236,
+"lon": -6.456,
+"img": "DunseverickCastle.jpg",
+"x": "Dunseverick (from Irish  Dún Sobhairce 'Sobhairce's fort') is a hamlet near the Giant's Causeway in County Antrim, Northern Ireland. The name is also the alias for the townland of Feigh."
+},
+"Cahercommaun": {
+"q": "Q369004",
+"dis": false,
+"desc": "Ringfort in County Clare, Ireland",
+"lat": 53.01472222,
+"lon": -9.07055556,
+"img": "Cahercommaun_close_up.jpg",
+"x": "Cahercommaun (Irish: Cathair Chomáin), sometimes Cahercommane is a triple stone ringfort on the south-east edge of the Burren area, in Kilnaboy, near the rural village of Carran, in County Clare, Ireland. It was built in the 9th century."
+},
+"Banagher": {
+"q": "Q2282869",
+"dis": false,
+"desc": "Town in County Offaly, Leinster, Ireland",
+"lat": 53.183333,
+"lon": -7.983333,
+"img": "Banagher_Bridge_and_Maltings_-_geograph.org.uk_-_585653.jpg",
+"x": "Banagher (Irish: Beannchar or Beannchar na Sionna) is a town in Ireland, located in the midlands, on the western edge of County Offaly in the province of Leinster, on the banks of the River Shannon. The town had a population of 3,000 at the height of its economic growth in the mid-19th century."
+},
+"Ardcroney": {
+"q": "Q4068942",
+"dis": false,
+"desc": "Village in County Tipperary, Ireland",
+"lat": 52.93666667,
+"lon": -8.15416667,
+"img": "Ardcroney_(525088303).jpg",
+"x": "Ardcroney, officially Ardcrony (Irish: Ard Cróine, meaning 'Cronia's height'), is a village and townland in County Tipperary, Ireland, 9 km (5.6 mi) north of Nenagh. It also forms a civil parish in the historical barony of Ormond Lower."
+},
+"Grianan of Aileach": {
+"q": "Q239599",
+"dis": false,
+"desc": "Hillfort in County Donegal, Ireland",
+"lat": 55.02379444,
+"lon": -7.42759167,
+"img": "Grianan_of_Aileach_Donegal.jpg",
+"x": "The Grianán of Aileach ( GREE-nən əv AL-yə(kh); Irish: Grianán Ailigh [ˌɟɾʲiənˠaːnˠ ˈalʲiː]), sometimes anglicised as Greenan Ely or, locally, as Greenan Fort, is a hillfort atop the 244 metres (801 ft) high Greenan Mountain at Burt on the Inishowen Peninsula in County Donegal, Ireland. The main structure is a 19th-century reconstruction of a stone ringfort, thought to have been built by the Northern Uí Néill, in the sixth or seventh century CE; although there is evidence that the site had been in use before the fort was built."
+},
+"Poulnabrone dolmen": {
+"q": "Q153645",
+"dis": false,
+"desc": "Dolmen in the Burren, County Clare, Ireland",
+"lat": 53.0486903,
+"lon": -9.1400214,
+"img": "Paulnabrone.jpg",
+"x": "Poulnabrone dolmen (Irish: Poll na Brón, lit. 'Hole of the Quernstone') is a large dolmen (or  cromlech, a type of single-chamber portal tomb) located in the Burren, County Clare, Ireland. Situated on one of the region's most desolate and highest points, it comprises three standing portal stones supporting a heavy horizontal capstone and dates to the early Neolithic period, with estimates from 3800 and 3200 BC. Although not the largest, it is the best known of the approximately 172 dolmens in Ireland."
+},
+"Hill of Uisneach": {
+"q": "Q1292728",
+"dis": false,
+"desc": "Hill in County Westmeath, Ireland",
+"lat": 53.49,
+"lon": -7.562,
+"img": "Hill_of_Uisneach.jpg",
+"x": "The Hill of Uisneach or Ushnagh (Irish: Uisneach or Cnoc Uisnigh) is a hill and ancient ceremonial site in the barony of Rathconrath in County Westmeath, Ireland. It is a protected national monument."
+},
+"Rathmore": {
+"q": "Q7295662",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Rathmore may refer to:"
+},
+"Dunmore Cave": {
+"q": "Q1258903",
+"dis": false,
+"desc": "Limestone cave in County Kilkenny, Ireland",
+"lat": 52.73388889,
+"lon": -7.24666667,
+"img": "Entrance_to_Dunmore_Cave.jpg",
+"x": "Dunmore Cave (from Irish  Dún Mór 'great fort') is a limestone solutional cave in Ballyfoyle, County Kilkenny, Ireland. It is formed in Lower Carboniferous (Viséan) limestone of the Clogrenan Formation."
+},
+"Dún Aonghasa": {
+"q": "Q1265205",
+"dis": false,
+"desc": "Hill fort on Inis Mór, western Ireland",
+"lat": 53.12583333,
+"lon": -9.76805556,
+"img": "Dun_Aonghasa_(cropped).JPG",
+"x": "Dún Aonghasa (unofficial anglicised version Dun Aengus) is the best-known of several prehistoric hill forts on the Aran Islands of County Galway, Ireland. It lies on Inis Mór, at the edge of a 100-metre-high (330 ft) cliff."
+},
+"Lough Lene": {
+"q": "Q1633096",
+"dis": false,
+"desc": "Lake in north County Westmeath, Ireland",
+"lat": 53.66472222,
+"lon": -7.23694444,
+"img": "Lough-lene1.jpg",
+"x": "Lough Lene (, lokh LEEN; Irish: Loch Léinn) is a lake situated in north County Westmeath, Ireland, between the villages of Castlepollard, Collinstown and Fore.\nIt has a rich and varied history, including several prehistoric burial sites, old ruins, a number of ancient village-type communal circular dwellings locally called ringforts, stiles, and mass paths."
+},
+"Mount Sandel": {
+"q": "Q6923451",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Mount Sandel may refer to:"
+},
+"Tievebulliagh": {
+"q": "Q1141583",
+"dis": false,
+"desc": "Mountain in Northern Ireland",
+"lat": 55.07419,
+"lon": -6.13302,
+"img": "Tievebulliagh(AnneBurgess)May2007.jpg",
+"x": "Tievebulliagh (from Irish Taobh Builleach) is a 402-metre-high (1,319 ft) mountain in the Glens of Antrim, Northern Ireland. It forms part of the watershed between Glenaan to the north and Glenballyemon to the south."
+},
+"Brandon Hill": {
+"q": "Q4956906",
+"dis": false,
+"desc": "Mountain in County Kilkenny, Ireland",
+"lat": 52.509704,
+"lon": -6.974251,
+"img": "BrandonHill91.jpg",
+"x": "Brandon Hill (Irish: Cnoc Bhréanail) is the highest mountain in County Kilkenny, Ireland, with an elevation of 515 m (1,690 ft) and prominence at 448 m (1,470 ft).  The South Leinster Way,  a long-distance trail, meandering through the Barrow Valley and traverses Brandon Hill."
+},
+"Beltany": {
+"q": "Q20818096",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Beltany may refer to:"
+},
+"Carnfree": {
+"q": "Q5044042",
+"dis": false,
+"desc": "Bronze-age mound in Ireland",
+"x": "Carnfree (Irish Carn Fraoich, Fráech's cairn) is a site south of the village of Tulsk in Roscommon that also lies close to the more celebrated ancient landscape of Rathcroghan. The chief feature here is the bronze-age mound of Carnfree itself, believed to be the cairn of the Connacht warrior Fráech, that was used as an inauguration place up to late medieval times."
+},
+"Knockroe": {
+"q": "Q6422936",
+"dis": false,
+"desc": "Townland in County Tipperary, Ireland",
+"lat": 52.63916694,
+"lon": -7.78741806,
+"x": "Knockroe is a townland containing a little over 363 acres  in Moycarky civil parish and in the ecclesiastical parish of Moycarkey, Littleton, Two-Mile-Borris, in County Tipperary, Ireland.\nIts population at the time of the 1891 census was 65; in 1901 it was 54; and, in 1911, it was 44, of whom 28 were male and 16 female."
+},
+"White Park Bay": {
+"q": "Q16903231",
+"dis": false,
+"desc": "Beach in Country Antrim, Northern Ireland",
+"lat": 55.23222222,
+"lon": -6.40472222,
+"img": "White_Park_Bay_-_geograph.org.uk_-_820002.jpg",
+"x": "White Park Bay (also spelled Whitepark Bay) is a bay and three-mile long beach located near Ballycastle, County Antrim, on the north coast of Northern Ireland, along the Giant’s Causeway Coastal Route. Sheep and cattle graze the hills and beach along the bay, which has been under the care of the National Trust for Places of Historic Interest or Natural Beauty since 1938."
+},
+"Clonfinlough Stone": {
+"q": "Q1102243",
+"dis": false,
+"desc": "Rock art in County Offaly, Ireland",
+"lat": 53.317058,
+"lon": -7.936997,
+"img": "Carved_Stone,_Clonfinlough_-_geograph.org.uk_-_245804.jpg",
+"x": "The Clonfinlough Stone is a piece of rock art and National Monument located near Kinnitty, County Offaly, Ireland."
+},
+"Magh Adhair": {
+"q": "Q28196030",
+"dis": false,
+"desc": "Historic site in County Clare, Ireland",
+"lat": 52.841228,
+"lon": -8.828881,
+"img": "Magh_Adhair,_Toonagh,_Co_Clare_(geograph_1954103).jpg",
+"x": "Magh Adhair (Irish pronunciation: [ˌmˠaː ˈəiɾʲ]; \"Adair's plain\") is a former inauguration site and place of archaeological significance located near the village of Quin, County Clare, in Ireland. Traditionally known as the place in which the kings of Thomond were installed, most notably the O'Briens, the site itself consists of numerous monuments, including a mound, standing stone, fulacht fiadh and a bullaun stone."
+},
+"Ashleypark": {
+"q": "Q54870048",
+"dis": false,
+"desc": "Townland in Munster, Ireland",
+"lat": 52.93666667,
+"lon": -8.15416667,
+"x": "Ashleypark (Páirc Ashley in Irish) is a townland in the historical Barony of Ormond Upper, County Tipperary, Ireland."
+},
+"Freestone Hill": {
+"q": "Q112577873",
+"dis": false,
+"desc": "Burial cairn in Ireland",
+"lat": 52.6543,
+"lon": -7.1303,
+"img": "Freestone_Hill.jpg",
+"x": "Freestone Hill is a prehistoric burial cairn and Iron Age hillfort in County Kilkenny in Ireland. A lone thorn tree stands at its top."
+},
+"Bocan": {
+"q": "Q26710125",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Bocan may refer to:"
+},
+"Turlough Hill": {
+"q": "Q3542326",
+"dis": false,
+"desc": "Mountain and hydroelectric plant in Wicklow, Ireland",
+"lat": 53.02416667,
+"lon": -6.41638889,
+"img": "Turlough_Hill.jpg",
+"x": "Turlough Hill (Irish: Cnoc an Turlaigh, meaning 'Hill of the Turlach'), also known as Tomaneena (Irish: Tuaim an Aonaigh, meaning 'mound of the assembly/fair'), is a 681-metre-high (2,234 ft) mountain in County Wicklow in Ireland and site of Ireland's only pumped-storage hydroelectricity plant. The power station is owned and operated by the ESB and can generate up to 292 megawatts (392,000 hp) of electricity at times of peak demand."
+},
+"Doolin": {
+"q": "Q174802",
+"dis": false,
+"desc": "Coastal village in County Clare, Ireland",
+"lat": 53.016,
+"lon": -9.377,
+"img": "095_Fisher_Street_in_Doolin.jpg",
+"x": "Doolin (Irish: Dúlainn) is a coastal village in County Clare, Ireland, on the Atlantic coast. It is southwest of the spa town of Lisdoonvarna and 4 miles from the Cliffs of Moher."
+},
+"Mullaghmore": {
+"q": "Q3327613",
+"dis": true,
+"desc": "Topics referred to by the same term",
+"x": "Mullaghmore may refer to the following places in Ireland:"
+}
+},
+"r": {
+"Lough Boora": "Boora Bog",
+"Baltinglass Hill": "Rathcoran",
+"Eamhain Mhacha": "Navan Fort",
+"Glencolumbkille": "Glencolmcille",
+"Cahergal": "Cahergall",
+"Grange Stone Circle": "Grange stone circle",
+"Leac an Scail": "Kilmogue Portal Tomb",
+"Gallarus": "Gallarus Oratory",
+"Brownshill Dolmen": "Brownshill dolmen",
+"Emain Macha": "Navan Fort",
+"Knockmany": "Knockmany Passage Tomb",
+"Grianán of Aileach": "Grianan of Aileach",
+"Ardcrony": "Ardcroney",
+"Dún Aengus": "Dún Aonghasa",
+"Uisneach": "Hill of Uisneach",
+"Poulnabrone": "Poulnabrone dolmen",
+"Oweynagat": "Rathcroghan"
+}
+}
