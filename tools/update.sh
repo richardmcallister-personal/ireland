@@ -1,0 +1,11 @@
+#!/bin/sh
+# Rebuild site/data from Wikipedia + Wikidata. Every response is cached in tools/data/cache; delete that folder for a full refresh.
+set -e
+cd "$(dirname "$0")/.."
+python3 tools/fetch_pages.py     # category crawl -> tools/data/pages.json
+python3 tools/build_data.py      # page details, Wikidata claims, intros, links -> tools/data/gathered.json
+python3 tools/assemble.py        # first pass (writes yearlinks.json)
+python3 tools/years.py           # "<year> in Ireland" wikitext + coordinates
+python3 tools/assemble.py
+python3 tools/dib.py             # Dictionary of Irish Biography links via doi.org
+python3 tools/assemble.py        # final: site/data/events.json + people.json, prints a check report

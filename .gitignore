@@ -1,0 +1,4 @@
+tools/data/cache/
+tools/data/gathered.json
+__pycache__/
+.DS_Store

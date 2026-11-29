@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Person · Ireland 1912–1923</title><link rel="stylesheet" href="../ih.css"></head><body>
+<main id="main"><p class="label" id="life">Person</p><h1 id="h">Loading…</h1>
+<div class="two"><div><div class="card" id="lead"></div><h2>In the timeline</h2><div class="card"><ul class="tl" id="events"></ul></div></div>
+<aside><div class="card"><dl class="facts" id="facts"></dl></div><h2>Sources</h2><div class="card"><ul class="src" id="src"></ul></div></aside></div></main>
+<script src="../ih.js"></script><script>
+IH.shell('people');
+Promise.all([IH.json('events'),IH.json('people')]).then(function(r){
+  var ev=r[0],pp=r[1],E=IH.esc,id=IH.qs('id'),p=pp.filter(function(x){return x.id===id})[0];
+  if(!p){document.getElementById('h').textContent='Person not found';return;}
+  document.title=p.n+' · Ireland 1912–1923';
+  document.getElementById('h').textContent=p.n;document.getElementById('life').textContent=IH.life(p);
+  if(p.desc)document.getElementById('lead').innerHTML='<p>'+E(p.desc)+'</p>';IH.wikiLead(p.w,document.getElementById('lead'));
+  var f='';if(p.b)f+='<dt>Born</dt><dd>'+E(IH.fmtDate(p.b))+'</dd>';if(p.dd)f+='<dt>Died</dt><dd>'+E(IH.fmtDate(p.dd))+'</dd>';
+  if(p.r&&p.r.length)f+='<dt>Part</dt><dd>'+p.r.map(function(x){return '<a href="../people/?role='+encodeURIComponent(x)+'">'+E(x)+'</a>'}).join('<br>')+'</dd>';
+  document.getElementById('facts').innerHTML=f;
+  var mine=ev.filter(function(e){return (e.p||[]).indexOf(p.id)>=0});
+  document.getElementById('events').innerHTML=mine.length?mine.map(function(e){return IH.evRow(e,true)}).join(''):'<li>No linked events yet.</li>';
+  var s='';if(p.dib)s+='<li><a href="https://www.dib.ie/biography/'+encodeURIComponent(p.dib)+'">Dictionary of Irish Biography</a><small>Scholarly life, Royal Irish Academy</small></li>';
+  s+='<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(p.w.replace(/ /g,'_'))+'">Wikipedia: '+E(p.w)+'</a></li><li><a href="https://www.wikidata.org/wiki/'+p.id+'">Wikidata '+p.id+'</a><small>Source of the dates shown here</small></li>';
+  s+='<li><a href="https://bmh.militaryarchives.ie/">Bureau of Military History</a><small>Search witness statements for this name</small></li><li><a href="https://nationalarchives.ie/collections/search-the-census/">Census 1901 and 1911</a><small>Household returns</small></li>';
+  document.getElementById('src').innerHTML=s;
+});
+</script></body></html>

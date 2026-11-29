@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Timeline · Ireland 1912–1923</title><meta name="description" content="Every dated event in Ireland from 1912 to 1923, filterable by year, theme and part of the decade."><link rel="stylesheet" href="../ih.css"></head><body>
+<main id="main"><p class="label">Timeline</p><h1 id="h">Every dated event, 1912 to 1923</h1><p class="lede" id="lede"></p>
+<div class="filters" id="fy" role="group" aria-label="Year"></div>
+<div class="filters" id="fk" role="group" aria-label="Theme"></div>
+<div class="filters"><input type="search" id="q" placeholder="Filter by word, e.g. Cork, ambush, election" aria-label="Filter events"></div>
+<p class="credit" id="count" aria-live="polite"></p><div id="list"></div></main>
+<script src="../ih.js"></script><script>
+IH.shell('timeline');
+Promise.all([IH.json('events'),IH.json('chapters')]).then(function(r){
+  var ev=r[0],ch=r[1],year=IH.qs('year')||'',kind='',part=IH.qs('part')||'',E=IH.esc;
+  var c=ch.filter(function(x){return x.id===part})[0];
+  if(c){document.getElementById('h').textContent=c.t+', '+c.yrs;document.getElementById('lede').textContent=c.p;}
+  function btn(v,l,cur){return '<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>'}
+  function draw(){
+    var fy=btn('','All years',year);for(var y=1912;y<=1923;y++)fy+=btn(''+y,y,year);
+    document.getElementById('fy').innerHTML=fy;
+    document.getElementById('fk').innerHTML=btn('','All themes',kind)+Object.keys(IH.KINDS).map(function(k){return btn(k,IH.KINDS[k],kind)}).join('');
+    var q=document.getElementById('q').value.trim().toLowerCase();
+    var rows=ev.filter(function(e){return (!year||e.d.slice(0,4)===year)&&(!kind||e.k===kind)&&(!c||year||(e.d>=c.from&&e.d<=c.to+'~'))&&(!q||(e.t+' '+(e.desc||'')).toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' events';
+    var h='',cy='';rows.forEach(function(e){var y=e.d.slice(0,4);if(y!==cy){h+=(cy?'</ul>':'')+'<h2 class="yearhead">'+y+'</h2><ul class="tl">';cy=y;}h+=IH.evRow(e)});
+    document.getElementById('list').innerHTML=h?h+'</ul>':'<p>No events match.</p>';
+  }
+  document.getElementById('fy').onclick=function(e){var b=e.target.closest('button');if(b){year=b.dataset.v;draw()}};
+  document.getElementById('fk').onclick=function(e){var b=e.target.closest('button');if(b){kind=b.dataset.v;draw()}};
+  document.getElementById('q').oninput=draw;draw();
+});
+</script></body></html>

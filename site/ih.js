@@ -1,0 +1,58 @@
+/* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
+var IH = (function () {
+  var NAV = [['', 'Home'], ['timeline/', 'Timeline'], ['people/', 'People'], ['map/', 'Map'], ['sources/', 'Sources'], ['about/', 'About']];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var KINDS = { politics: 'Politics', military: 'Conflict', labour: 'Labour', war: 'World War', society: 'Society', organisation: 'Organisations', election: 'Elections' };
+  var root = document.currentScript.src.replace(/ih\.js.*$/, '');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shell(cur) {
+    try { var t = localStorage.getItem('ih:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
+    var h = document.createElement('header'); h.className = 'site';
+    h.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="in"><a class="brand" href="' + root + '">Ireland 1912–1923<small>The revolutionary decade</small></a><nav class="main" aria-label="Main">' +
+      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>';
+    document.body.insertBefore(h, document.body.firstChild);
+    var f = document.createElement('footer'); f.className = 'site';
+    f.innerHTML = '<div class="in"><div>Ireland 1912–1923. An index to the revolutionary decade.<br>Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0); every page links to its sources. <a href="' + root + 'about/">About and method</a></div><div><button type="button" id="ihTheme">Light / dark</button></div></div>';
+    document.body.appendChild(f);
+    document.getElementById('ihTheme').onclick = function () {
+      var d = document.documentElement, now = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+      var nx = now === 'dark' ? 'light' : 'dark'; d.setAttribute('data-theme', nx); try { localStorage.setItem('ih:theme', nx); } catch (e) { }
+    };
+  }
+  var cache = {};
+  function json(name) { return cache[name] || (cache[name] = fetch(root + 'data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json(); })); }
+  function fmtDate(d) {
+    if (!d) return '';
+    var p = d.split('-');
+    if (p.length === 1) return p[0];
+    if (p.length === 2) return MONTHS[+p[1] - 1] + ' ' + p[0];
+    return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
+  }
+  function fmtDay(d) { var p = d.split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1] - 1].slice(0, 3) : p.length === 2 ? MONTHS[+p[1] - 1].slice(0, 3) : ''; }
+  function evHref(e) { return root + 'event/?id=' + encodeURIComponent(e.id); }
+  function pHref(p) { return root + 'person/?id=' + encodeURIComponent(p.id); }
+  function evRow(e, full) {
+    return '<li' + (full ? ' class="full"' : '') + '><time datetime="' + esc(e.d) + '">' + esc(full ? fmtDate(e.d) : fmtDay(e.d)) + '</time><div><a href="' + evHref(e) + '">' + esc(e.t) + '</a>' +
+      (e.k && KINDS[e.k] ? '<span class="tag">' + KINDS[e.k] + '</span>' : '') + (e.desc ? '<span class="sub">' + esc(e.desc) + '</span>' : '') + '</div></li>';
+  }
+  function thumb(file, w) { return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + (w || 330); }
+  function initials(n) { return n.split(/\s+/).map(function (x) { return x[0]; }).slice(0, 2).join(''); }
+  function life(p) { return (p.b ? p.b.slice(0, 4) : '?') + '–' + (p.dd ? p.dd.slice(0, 4) : ''); }
+  function pCard(p) {
+    return '<a class="pcard" href="' + pHref(p) + '">' + '<span class="ph" aria-hidden="true">' + esc(initials(p.n)) + (p.img ? '<img loading="lazy" width="54" height="54" alt="" src="' + thumb(p.img, 120) + '" onerror="this.remove()">' : '') + '</span>' +
+      '<span><b>' + esc(p.n) + '</b><span>' + esc(life(p)) + (p.desc ? ' · ' + esc(p.desc) : '') + '</span></span></a>';
+  }
+  /* Wikipedia lead paragraph, fetched in the visitor's browser and credited. */
+  function wikiLead(title, el) {
+    if (!title) return;
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.extract) return;
+        var img = d.thumbnail && d.originalimage ? '<img class="hero-img" alt="" src="' + esc(d.thumbnail.source.replace(/\/\d+px-/, '/500px-')) + '" style="max-width:330px;float:right;margin:0 0 10px 16px">' : '';
+        el.innerHTML = img + '<p>' + esc(d.extract) + '</p><p class="credit">Text ' + (img ? 'and image ' : '') + 'from <a href="' + esc(d.content_urls.desktop.page) + '">Wikipedia: ' + esc(d.title) + '</a>, CC BY-SA 4.0' + (img ? ' (image licence on its file page)' : '') + '.</p>';
+      }).catch(function () { });
+  }
+  function qs(k) { return new URLSearchParams(location.search).get(k); }
+  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, thumb: thumb, life: life, root: root };
+})();

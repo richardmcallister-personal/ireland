@@ -1,0 +1,7 @@
+{
+  // Static site only: no Worker script yet. Worker and repo are both named "ireland".
+  "name": "ireland",
+  "compatibility_date": "2026-09-11",
+  "assets": { "directory": "./site" },
+  "observability": { "enabled": true }
+}

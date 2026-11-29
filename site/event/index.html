@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Event · Ireland 1912–1923</title><link rel="stylesheet" href="../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
+<main id="main"><p class="label" id="when">Event</p><h1 id="h">Loading…</h1>
+<div class="two"><div><p class="label" id="bg" hidden>Background</p><div class="card" id="lead"></div><h2>People mentioned</h2><div class="people" id="people"></div><h2>Around the same time</h2><div class="card"><ul class="tl" id="near"></ul></div></div>
+<aside><div class="card"><dl class="facts" id="facts"></dl></div><div id="mapwrap" hidden><h2>Where</h2><div id="mini" class="mini"></div></div><h2>Sources</h2><div class="card"><ul class="src" id="src"></ul></div></aside></div></main>
+<script src="../ih.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+IH.shell('timeline');
+Promise.all([IH.json('events'),IH.json('people')]).then(function(r){
+  var ev=r[0],pp=r[1],E=IH.esc,id=IH.qs('id'),i=ev.findIndex(function(e){return e.id===id}),e=ev[i];
+  if(!e){document.getElementById('h').textContent='Event not found';return;}
+  document.title=e.t+' · Ireland 1912–1923';
+  document.getElementById('h').textContent=e.t;document.getElementById('when').textContent=IH.fmtDate(e.d);
+  if(e.desc)document.getElementById('lead').innerHTML='<p>'+E(e.desc)+'</p>';
+  if(e.w)IH.wikiLead(e.w,document.getElementById('lead'));if(e.src||/^a\d/.test(e.id))document.getElementById('bg').hidden=false;
+  var f='<dt>Date</dt><dd>'+E(IH.fmtDate(e.d))+(e.ds==='text'?' <span class="tag">from article text</span>':'')+'</dd>';
+  if(e.end)f+='<dt>Until</dt><dd>'+E(IH.fmtDate(e.end))+'</dd>';
+  if(e.pl)f+='<dt>Where</dt><dd>'+E(e.pl)+'</dd>';if(e.k)f+='<dt>Theme</dt><dd>'+E(IH.KINDS[e.k]||e.k)+'</dd>';
+  f+='<dt>Year</dt><dd><a href="../timeline/?year='+e.d.slice(0,4)+'">'+e.d.slice(0,4)+' in full</a></dd>';
+  document.getElementById('facts').innerHTML=f;
+  var byId={};pp.forEach(function(p){byId[p.id]=p});
+  var ps=(e.p||[]).map(function(x){return byId[x]}).filter(Boolean);
+  document.getElementById('people').innerHTML=ps.length?ps.map(IH.pCard).join(''):'<p class="credit">No linked people yet.</p>';
+  document.getElementById('near').innerHTML=ev.slice(Math.max(0,i-3),i+4).filter(function(x){return x!==e}).map(function(x){return IH.evRow(x,true)}).join('');
+  var s='';if(e.src)s+='<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(e.src.replace(/ /g,'_'))+'">Wikipedia: '+E(e.src)+'</a><small>Source of this entry and its date (CC BY-SA 4.0)</small></li>';if(e.w)s+='<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(e.w.replace(/ /g,'_'))+'">Wikipedia: '+E(e.w)+'</a><small>'+(e.src?'Background article':'Article and its references')+'</small></li>';
+  if(e.q)s+='<li><a href="https://www.wikidata.org/wiki/'+e.q+'">Wikidata '+e.q+'</a><small>Structured record'+(e.ds==='wd'?'; source of the date':'')+'</small></li>';
+  s+='<li><a href="https://www.rte.ie/centuryireland/">Century Ireland</a><small>Contemporary press coverage, by date</small></li><li><a href="https://bmh.militaryarchives.ie/">Bureau of Military History</a><small>Witness statements, 1913 to 1921</small></li><li><a href="../sources/">All source collections</a></li>';
+  document.getElementById('src').innerHTML=s;
+  if(e.lat!=null&&window.L){document.getElementById('mapwrap').hidden=false;var m=L.map('mini',{scrollWheelZoom:false}).setView([e.lat,e.lon],11);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.marker([e.lat,e.lon]).addTo(m);}
+});
+</script></body></html>

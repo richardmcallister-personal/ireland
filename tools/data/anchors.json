@@ -1,0 +1,461 @@
+[
+{
+"d": "1912-04-11",
+"t": "Third Home Rule Bill introduced at Westminster",
+"w": "Government of Ireland Act 1914",
+"k": "politics"
+},
+{
+"d": "1912-04-15",
+"t": "Belfast-built RMS Titanic sinks on her maiden voyage",
+"w": "Sinking of the Titanic",
+"k": "society"
+},
+{
+"d": "1912-09-28",
+"t": "Ulster Day: the Ulster Covenant is signed against Home Rule",
+"w": "Ulster Covenant",
+"k": "politics",
+"pl": "Belfast City Hall"
+},
+{
+"d": "1913-01-13",
+"t": "Ulster Volunteer Force formally established",
+"w": "Ulster Volunteers",
+"k": "organisation"
+},
+{
+"d": "1913-08-26",
+"t": "Dublin tram workers strike; the Lockout begins",
+"w": "Dublin lock-out",
+"k": "labour",
+"pl": "Dublin"
+},
+{
+"d": "1913-08-31",
+"t": "Police baton-charge a crowd in Sackville Street, Dublin",
+"w": "Dublin lock-out",
+"k": "labour",
+"pl": "O'Connell Street"
+},
+{
+"d": "1913-11-19",
+"t": "Irish Citizen Army founded",
+"w": "Irish Citizen Army",
+"k": "organisation",
+"pl": "Liberty Hall"
+},
+{
+"d": "1913-11-25",
+"t": "Irish Volunteers founded at the Rotunda, Dublin",
+"w": "Irish Volunteers",
+"k": "organisation",
+"pl": "Rotunda Hospital"
+},
+{
+"d": "1914-03-20",
+"t": "Curragh incident: army officers say they would resign rather than move against Ulster",
+"w": "Curragh incident",
+"k": "military",
+"pl": "Curragh Camp"
+},
+{
+"d": "1914-04-02",
+"t": "Cumann na mBan founded in Dublin",
+"w": "Cumann na mBan",
+"k": "organisation"
+},
+{
+"d": "1914-04-24",
+"t": "Larne gun-running arms the Ulster Volunteers",
+"w": "Larne gun-running",
+"k": "military",
+"pl": "Larne"
+},
+{
+"d": "1914-07-26",
+"t": "Howth gun-running; troops fire on a crowd at Bachelor's Walk",
+"w": "Howth gun-running",
+"k": "military",
+"pl": "Howth"
+},
+{
+"d": "1914-08-04",
+"t": "United Kingdom declares war on Germany",
+"w": "Ireland and World War I",
+"k": "war"
+},
+{
+"d": "1914-09-18",
+"t": "Home Rule Act receives royal assent and is suspended for the war",
+"w": "Government of Ireland Act 1914",
+"k": "politics"
+},
+{
+"d": "1914-09-20",
+"t": "Redmond's Woodenbridge speech; the Volunteers split",
+"w": "John Redmond",
+"k": "politics",
+"pl": "Woodenbridge"
+},
+{
+"d": "1915-05-07",
+"t": "RMS Lusitania torpedoed off the Old Head of Kinsale",
+"w": "Sinking of the RMS Lusitania",
+"k": "war",
+"pl": "Old Head of Kinsale"
+},
+{
+"d": "1915-08-01",
+"t": "Funeral of O'Donovan Rossa at Glasnevin; Pearse's graveside oration",
+"w": "Jeremiah O'Donovan Rossa",
+"k": "politics",
+"pl": "Glasnevin Cemetery"
+},
+{
+"d": "1916-04-21",
+"t": "Roger Casement arrested at Banna Strand, County Kerry",
+"w": "Roger Casement",
+"k": "military",
+"pl": "Banna Strand"
+},
+{
+"d": "1916-04-24",
+"t": "Easter Rising begins; the Proclamation is read outside the GPO",
+"w": "Easter Rising",
+"k": "military",
+"pl": "General Post Office, Dublin"
+},
+{
+"d": "1916-04-29",
+"t": "Pearse orders the surrender of the Rising",
+"w": "Easter Rising",
+"k": "military",
+"pl": "Moore Street"
+},
+{
+"d": "1916-05-03",
+"t": "Executions of the Rising's leaders begin at Kilmainham Gaol",
+"w": "Easter Rising",
+"k": "military",
+"pl": "Kilmainham Gaol"
+},
+{
+"d": "1916-07-01",
+"t": "Battle of the Somme opens; heavy losses for the 36th (Ulster) Division",
+"w": "36th (Ulster) Division",
+"k": "war"
+},
+{
+"d": "1916-08-03",
+"t": "Roger Casement hanged at Pentonville Prison",
+"w": "Roger Casement",
+"k": "politics"
+},
+{
+"d": "1917-07-10",
+"t": "Éamon de Valera wins the East Clare by-election",
+"w": "1917 East Clare by-election",
+"k": "politics",
+"pl": "Ennis"
+},
+{
+"d": "1917-07-25",
+"t": "Irish Convention opens at Trinity College Dublin",
+"w": "Irish Convention",
+"k": "politics",
+"pl": "Trinity College Dublin"
+},
+{
+"d": "1917-09-25",
+"t": "Thomas Ashe dies after force-feeding on hunger strike",
+"w": "Thomas Ashe",
+"k": "politics",
+"pl": "Mater Misericordiae University Hospital"
+},
+{
+"d": "1917-10-25",
+"t": "Sinn Féin Ard Fheis elects de Valera president",
+"w": "Sinn Féin",
+"k": "politics",
+"pl": "Mansion House, Dublin"
+},
+{
+"d": "1918-03-06",
+"t": "Death of John Redmond",
+"w": "John Redmond",
+"k": "politics"
+},
+{
+"d": "1918-04-23",
+"t": "General strike against conscription",
+"w": "Conscription Crisis of 1918",
+"k": "politics"
+},
+{
+"d": "1918-05-17",
+"t": "'German Plot' arrests of Sinn Féin leaders",
+"w": "German Plot (Ireland)",
+"k": "politics"
+},
+{
+"d": "1918-10-10",
+"t": "RMS Leinster torpedoed in the Irish Sea",
+"w": "RMS Leinster",
+"k": "war",
+"pl": "Dún Laoghaire"
+},
+{
+"d": "1918-11-11",
+"t": "Armistice ends the First World War",
+"w": "Ireland and World War I",
+"k": "war"
+},
+{
+"d": "1918-12-14",
+"t": "General election: Sinn Féin wins 73 of Ireland's 105 seats",
+"w": "1918 Irish general election",
+"k": "politics"
+},
+{
+"d": "1919-01-21",
+"t": "First Dáil meets at the Mansion House; Soloheadbeg ambush the same day",
+"w": "First Dáil",
+"k": "politics",
+"pl": "Mansion House, Dublin"
+},
+{
+"d": "1919-02-03",
+"t": "De Valera escapes from Lincoln Gaol",
+"w": "Éamon de Valera",
+"k": "politics"
+},
+{
+"d": "1919-04-15",
+"t": "Limerick Soviet: general strike against military rule",
+"w": "Limerick Soviet",
+"k": "labour",
+"pl": "Limerick"
+},
+{
+"d": "1919-09-12",
+"t": "Dáil Éireann declared illegal",
+"w": "First Dáil",
+"k": "politics"
+},
+{
+"d": "1920-03-20",
+"t": "Tomás Mac Curtain, Lord Mayor of Cork, shot dead at home",
+"w": "Tomás Mac Curtain",
+"k": "military",
+"pl": "Cork (city)"
+},
+{
+"d": "1920-03-25",
+"t": "First Black and Tans arrive in Ireland",
+"w": "Black and Tans",
+"k": "military"
+},
+{
+"d": "1920-07-21",
+"t": "Expulsions of Catholic workers from the Belfast shipyards begin",
+"w": "The Troubles in Ulster (1920–1922)",
+"k": "society",
+"pl": "Harland & Wolff"
+},
+{
+"d": "1920-09-20",
+"t": "Sack of Balbriggan",
+"w": "Sack of Balbriggan",
+"k": "military",
+"pl": "Balbriggan"
+},
+{
+"d": "1920-10-25",
+"t": "Terence MacSwiney dies in Brixton Prison after 74 days on hunger strike",
+"w": "Terence MacSwiney",
+"k": "politics"
+},
+{
+"d": "1920-11-01",
+"t": "Kevin Barry hanged in Mountjoy Gaol",
+"w": "Kevin Barry",
+"k": "military",
+"pl": "Mountjoy Prison"
+},
+{
+"d": "1920-11-21",
+"t": "Bloody Sunday in Dublin",
+"w": "Bloody Sunday (1920)",
+"k": "military",
+"pl": "Croke Park"
+},
+{
+"d": "1920-11-28",
+"t": "Kilmichael ambush",
+"w": "Kilmichael ambush",
+"k": "military"
+},
+{
+"d": "1920-12-11",
+"t": "Burning of Cork",
+"w": "Burning of Cork",
+"k": "military",
+"pl": "Cork (city)"
+},
+{
+"d": "1920-12-23",
+"t": "Government of Ireland Act 1920 partitions the island",
+"w": "Government of Ireland Act 1920",
+"k": "politics"
+},
+{
+"d": "1921-03-19",
+"t": "Crossbarry ambush",
+"w": "Crossbarry ambush",
+"k": "military"
+},
+{
+"d": "1921-05-03",
+"t": "Northern Ireland comes into existence",
+"w": "Partition of Ireland",
+"k": "politics"
+},
+{
+"d": "1921-05-25",
+"t": "IRA burns the Custom House, Dublin",
+"w": "Burning of the Custom House",
+"k": "military",
+"pl": "The Custom House"
+},
+{
+"d": "1921-06-22",
+"t": "King George V opens the Parliament of Northern Ireland",
+"w": "Parliament of Northern Ireland",
+"k": "politics",
+"pl": "Belfast City Hall"
+},
+{
+"d": "1921-07-11",
+"t": "Truce ends the War of Independence",
+"w": "Irish War of Independence",
+"k": "military"
+},
+{
+"d": "1921-12-06",
+"t": "Anglo-Irish Treaty signed in London",
+"w": "Anglo-Irish Treaty",
+"k": "politics"
+},
+{
+"d": "1922-01-07",
+"t": "Dáil approves the Treaty by 64 votes to 57",
+"w": "Anglo-Irish Treaty Dáil vote",
+"k": "politics"
+},
+{
+"d": "1922-01-16",
+"t": "Dublin Castle handed over to the Provisional Government",
+"w": "Provisional Government of Ireland (1922)",
+"k": "politics",
+"pl": "Dublin Castle"
+},
+{
+"d": "1922-04-14",
+"t": "Anti-Treaty IRA occupies the Four Courts",
+"w": "Battle of Dublin",
+"k": "military",
+"pl": "Four Courts"
+},
+{
+"d": "1922-06-16",
+"t": "General election returns a pro-Treaty majority",
+"w": "1922 Irish general election",
+"k": "politics"
+},
+{
+"d": "1922-06-22",
+"t": "Sir Henry Wilson assassinated in London",
+"w": "Sir Henry Wilson, 1st Baronet",
+"k": "military"
+},
+{
+"d": "1922-06-28",
+"t": "Provisional Government shells the Four Courts; Civil War begins",
+"w": "Battle of Dublin",
+"k": "military",
+"pl": "Four Courts"
+},
+{
+"d": "1922-06-30",
+"t": "Public Record Office destroyed in the Four Courts explosion",
+"w": "Public Record Office of Ireland",
+"k": "society",
+"pl": "Four Courts"
+},
+{
+"d": "1922-08-12",
+"t": "Death of Arthur Griffith",
+"w": "Arthur Griffith",
+"k": "politics"
+},
+{
+"d": "1922-08-22",
+"t": "Michael Collins killed at Béal na Bláth",
+"w": "Michael Collins (Irish leader)",
+"k": "military",
+"pl": "Béal na Bláth"
+},
+{
+"d": "1922-12-06",
+"t": "Irish Free State established",
+"w": "Irish Free State",
+"k": "politics",
+"pl": "Leinster House"
+},
+{
+"d": "1922-12-07",
+"t": "Northern Ireland opts out of the Free State",
+"w": "Partition of Ireland",
+"k": "politics"
+},
+{
+"d": "1922-12-08",
+"t": "Four anti-Treaty prisoners executed at Mountjoy",
+"w": "Executions during the Irish Civil War",
+"k": "military",
+"pl": "Mountjoy Prison"
+},
+{
+"d": "1923-03-07",
+"t": "Ballyseedy massacre",
+"w": "Ballyseedy",
+"k": "military",
+"pl": "Ballyseedy"
+},
+{
+"d": "1923-04-10",
+"t": "Liam Lynch, IRA chief of staff, fatally wounded in the Knockmealdowns",
+"w": "Liam Lynch (Irish republican)",
+"k": "military",
+"pl": "Knockmealdown Mountains"
+},
+{
+"d": "1923-05-24",
+"t": "Anti-Treaty IRA ordered to dump arms; Civil War ends",
+"w": "Irish Civil War",
+"k": "military"
+},
+{
+"d": "1923-08-27",
+"t": "General election; Cumann na nGaedheal forms the government",
+"w": "1923 Irish general election",
+"k": "politics"
+},
+{
+"d": "1923-09-10",
+"t": "Irish Free State joins the League of Nations",
+"w": "Irish Free State",
+"k": "politics"
+}
+]
