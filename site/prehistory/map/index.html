@@ -2,7 +2,7 @@
 <main id="main"><p class="label">Map</p><h1>Prehistoric Ireland on the map</h1>
 <div class="filters" id="fp" role="group" aria-label="Period"></div><div class="filters"><select id="ft" aria-label="Type"></select></div>
 <p class="credit" id="count" aria-live="polite"></p><div id="map"></div></main>
-<script src="../../ih.js"></script><script src="../pre.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var PRE=ERAKIT("prehistory");</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 IH.shell('pre-map');
 IH.json('prehistory/sites').then(function(all){
   var s=all.filter(function(x){return x.lat!=null}),per='',E=IH.esc,m=L.map('map').setView([53.4,-7.9],7),layer=L.layerGroup().addTo(m);

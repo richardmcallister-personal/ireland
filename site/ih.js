@@ -3,6 +3,7 @@ var IH = (function () {
   var NAV = [['', 'Eras'], ['about/', 'About']];
   var ERAS = {
     '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },
+    'early-christian': { id: 'early-christian', yrs: '400–795', t: 'Early Christian Ireland', nav: [['early-christian/', 'Overview', 'ec'], ['early-christian/timeline/', 'Timeline', 'ec-timeline'], ['early-christian/people/', 'People', 'ec-people'], ['early-christian/sites/', 'Places and treasures', 'ec-sites'], ['early-christian/map/', 'Map', 'ec-map'], ['early-christian/sources/', 'Sources', 'ec-sources']] },
     'prehistory': { id: 'prehistory', yrs: 'To AD 400', t: 'Prehistory', nav: [['prehistory/', 'Overview', 'pre'], ['prehistory/timeline/', 'Timeline', 'pre-timeline'], ['prehistory/sites/', 'Sites', 'pre-sites'], ['prehistory/map/', 'Map', 'pre-map'], ['prehistory/sources/', 'Sources', 'pre-sources']] }
   };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

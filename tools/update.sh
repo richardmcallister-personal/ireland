@@ -13,3 +13,7 @@ python3 tools/assemble.py        # final: site/data/events.json + people.json, p
 # Prehistory era
 python3 tools/pre_fetch.py     # categories + page details -> tools/data/prehistory/
 python3 tools/pre_build.py     # -> site/data/prehistory/sites.json (extra.json comes from the hand list; see HANDOVER)
+
+# Early Christian era
+python3 tools/ec_fetch.py      # slow: Wikimedia rate limits
+python3 tools/ec_build.py      # -> site/data/early-christian/{events,people,sites}.json

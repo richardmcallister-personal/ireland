@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Map · Early Christian Ireland · Ireland: a history</title><meta name="description" content="Monasteries, hermitages and forts of early Christian Ireland on a map."><link rel="stylesheet" href="../../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
+<main id="main"><p class="label">Map</p><h1>Early Christian Ireland on the map</h1>
+<div class="filters" id="fp" role="group" aria-label="Century"></div><div class="filters"><select id="ft" aria-label="Type"></select></div>
+<p class="credit" id="count" aria-live="polite"></p><div id="map"></div></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("early-christian");</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+IH.shell('ec-map');
+IH.json('early-christian/sites').then(function(all){
+  var s=all.filter(function(x){return x.lat!=null}),per='',E=IH.esc,m=L.map('map').setView([53.4,-7.9],7),layer=L.layerGroup().addTo(m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+  var ty={};s.forEach(function(x){ty[x.ty]=1});
+  document.getElementById('ft').innerHTML='<option value="">All types</option>'+Object.keys(ty).sort().map(function(v){return '<option value="'+E(v)+'">'+E(K.cap(v))+'</option>'}).join('');
+  function draw(){
+    document.getElementById('fp').innerHTML=['','5th century','6th century','7th century','8th century'].map(function(p){return '<button type="button" data-v="'+p+'" aria-pressed="'+(per===p)+'">'+(p||'All centuries')+'</button>'}).join('');
+    var t=document.getElementById('ft').value;layer.clearLayers();
+    var rows=s.filter(function(x){return (!per||x.p===per)&&(!t||x.ty===t)});
+    rows.forEach(function(x){L.circleMarker([x.lat,x.lon],{radius:7,color:IH.cssVar('--ink'),weight:2,fillColor:IH.cssVar('--accent'),fillOpacity:.8}).bindPopup('<b><a href="'+K.href(x)+'">'+E(x.n)+'</a></b><br>'+E(K.cap(x.ty))+(x.p?' · '+E(x.p):'')).addTo(layer)});
+    document.getElementById('count').textContent=rows.length+' places on the map';
+  }
+  document.getElementById('fp').onclick=function(e){var b=e.target.closest('button');if(b){per=b.dataset.v;draw()}};document.getElementById('ft').onchange=draw;draw();
+});
+</script></body></html>

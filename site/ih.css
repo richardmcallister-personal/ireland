@@ -141,3 +141,7 @@ footer.site button{font:500 13px var(--label);letter-spacing:.14em;text-transfor
 a.site:hover b{text-decoration:underline}
 ul.tl li.wide{grid-template-columns:170px 1fr}
 @media (max-width:640px){ul.tl li.wide{grid-template-columns:1fr;gap:2px}}
+:root[data-era="early-christian"]{--accent:#7a5f17;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root[data-era="early-christian"]:not([data-theme="light"]){--accent:#d9b95a;--accent-ink:#171204}}
+:root[data-era="early-christian"][data-theme="dark"]{--accent:#d9b95a;--accent-ink:#171204}
+.erabar .in{overflow-x:auto;flex-wrap:nowrap}.erabar a,.erabar span{white-space:nowrap}

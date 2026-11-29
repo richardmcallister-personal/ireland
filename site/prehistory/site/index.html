@@ -2,7 +2,7 @@
 <main id="main"><p class="label" id="kind">Site</p><h1 id="h">Loading…</h1>
 <div class="two"><div><div class="card" id="lead"></div><h2 id="nh">Also in this county</h2><div class="sites" id="near"></div></div>
 <aside><div class="card"><dl class="facts" id="facts"></dl><p class="credit" id="note" hidden></p></div><div id="mapwrap" hidden><h2>Where</h2><div id="mini" class="mini"></div></div><h2>Sources</h2><div class="card"><ul class="src" id="src"></ul></div></aside></div></main>
-<script src="../../ih.js"></script><script src="../pre.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var PRE=ERAKIT("prehistory");</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 IH.shell('pre-sites');
 IH.json('prehistory/sites').then(function(all){
   var E=IH.esc,id=IH.qs('id'),s=all.filter(function(x){return x.id===id})[0];

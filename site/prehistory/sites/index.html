@@ -3,7 +3,7 @@
 <p class="lede">Every prehistoric site and find on the island that has an encyclopaedia article so far. Ireland has thousands more recorded monuments; the Sources page links to the full registers.</p>
 <div class="filters"><select id="fp" aria-label="Period"></select><select id="ft" aria-label="Type"></select><select id="fc" aria-label="County"></select><input type="search" id="q" placeholder="Search by name" aria-label="Search sites"></div>
 <p class="credit" id="count" aria-live="polite"></p><div class="sites" id="list"></div></main>
-<script src="../../ih.js"></script><script src="../pre.js"></script><script>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var PRE=ERAKIT("prehistory");</script><script>
 IH.shell('pre-sites');
 IH.json('prehistory/sites').then(function(s){
   var E=IH.esc;

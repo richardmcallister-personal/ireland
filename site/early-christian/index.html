@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Early Christian Ireland, 400–795 · Ireland: a history</title><meta name="description" content="Ireland from Palladius and Patrick to the first Viking raids: the monasteries, saints, kings, manuscripts and treasures, each linked to its sources."><link rel="stylesheet" href="../ih.css"></head><body>
+<main id="main">
+<div class="erahero"><img src="../img/kells.jpg" alt="A decorated page from the Book of Kells" width="700" height="960" style="object-position:center 22%"><div><span class="kick">400–795</span><h1>Early Christian Ireland</h1></div></div>
+<p class="lede">From the first bishops to the first Viking sails. Four centuries in which Ireland took up Christianity and writing, founded the monasteries that taught half of Europe, and produced the finest metalwork and manuscripts of the early Middle Ages. Dates before about 550 come from annals written later and are traditional.</p>
+<div class="grid g4" id="stats" aria-live="polite"></div>
+<h2>Four centuries</h2><div class="grid g2" id="periods"></div>
+<h2>Places and treasures to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and treasures</a></p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
+<h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
+<p class="credit">Image: Book of Kells, folio 32v, about AD 800, public domain. <a href="../about/#credits">Image credits</a></p>
+</main>
+<script src="../ih.js"></script><script src="../erakit.js"></script><script>var K=ERAKIT("early-christian");</script><script>
+IH.shell('ec');
+Promise.all([IH.json('early-christian/sites'),IH.json('early-christian/periods'),IH.json('early-christian/milestones'),IH.json('early-christian/sources'),IH.json('early-christian/people'),IH.json('early-christian/events')]).then(function(r){
+  var s=r[0],per=r[1],ms=r[2],src=r[3],pp=r[4],ev=r[5],E=IH.esc,byW=K.index(s.concat(pp));
+  var ns=src.reduce(function(a,g){return a+g.items.length},0);
+  document.getElementById('stats').innerHTML=[[ev.length,'dated events','timeline/'],[pp.length,'people','people/'],[s.length,'places and treasures','sites/'],[ns,'source collections','sources/']].map(function(x){return '<a class="card stat chap" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('');
+  document.getElementById('periods').innerHTML=per.map(function(c){return '<a class="card chap" href="timeline/?c='+encodeURIComponent(c.id)+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
+  var want=['Clonmacnoise','Glendalough','Skellig Michael','Book of Kells','Tara Brooch','Ardagh Hoard','Gallarus Oratory','Book of Durrow'];
+  document.getElementById('feat').innerHTML=want.map(function(w){return byW[w]}).filter(Boolean).map(K.card).join('');
+  document.getElementById('ms').innerHTML=ms.filter(function(m){return m.k}).map(function(m){return K.mRow(m,byW)}).join('');
+  var pw=['Saint Patrick','Brigid of Kildare','Columba','Columbanus','Brendan the Navigator','Kevin of Glendalough','Adomnán','Ciarán of Clonmacnoise'];
+  document.getElementById('pfeat').innerHTML=pw.map(function(w){return byW[w]}).filter(Boolean).map(K.pCard).join('');
+});
+</script></body></html>

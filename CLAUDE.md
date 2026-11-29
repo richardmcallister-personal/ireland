@@ -12,7 +12,10 @@ site/ih.css ih.js     shared tokens + shell (IH.shell, IH.json, IH.evRow, IH.pCa
 site/data/            events.json, people.json (built) · chapters.json, sources.json (hand-written)
 site/index.html       whole-history home: hero + ten era cards from eras.json
 site/1912-1923/       era home (stats, on this day, nine parts, turning points)
-site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/ + pre.js helpers
+site/erakit.js        ERAKIT(era): site card, person card, key-date row, links; used by prehistory and early-christian
+site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/
+site/early-christian/ Early Christian era (400–795): the same pages plus people/ and person/ (?id=)
+site/data/early-christian/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/prehistory/ sites.json (built) · periods.json, milestones.json, sources.json (hand-written)
 site/<page>/index.html  timeline, event (?id=), people, person (?id=), map, sources (all still 1912–1923 only), about
 site/img/ site/fonts/ era images (Wikimedia Commons, credited in eras.json) · self-hosted fonts (@fontsource, OFL)
@@ -43,6 +46,17 @@ wrangler.jsonc        assets-only config
   FORCE / PERF / DROP in pre_build.py are the hand overrides. Medieval items (ringforts, crannogs, shrines,
   croziers) are excluded on purpose.
 - Site-card photos are hot-linked Commons thumbnails (IH.thumb, width 330); the site page credits the image.
+
+## Early Christian rules (400–795)
+
+- tools/ec_fetch.py (categories + extra_titles.json hand list -> info.json, ent.json) then tools/ec_build.py.
+- Events are the entries of Wikipedia's "5th–8th century in Ireland" pages (tools/data/early-christian/centuries.json),
+  year-level, credited on the timeline page. Key dates (milestones.json) are hand-worded but each takes its year from
+  one of those entries; do not add one without an entry behind it.
+- People's dates come from Wikidata and are always shown with "c."; fifth and sixth century dates are traditional.
+- Places: `p` is the century of foundation (or making, for manuscripts and metalwork; `pk` says which). Manuscripts
+  are an allow-list of Irish books (MS_ALLOW); English and Northumbrian Insular books are left out on purpose.
+  High crosses and round towers are mostly ninth century or later and belong to the Viking age era.
 
 ## Design
 

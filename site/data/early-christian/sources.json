@@ -1,0 +1,16 @@
+[
+{"g":"Texts","items":[
+ {"n":"CELT: Corpus of Electronic Texts","u":"https://celt.ucc.ie/","by":"University College Cork","d":"The Annals of Ulster, Inisfallen and the Four Masters, saints' lives, law tracts and early literature, in the original and in translation."},
+ {"n":"Saint Patrick's Confessio","u":"https://www.confessio.ie/","by":"Royal Irish Academy","d":"Patrick's two surviving letters in Latin and several translations, with images of the manuscripts."},
+ {"n":"Dictionary of the Irish Language","u":"https://dil.ie/","by":"Royal Irish Academy","d":"The historical dictionary of Old and Middle Irish."},
+ {"n":"Dictionary of Irish Biography","u":"https://www.dib.ie/","by":"Royal Irish Academy","d":"Scholarly lives of the saints, kings and scholars of the period."}]},
+{"g":"Manuscripts and inscriptions","items":[
+ {"n":"Irish Script on Screen","u":"https://www.isos.dias.ie/","by":"Dublin Institute for Advanced Studies","d":"High-resolution images of Irish manuscripts, including the Cathach."},
+ {"n":"Digital Collections, Trinity College Dublin","u":"https://digitalcollections.tcd.ie/","by":"The Library of Trinity College Dublin","d":"The Book of Kells, the Book of Durrow, the Book of Armagh and other early gospel books, page by page."},
+ {"n":"Ogham in 3D","u":"https://ogham.celt.dias.ie/","by":"Dublin Institute for Advanced Studies","d":"3D scans, readings and locations of ogham stones."}]},
+{"g":"Churches and monuments","items":[
+ {"n":"Monasticon Hibernicum","u":"https://monasticon.celt.dias.ie/","by":"Maynooth University and DIAS","d":"A database of early Christian church sites in Ireland from the fifth to the twelfth century."},
+ {"n":"National Monuments Service","u":"https://www.archaeology.ie/","by":"Government of Ireland","d":"The Sites and Monuments Record for the Republic and its map viewer."},
+ {"n":"Historic environment of Northern Ireland","u":"https://www.communities-ni.gov.uk/topics/historic-environment","by":"Department for Communities","d":"The Historic Environment Record of Northern Ireland."},
+ {"n":"National Museum of Ireland: Archaeology","u":"https://www.museum.ie/en-IE/Museums/Archaeology","by":"Kildare Street, Dublin","d":"The Treasury: the Ardagh Chalice, the Tara Brooch, the Derrynaflan Hoard and the shrines."}]}
+]

@@ -2,7 +2,7 @@
 <main id="main"><p class="label">Timeline</p><h1>Key dates in prehistory</h1>
 <p class="lede">Dates come from radiocarbon and tree-ring dating and are given as the linked article gives them. Most are ranges; a few are disputed and say so.</p>
 <div id="list"></div></main>
-<script src="../../ih.js"></script><script src="../pre.js"></script><script>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var PRE=ERAKIT("prehistory");</script><script>
 IH.shell('pre-timeline');
 Promise.all([IH.json('prehistory/sites'),IH.json('prehistory/milestones')]).then(function(r){
   var byW=PRE.index(r[0]),h='',cur='';

@@ -29,6 +29,14 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
   Thin spots: Mesolithic (4 sites), wedge tombs (6), rock art (1). heritagemaps.ie and museum.ie did not answer
   the link check cleanly; check by hand.
 
+- 29 Nov evening (live): Early Christian Ireland opened as the third era at /early-christian/. 301 dated entries,
+  704 people (334 kings, 239 saints), 157 places and treasures (136 mapped), 17 key dates, 11 source collections.
+  prehistory/pre.js became the shared site/erakit.js. Era bar now scrolls sideways on phones instead of wrapping.
+  Gaps: 106 of 157 places have no century; Dictionary of Irish Biography IDs were not fetched for this era (person
+  pages link to the DIB front page only: add P6829 to ec_fetch.py and reuse tools/dib.py); no women beyond 20 tagged;
+  treasures (Tara Brooch, Ardagh Chalice, Book of Durrow) have no key-date entries because the annals do not record
+  them; dil.ie and museum.ie did not answer the link check. Wikipedia rate-limited the fetch to about 80 minutes.
+
 ## Known gaps
 
 - Coverage follows Wikipedia: the unionist and Home Rule sides are thin (10 Ulster Volunteers, 1 Home Rule person);

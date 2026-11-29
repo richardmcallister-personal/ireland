@@ -8,7 +8,7 @@
 <h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
 <p class="credit">Photograph: Tjp finn, CC BY-SA 4.0. <a href="../about/#credits">Image credits</a></p>
 </main>
-<script src="../ih.js"></script><script src="pre.js"></script><script>
+<script src="../ih.js"></script><script src="../erakit.js"></script><script>var PRE=ERAKIT("prehistory");</script><script>
 IH.shell('pre');
 Promise.all([IH.json('prehistory/sites'),IH.json('prehistory/periods'),IH.json('prehistory/milestones'),IH.json('prehistory/sources')]).then(function(r){
   var s=r[0],per=r[1],ms=r[2],src=r[3],E=IH.esc,byW=PRE.index(s);
