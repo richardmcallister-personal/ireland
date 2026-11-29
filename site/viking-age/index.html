@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>The Viking age, 795–1169 · Ireland: a history</title><meta name="description" content="Ireland from the first Viking raids to the eve of the Norman landing: raiders, towns, Brian Boru, high crosses, round towers and church reform, each linked to its sources."><link rel="stylesheet" href="../ih.css"></head><body>
+<main id="main">
+<div class="erahero"><img src="../img/glendalough.jpg" alt="The round tower at Glendalough, County Wicklow" width="640" height="960" style="object-position:center 30%"><div><span class="kick">795–1169</span><h1>The Viking age</h1></div></div>
+<p class="lede">From the first raid in 795 to the eve of the Norman landing. Vikings came as raiders, stayed as traders and founded Ireland's first towns. Irish kings fought them, married them and used their fleets, and the high crosses, round towers and great shrines were made in the same centuries. The annals are now close to the events, so most dates are firm to a year.</p>
+<div class="grid g4" id="stats" aria-live="polite"></div>
+<h2>Four parts</h2><div class="grid g2" id="periods"></div>
+<h2>Places and treasures to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and treasures</a></p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
+<h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
+<p class="credit">Photograph: Denzillacey, CC BY-SA 4.0. <a href="../about/#credits">Image credits</a></p>
+</main>
+<script src="../ih.js"></script><script src="../erakit.js"></script><script>var K=ERAKIT("viking-age");</script><script>
+IH.shell('vk');
+Promise.all([IH.json('viking-age/sites'),IH.json('viking-age/periods'),IH.json('viking-age/milestones'),IH.json('viking-age/sources'),IH.json('viking-age/people'),IH.json('viking-age/events')]).then(function(r){
+  var s=r[0],per=r[1],ms=r[2],src=r[3],pp=r[4],ev=r[5],E=IH.esc,byW=K.index(s.concat(pp));
+  var ns=src.reduce(function(a,g){return a+g.items.length},0);
+  document.getElementById('stats').innerHTML=[[ev.length,'dated events','timeline/'],[pp.length,'people','people/'],[s.length,'places and treasures','sites/'],[ns,'source collections','sources/']].map(function(x){return '<a class="card stat chap" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('');
+  document.getElementById('periods').innerHTML=per.map(function(c){return '<a class="card chap" href="timeline/?c='+encodeURIComponent(c.id)+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
+  var want=['Battle of Clontarf','Wood Quay','Reginald\'s Tower','Muiredach\'s High Cross','Cross of Cong','Rock of Cashel','Mellifont Abbey','Book of Leinster'];
+  document.getElementById('feat').innerHTML=want.map(function(w){return byW[w]}).filter(Boolean).map(K.card).join('');
+  document.getElementById('ms').innerHTML=ms.filter(function(m){return m.k}).map(function(m){return K.mRow(m,byW)}).join('');
+  var pw=['Brian Boru','Máel Sechnaill mac Domnaill','Sigtrygg Silkbeard','Gormlaith ingen Murchada','Amlaíb Cuarán','John Scotus Eriugena','Saint Malachy','Diarmait Mac Murchada'];
+  document.getElementById('pfeat').innerHTML=pw.map(function(w){return byW[w]}).filter(Boolean).map(K.pCard).join('');
+});
+</script></body></html>

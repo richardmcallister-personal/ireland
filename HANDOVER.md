@@ -37,6 +37,14 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
   treasures (Tara Brooch, Ardagh Chalice, Book of Durrow) have no key-date entries because the annals do not record
   them; dil.ie and museum.ie did not answer the link check. Wikipedia rate-limited the fetch to about 80 minutes.
 
+- 29 Nov night (live): the Viking age opened as the fourth era at /viking-age/. 243 dated entries, 589 people
+  (333 kings, 81 Norse and Norse-Gaels; 108 with a Dictionary of Irish Biography link), 123 places and treasures
+  (82 mapped), 24 key dates, 11 source collections. Pages were generated from early-christian/ and reworded, so a fix
+  to one set usually belongs in both. Gaps: only 3 round towers and 21 high crosses came through (Wikipedia's round
+  tower category is mostly non-Irish; add a hand list); 49 places have no century; Cormac's Chapel has no article of
+  its own so the Rock of Cashel stands in; early-christian people still lack DIB links. The fetch took about
+  3 hours because of Wikimedia rate limits and crashed once (now run inside an until-loop).
+
 ## Known gaps
 
 - Coverage follows Wikipedia: the unionist and Home Rule sides are thin (10 Ulster Volunteers, 1 Home Rule person);

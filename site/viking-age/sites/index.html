@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Places and treasures · The Viking age · Ireland: a history</title><meta name="description" content="Viking towns and camps, battlefields, high crosses, round towers, churches, manuscripts and shrines of Ireland, 795 to 1169."><link rel="stylesheet" href="../../ih.css"></head><body>
+<main id="main"><p class="label">Places and treasures</p><h1>Towns, battles, crosses and shrines</h1>
+<p class="lede">The Norse towns and ship-camps, the battlefields, the high crosses and round towers, the churches of the twelfth-century reform, and the books and shrines of the period.</p>
+<div class="filters"><select id="fp" aria-label="Century"></select><select id="ft" aria-label="Type"></select><select id="fc" aria-label="County"></select><input type="search" id="q" placeholder="Search by name" aria-label="Search"></div>
+<p class="credit" id="count" aria-live="polite"></p><div class="sites" id="list"></div></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("viking-age");</script><script>
+IH.shell('vk-sites');
+IH.json('viking-age/sites').then(function(s){
+  var E=IH.esc;
+  function opts(id,label,vals,cur){document.getElementById(id).innerHTML='<option value="">'+label+'</option>'+vals.map(function(v){return '<option'+(v===cur?' selected':'')+' value="'+E(v)+'">'+E(K.cap(v))+'</option>'}).join('')}
+  function uniq(k){var o={};s.forEach(function(x){if(x[k])o[x[k]]=1});return Object.keys(o).sort()}
+  opts('fp','All centuries',uniq('p'),IH.qs('period')||'');opts('ft','All types',uniq('ty'),IH.qs('type')||'');opts('fc','All counties',uniq('co'),IH.qs('county')||'');
+  function draw(){
+    var p=document.getElementById('fp').value,t=document.getElementById('ft').value,c=document.getElementById('fc').value,q=document.getElementById('q').value.trim().toLowerCase();
+    var rows=s.filter(function(x){return (!p||x.p===p)&&(!t||x.ty===t)&&(!c||x.co===c)&&(!q||x.n.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' places and treasures';
+    document.getElementById('list').innerHTML=rows.map(K.card).join('')||'<p>Nothing matches.</p>';
+  }
+  ['fp','ft','fc'].forEach(function(i){document.getElementById(i).onchange=draw});document.getElementById('q').oninput=draw;draw();
+});
+</script></body></html>

@@ -17,3 +17,7 @@ python3 tools/pre_build.py     # -> site/data/prehistory/sites.json (extra.json 
 # Early Christian era
 python3 tools/ec_fetch.py      # slow: Wikimedia rate limits
 python3 tools/ec_build.py      # -> site/data/early-christian/{events,people,sites}.json
+
+# Viking age era
+until python3 tools/vk_fetch.py; do sleep 60; done   # very slow: Wikimedia rate limits
+python3 tools/vk_build.py      # -> site/data/viking-age/{events,people,sites}.json

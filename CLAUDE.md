@@ -15,6 +15,8 @@ site/1912-1923/       era home (stats, on this day, nine parts, turning points)
 site/erakit.js        ERAKIT(era): site card, person card, key-date row, links; used by prehistory and early-christian
 site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/
 site/early-christian/ Early Christian era (400–795): the same pages plus people/ and person/ (?id=)
+site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
+site/data/viking-age/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/early-christian/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/prehistory/ sites.json (built) · periods.json, milestones.json, sources.json (hand-written)
 site/<page>/index.html  timeline, event (?id=), people, person (?id=), map, sources (all still 1912–1923 only), about
@@ -57,6 +59,15 @@ wrangler.jsonc        assets-only config
 - Places: `p` is the century of foundation (or making, for manuscripts and metalwork; `pk` says which). Manuscripts
   are an allow-list of Irish books (MS_ALLOW); English and Northumbrian Insular books are left out on purpose.
   High crosses and round towers are mostly ninth century or later and belong to the Viking age era.
+
+## Viking age rules (795–1169)
+
+- tools/vk_fetch.py then tools/vk_build.py; same shapes as Early Christian. Events come from the "9th–11th century in
+  Ireland" pages and the "1101–1169 in Ireland" year pages (Events sections only).
+- Place types are set by hand lists in vk_build.py (TOWN, VSITE, RAID, ROYAL, CENTRE, MS, METAL, SYNOD, CHURCH) plus
+  categories for battles, high crosses, round towers and monasteries. A monastery or battle is kept only if a date
+  inside 795–1169 was found. Never call a place "raided" or a "Viking base" without an annal entry behind it.
+- Dictionary of Irish Biography links: Wikidata P6829 resolved through doi.org into tools/data/viking-age/dib.json.
 
 ## Design
 
