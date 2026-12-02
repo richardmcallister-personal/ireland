@@ -54,6 +54,15 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
   http. Five eras remain: conquest (1534–1691), ascendancy (1691–1845), famine (1845–1912), two states (1923–1968),
   troubles (1968–today).
 
+- 2 Dec (live): site moved to irishhistory.app (+ www) via `routes` in wrangler.jsonc; workers.dev now 404s.
+- 2 Dec (live): Conquest and plantation opened as the sixth era at /conquest/. 831 dated entries, 1366 people
+  (457 with a Dictionary of Irish Biography link), 120 places and records (76 mapped: 38 battles, 24 sieges),
+  33 key dates, 9 source collections. Gaps: Plantation of Munster, Laois-Offaly, Act of Explanation and the 1641
+  Depositions have no article of their own (they redirect or are missing), so they appear only as key dates or
+  sources; plantation castles are a short hand list; the Wikipedia entry for the Treaty of Limerick says its terms
+  were "immediately broken by the English", shown as written. downsurvey.tcd.ie only answers over http.
+  Four eras remain: ascendancy (1691–1845), famine (1845–1912), two states (1923–1968), troubles (1968–today).
+
 ## Known gaps
 
 - Coverage follows Wikipedia: the unionist and Home Rule sides are thin (10 Ulster Volunteers, 1 Home Rule person);

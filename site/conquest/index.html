@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Conquest and plantation, 1534–1691 · Ireland: a history</title><meta name="description" content="Ireland from the Kildare rebellion of 1534 to the Treaty of Limerick in 1691: Tudor conquest, plantation, 1641, Cromwell and the Williamite war, each linked to its sources."><link rel="stylesheet" href="../ih.css"></head><body>
+<main id="main">
+<div class="erahero"><img src="../img/derry.jpg" alt="Engraving of the siege of Derry, 1689" width="960" height="498" style="object-position:center 40%"><div><span class="kick">1534–1691</span><h1>Conquest and plantation</h1></div></div>
+<p class="lede">From the revolt of Silken Thomas in 1534 to the Treaty of Limerick in 1691. In these 157 years the English crown brought the whole island under its rule, the Gaelic lordships ended, the Reformation divided Protestant from Catholic, and plantation and confiscation moved most land into new hands. Much of it is still argued over; this section states what happened and links to the evidence from every side.</p>
+<div class="grid g4" id="stats" aria-live="polite"></div>
+<h2>Four parts</h2><div class="grid g2" id="periods"></div>
+<h2>Places and records to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and records</a></p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
+<h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
+<p class="credit">Image: engraving of the siege of Derry, published 1893, public domain. <a href="../about/#credits">Image credits</a></p>
+</main>
+<script src="../ih.js"></script><script src="../erakit.js"></script><script>var K=ERAKIT("conquest");</script><script>
+IH.shell('cq');
+Promise.all([IH.json('conquest/sites'),IH.json('conquest/periods'),IH.json('conquest/milestones'),IH.json('conquest/sources'),IH.json('conquest/people'),IH.json('conquest/events')]).then(function(r){
+  var s=r[0],per=r[1],ms=r[2],src=r[3],pp=r[4],ev=r[5],E=IH.esc,byW=K.index(s.concat(pp));
+  var ns=src.reduce(function(a,g){return a+g.items.length},0);
+  document.getElementById('stats').innerHTML=[[ev.length,'dated events','timeline/'],[pp.length,'people','people/'],[s.length,'places and records','sites/'],[ns,'source collections','sources/']].map(function(x){return '<a class="card stat chap" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('');
+  document.getElementById('periods').innerHTML=per.map(function(c){return '<a class="card chap" href="timeline/?c='+encodeURIComponent(c.id)+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
+  var want=['Siege of Kinsale','Flight of the Earls','Plantation of Ulster','Irish Rebellion of 1641','Siege of Drogheda','Battle of the Boyne','Treaty of Limerick','Annals of the Four Masters'];
+  document.getElementById('feat').innerHTML=want.map(function(w){return byW[w]}).filter(Boolean).map(K.card).join('');
+  document.getElementById('ms').innerHTML=ms.filter(function(m){return m.k}).map(function(m){return K.mRow(m,byW)}).join('');
+  var pw=['Hugh O\'Neill, Earl of Tyrone','Grace O\'Malley','Hugh Roe O\'Donnell','Owen Roe O\'Neill','Oliver Cromwell','James Butler, 1st Duke of Ormond','Patrick Sarsfield, 1st Earl of Lucan','Geoffrey Keating'];
+  document.getElementById('pfeat').innerHTML=pw.map(function(w){return byW[w]}).filter(Boolean).map(K.pCard).join('');
+});
+</script></body></html>

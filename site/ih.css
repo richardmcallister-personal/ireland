@@ -151,3 +151,6 @@ ul.tl li.wide{grid-template-columns:170px 1fr}
 :root[data-era="normans"]{--accent:#7a4a2a;--accent-ink:#fff}
 @media (prefers-color-scheme:dark){:root[data-era="normans"]:not([data-theme="light"]){--accent:#d09a72;--accent-ink:#170d06}}
 :root[data-era="normans"][data-theme="dark"]{--accent:#d09a72;--accent-ink:#170d06}
+:root[data-era="conquest"]{--accent:#6b2d3e;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root[data-era="conquest"]:not([data-theme="light"]){--accent:#d68aa0;--accent-ink:#1a0a0f}}
+:root[data-era="conquest"][data-theme="dark"]{--accent:#d68aa0;--accent-ink:#1a0a0f}

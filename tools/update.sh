@@ -25,3 +25,7 @@ python3 tools/vk_build.py      # -> site/data/viking-age/{events,people,sites}.j
 # Normans and Gaelic lordships era
 until python3 tools/nm_fetch.py; do sleep 60; done   # slow: Wikimedia rate limits
 python3 tools/nm_build.py      # -> site/data/normans/{events,people,sites}.json
+
+# Conquest and plantation era
+until python3 tools/cq_fetch.py; do sleep 60; done   # slow: Wikimedia rate limits
+python3 tools/cq_build.py      # -> site/data/conquest/{events,people,sites}.json

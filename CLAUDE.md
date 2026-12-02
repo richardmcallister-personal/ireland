@@ -1,7 +1,7 @@
 # Ireland: a history, indexed — working notes for Claude
 
-Richard's Irish history site. It will cover all of Irish history in ten eras (site/data/eras.json); the first open
-era is the revolutionary decade, 1912 to 1923. The aim is the best-connected index (one page per event and person,
+Richard's Irish history site. It will cover all of Irish history in ten eras (site/data/eras.json); the site is
+live at https://irishhistory.app (Cloudflare custom domain on the `ireland` Worker; workers.dev is off). The aim is the best-connected index (one page per event and person,
 one timeline, one map, every page linked to its sources), widened era by era. Modelled on manutd.wiki's working pattern, with its own design.
 
 ## Layout
@@ -17,6 +17,8 @@ site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), ma
 site/early-christian/ Early Christian era (400–795): the same pages plus people/ and person/ (?id=)
 site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
 site/normans/         Normans and Gaelic lordships era (1169–1534): same page set, generated from viking-age then reworded
+site/conquest/        Conquest and plantation era (1534–1691): same page set, generated from normans then reworded
+site/data/conquest/   events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/normans/    events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/viking-age/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/early-christian/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
@@ -80,6 +82,15 @@ wrangler.jsonc        assets-only config
   in nm_build.py are the overrides. Houses founded before 1169 (Mellifont, Boyle) stay in the Viking age era.
 - Use neutral names for the two communities: "the colony" or "the Lordship" and "Gaelic lords"; avoid "the English"
   for settler families who had been in Ireland for generations.
+
+## Conquest and plantation rules (1534–1691)
+
+- tools/cq_fetch.py then tools/cq_build.py. Period filters are year ranges, not centuries: 1534–1603, 1603–1641,
+  1641–1660, 1660–1691 (`c` on events and people, `p` on places). A person's period comes from death year minus five.
+- The most disputed era on the site. Year-page entries are shown as Wikipedia words them and credited; key dates
+  (milestones.json) are hand-worded from those entries in neutral terms. No casualty figures of our own.
+- Places: battles and sieges from the Irish categories (CFORCE gives years the text lacks), plus hand lists (LAW,
+  BOOK, FORT, PCAST, PTOWN, WARS) in cq_build.py.
 
 ## Design
 
