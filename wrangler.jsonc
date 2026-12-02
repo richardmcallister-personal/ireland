@@ -3,5 +3,10 @@
   "name": "ireland",
   "compatibility_date": "2026-09-11",
   "assets": { "directory": "./site" },
+  // Served at irishhistory.app (Cloudflare custom domains; the zone is in Richard's account).
+  "routes": [
+    { "pattern": "irishhistory.app", "custom_domain": true },
+    { "pattern": "www.irishhistory.app", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
