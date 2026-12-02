@@ -104,7 +104,8 @@ the about page lists them. Period-specific heading faces per era (broadside for 
 Christian) were discussed but are not built. 44px tap targets, sentence case.
 Favicon (chosen 2 Dec 2026, option 3 on the canvas): round tower, limestone on ink with a gold cap. site/favicon.svg is
 the source; favicon.ico, apple-touch-icon.png (square, no rounding), icon-192/512, icon-mask-512 and site.webmanifest
-are made from it with rsvg-convert. Every page head links them; a new page must copy that block.
+are made from it with rsvg-convert. Every page head links them and names the home-screen icon "Irish History"
+(apple-mobile-web-app-title, application-name, manifest short_name); a new page must copy that block.
 
 ## Checks before pushing
 
