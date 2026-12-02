@@ -23,10 +23,22 @@ IH.json('eras').then(function(d){
   var n=d.eras.filter(function(e){return e.open}).length,W=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];document.getElementById('openn').textContent=W[n]+' open · '+W[d.eras.length-n].toLowerCase()+' to come';
   draw();document.getElementById('ihTheme').addEventListener('click',draw);
 });
-IH.json('events').then(function(ev){
-  var now=new Date(),md=('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
-  var otd=ev.filter(function(e){return e.d.length===10&&e.d.slice(5)===md});
-  if(!otd.length){var mo=md.slice(0,2);otd=ev.filter(function(e){return e.d.length>=7&&e.d.slice(5,7)===mo&&e.a}).slice(0,5);}
-  document.getElementById('otd').innerHTML=otd.length?otd.map(function(e){return IH.evRow(e,true)}).join(''):'<li>Nothing recorded for today.</li>';
-}).catch(function(e){document.getElementById('otd').innerHTML='<li>Could not load the data ('+IH.esc(e.message)+').</li>'});
+(function(){
+  var E=IH.esc,R=IH.root,ids=Object.keys(IH.ERAS).filter(function(k){return k!=='1912-1923'&&k!=='prehistory'});
+  var opt=function(n){return IH.json(n).catch(function(){return []})};
+  var jobs=[IH.json('events')].concat(ids.map(function(k){return opt(k+'/milestones')}),ids.map(function(k){return opt(k+'/events')}));
+  Promise.all(jobs).then(function(r){
+    var rows=[];
+    r[0].forEach(function(e){var d=IH.dayOf(e.d);if(d)rows.push({m:d[0],dd:d[1],y:+e.d.slice(0,4),html:IH.evRow(e,true)})});
+    ids.forEach(function(k,i){
+      var era=IH.ERAS[k],seen={},tag='<span class="tag">'+E(era.yrs)+'</span>';
+      r[1+i].forEach(function(m){var d=IH.dayOf(m.d);if(!d)return;var y=Math.floor(m.y);seen[y+'-'+d.join('-')]=1;
+        rows.push({m:d[0],dd:d[1],y:y,html:'<li class="full"><time>'+d[1]+' '+IH.MONTHS[d[0]-1]+' '+y+'</time><div><a href="'+R+k+'/">'+E(m.t)+'</a>'+tag+'</div></li>'})});
+      r[1+ids.length+i].forEach(function(e){var d=IH.dayOf(e.d);if(!d||seen[e.y+'-'+d.join('-')])return;
+        rows.push({m:d[0],dd:d[1],y:e.y,html:'<li class="full"><time>'+d[1]+' '+IH.MONTHS[d[0]-1]+' '+e.y+'</time><div><a href="'+R+k+'/timeline/">'+E(e.t)+'</a>'+tag+'</div></li>'})});
+    });
+    var o=IH.otd(rows);
+    document.getElementById('otd').innerHTML=(o.note?'<li class="wide note">'+E(o.note)+'</li>':'')+o.html;
+  }).catch(function(e){document.getElementById('otd').innerHTML='<li>Could not load the data ('+E(e.message)+').</li>'});
+})();
 </script></body></html>

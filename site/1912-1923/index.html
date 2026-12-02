@@ -15,10 +15,8 @@ Promise.all([IH.json('events'),IH.json('people'),IH.json('chapters'),IH.json('so
   var ev=r[0],pp=r[1],ch=r[2],src=r[3],E=IH.esc,R=IH.root;
   var places=ev.filter(function(e){return e.lat!=null}).length, ns=src.reduce(function(a,g){return a+g.items.length},0);
   document.getElementById('stats').innerHTML=[[ev.length,'events','timeline/'],[pp.length,'people','people/'],[places,'mapped places','map/'],[ns,'source collections','sources/']].map(function(s){return '<a class="card stat chap" href="'+R+s[2]+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></a>'}).join('');
-  var now=new Date(),md=('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
-  var otd=ev.filter(function(e){return e.d.length===10&&e.d.slice(5)===md});
-  if(!otd.length){var mo=md.slice(0,2);otd=ev.filter(function(e){return e.d.length>=7&&e.d.slice(5,7)===mo&&e.a}).slice(0,5);}
-  document.getElementById('otd').innerHTML=otd.length?otd.map(function(e){return IH.evRow(e,true)}).join(''):'<li>Nothing recorded for today.</li>';
+  var o=IH.otd(ev.map(function(e){var d=IH.dayOf(e.d);return d&&{m:d[0],dd:d[1],y:+e.d.slice(0,4),html:IH.evRow(e,true)}}).filter(Boolean));
+  document.getElementById('otd').innerHTML=(o.note?'<li class="wide note">'+E(o.note)+'</li>':'')+o.html;
   document.getElementById('chapters').innerHTML=ch.map(function(c){return '<a class="card chap" href="'+R+'timeline/?part='+c.id+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
   var ys='';for(var y=1912;y<=1923;y++)ys+='<a class="btn" href="'+R+'timeline/?year='+y+'">'+y+'</a>';
   document.getElementById('years').innerHTML=ys;

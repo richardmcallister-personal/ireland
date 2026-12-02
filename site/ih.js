@@ -52,6 +52,24 @@ var IH = (function () {
   function fmtDay(d) { var p = d.split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1] - 1].slice(0, 3) : p.length === 2 ? MONTHS[+p[1] - 1].slice(0, 3) : ''; }
   function evHref(e) { return root + 'event/?id=' + encodeURIComponent(e.id); }
   function pHref(p) { return root + 'person/?id=' + encodeURIComponent(p.id); }
+  // On this day: rows are {m:1-12, dd:1-31, y, html}. Shows today's rows; if there are none, the next date that has any.
+  var MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function dayOf(s) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); if (m) return [+m[2], +m[3]];
+    m = /\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b/.exec(s || '') || /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\b(?!\d)/.exec(s || '');
+    if (!m) return null;
+    return isNaN(+m[1]) ? [MN.indexOf(m[1]) + 1, +m[2]] : [MN.indexOf(m[2]) + 1, +m[1]];
+  }
+  function otd(rows) {
+    var now = new Date(), probe = new Date(2000, now.getMonth(), now.getDate());
+    for (var i = 0; i < 366; i++) {
+      var mo = probe.getMonth() + 1, dd = probe.getDate();
+      var hit = rows.filter(function (r) { return r.m === mo && r.dd === dd; }).sort(function (a, b) { return a.y - b.y; });
+      if (hit.length) return { html: hit.map(function (r) { return r.html; }).join(''), note: i === 0 ? '' : 'Nothing on record for ' + now.getDate() + ' ' + MN[now.getMonth()] + '. The next date with an entry is ' + dd + ' ' + MN[mo - 1] + '.' };
+      probe.setDate(probe.getDate() + 1);
+    }
+    return { html: '<li>Nothing on record.</li>', note: '' };
+  }
   function evRow(e, full) {
     return '<li' + (full ? ' class="full"' : '') + '><time datetime="' + esc(e.d) + '">' + esc(full ? fmtDate(e.d) : fmtDay(e.d)) + '</time><div><a href="' + evHref(e) + '">' + esc(e.t) + '</a>' +
       (e.k && KINDS[e.k] ? '<span class="tag">' + KINDS[e.k] + '</span>' : '') + (e.desc ? '<span class="sub">' + esc(e.desc) + '</span>' : '') + '</div></li>';
@@ -75,5 +93,5 @@ var IH = (function () {
       }).catch(function () { });
   }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
-  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
+  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();
