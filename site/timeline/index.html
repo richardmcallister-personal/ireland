@@ -1,34 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Timeline · Ireland 1912–1923 · Ireland: a history</title><meta name="description" content="Every dated event in Ireland from 1912 to 1923, filterable by year, theme and part of the decade."><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
-<main id="main"><p class="label">Timeline</p><h1 id="h">Every dated event, 1912 to 1923</h1><p class="lede" id="lede"></p>
-<div class="filters" id="fy" role="group" aria-label="Year"></div>
-<div class="filters" id="fk" role="group" aria-label="Theme"></div>
-<div class="filters"><input type="search" id="q" placeholder="Filter by word, e.g. Cork, ambush, election" aria-label="Filter events"></div>
-<div class="ruler" id="ruler" role="group" aria-label="Events per month"></div><p class="rl-key">Bar height: events in that month. <i></i>Key date. Tap a bar to jump to that month.</p>
-<p class="credit" id="count" aria-live="polite"></p><div id="list"></div></main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Timeline · Ireland 1912–1923 · Ireland: a history</title><meta name="description" content="Every dated event in Ireland from 1912 to 1923, explored by year, theme or search, with every event linked to its own page and sources."><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label">Timeline</p><h1 id="h">The revolutionary decade, 1912 to 1923</h1>
+<p class="lede" id="lede">Every dated event from the Home Rule crisis to the end of the Civil War. Pick a year, follow a theme, or search for a person, place or event. Select an event to see it in context; each one has its own page with its sources.</p>
+<div class="decade" id="dec" role="group" aria-label="Choose a year"></div>
+<p class="rl-key">Bars: events in each month. <i></i>Key dates.</p>
+<div class="tl-ctl"><div class="chips" id="fk" role="group" aria-label="Theme"></div>
+<input type="search" id="q" placeholder="Search a name, place or event" aria-label="Search events"></div>
+<p class="credit" id="count" aria-live="polite"></p>
+<div class="tl-split"><div id="list"></div><aside class="ctx" id="ctx" aria-live="polite" aria-label="Selected event"></aside></div></main>
 <script src="../ih.js"></script><script>
 IH.shell('timeline');
-Promise.all([IH.json('events'),IH.json('chapters')]).then(function(r){
-  var ev=r[0],ch=r[1],year=IH.qs('year')||'',kind='',part=IH.qs('part')||'',E=IH.esc;
+Promise.all([IH.json('events'),IH.json('chapters'),IH.json('people')]).then(function(r){
+  var ev=r[0],ch=r[1],pp=r[2],year=IH.qs('year')||'',kind='',part=IH.qs('part')||'',E=IH.esc,sel=null;
+  var byP={};pp.forEach(function(p){byP[p.id]=p});
   var c=ch.filter(function(x){return x.id===part})[0];
   if(c){document.getElementById('h').textContent=c.t+', '+c.yrs;document.getElementById('lede').textContent=c.p;}
-  var YK=[];for(var y=1912;y<=1923;y++)for(var m=1;m<=12;m++)YK.push(y+'-'+(m<10?'0':'')+m);
-  var BD=[];
-  var MK={};ev.forEach(function(e){if(e.a)MK[e.d.slice(0,7)]=1});
+  var wide=function(){return matchMedia('(min-width:861px)').matches};
   function btn(v,l,cur){return '<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>'}
-  function draw(){
-    var fy=btn('','All years',year);for(var y=1912;y<=1923;y++)fy+=btn(''+y,y,year);
-    document.getElementById('fy').innerHTML=fy;
-    document.getElementById('fk').innerHTML=btn('','All themes',kind)+Object.keys(IH.KINDS).map(function(k){return btn(k,IH.KINDS[k],kind)}).join('');
-    var q=document.getElementById('q').value.trim().toLowerCase();
-    var rows=ev.filter(function(e){return (!year||e.d.slice(0,4)===year)&&(!kind||e.k===kind)&&(!c||year||(e.d>=c.from&&e.d<=c.to+'~'))&&(!q||(e.t+' '+(e.desc||'')).toLowerCase().indexOf(q)>=0)});
-    document.getElementById('count').textContent=rows.length+' events';
-    var cnt={},itm={};rows.forEach(function(e){if(e.d.length>=7){var k=e.d.slice(0,7);cnt[k]=(cnt[k]||0)+1;(itm[k]=itm[k]||[]).push({t:(e.d.length>=10?+e.d.slice(8)+' '+IH.MONTHS[+e.d.slice(5,7)-1]+': ':'')+e.t,k:e.a})}});
-    IH.ruler(document.getElementById('ruler'),{keys:YK,counts:cnt,items:itm,marks:MK,bands:BD,id:function(k){return 'm'+k},label:function(k){return IH.MONTHS[+k.slice(5)-1]+' '+k.slice(0,4)},tick:function(k){return k.slice(5)==='01'?k.slice(0,4):''}});
-    var seenM={},h='',cy='';rows.forEach(function(e){var y=e.d.slice(0,4);if(y!==cy){h+=(cy?'</ul>':'')+'<h2 class="yearhead">'+y+'</h2><ul class="tl">';cy=y;}var mk=e.d.slice(0,7),row=IH.evRow(e);if(e.d.length>=7&&!seenM[mk]){seenM[mk]=1;row=row.replace('<li','<li id="m'+mk+'"')}h+=row});
-    document.getElementById('list').innerHTML=h?h+'</ul>':'<p>No events match.</p>';
+  function match(e,ignoreYear){var q=document.getElementById('q').value.trim().toLowerCase();
+    return (ignoreYear||!year||e.d.slice(0,4)===year)&&(!kind||e.k===kind)&&(!c||(e.d>=c.from&&e.d<=c.to+'~'))&&(!q||(e.t+' '+(e.desc||'')+' '+(e.pl||'')+' '+(e.p||[]).map(function(i){return byP[i]?byP[i].n:''}).join(' ')).toLowerCase().indexOf(q)>=0)}
+  function decade(){
+    var all=ev.filter(function(e){return match(e,true)}),cnt={},key={},yc={},max=1;
+    all.forEach(function(e){var y=e.d.slice(0,4),m=e.d.slice(0,7);yc[y]=(yc[y]||0)+1;if(e.d.length>=7){cnt[m]=(cnt[m]||0)+1;max=Math.max(max,cnt[m])}if(e.a)key[y]=(key[y]||0)+1});
+    var h='<button type="button" class="dy all" data-v="" aria-pressed="'+(year==='')+'"><b>All</b><small>'+all.length+'</small></button>';
+    for(var y=1912;y<=1923;y++){var bars='';for(var m=1;m<=12;m++){var n=cnt[y+'-'+(m<10?'0':'')+m]||0;bars+='<span style="height:'+(n?Math.max(3,Math.round(40*Math.sqrt(n/max))):0)+'px"></span>'}
+      h+='<button type="button" class="dy" data-v="'+y+'" aria-pressed="'+(year===''+y)+'" aria-label="'+y+', '+(yc[y]||0)+' events'+(key[y]?', '+key[y]+' key dates':'')+'"'+(yc[y]?'':' disabled')+'><span class="mk">'+(key[y]?'<i></i>'.repeat(Math.min(key[y],6)):'')+'</span><span class="bars">'+bars+'</span><b>'+y+'</b><small>'+(yc[y]||0)+'</small></button>'}
+    document.getElementById('dec').innerHTML=h;
   }
-  document.getElementById('fy').onclick=function(e){var b=e.target.closest('button');if(b){year=b.dataset.v;draw()}};
+  function panel(e){
+    var el=document.getElementById('ctx');if(!e){el.innerHTML='<p class="credit">Select an event to see it here.</p>';return}
+    var ppl=(e.p||[]).map(function(i){return byP[i]}).filter(Boolean);
+    el.innerHTML='<p class="label">'+E(IH.fmtDate(e.d))+(e.a?' · Key date':'')+'</p><h2>'+E(e.t)+'</h2>'+
+      '<dl>'+(e.k&&IH.KINDS[e.k]?'<dt>Theme</dt><dd>'+IH.KINDS[e.k]+'</dd>':'')+(e.pl?'<dt>Place</dt><dd>'+E(e.pl)+'</dd>':'')+(ppl.length?'<dt>People mentioned</dt><dd>'+ppl.slice(0,6).map(function(p){return '<a href="'+IH.pHref(p)+'">'+E(p.n)+'</a>'}).join(', ')+(ppl.length>6?' and '+(ppl.length-6)+' more':'')+'</dd>':'')+
+      '<dt>Source</dt><dd>'+(e.ds==='year'?'Wikipedia, <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent((e.src||'').replace(/ /g,'_'))+'">'+E(e.src)+'</a>':e.ds==='hand'?'Turning points list, with the linked article':'Wikidata and Wikipedia')+'</dd></dl>'+
+      '<p><a class="btn go" href="'+IH.evHref(e)+'">Read event and sources</a></p>'+(e.w?'<h3>'+(e.a||e.ds!=='year'?'About this event':'About the place')+'</h3><div id="ctxW"><p class="credit">Loading from Wikipedia…</p></div>':'');
+    if(e.w)IH.wikiLead(e.w,document.getElementById('ctxW'));
+  }
+  function draw(keepSel){
+    decade();
+    document.getElementById('fk').innerHTML=btn('','All themes',kind)+Object.keys(IH.KINDS).map(function(k){return btn(k,IH.KINDS[k],kind)}).join('');
+    var rows=ev.filter(function(e){return match(e)});
+    document.getElementById('count').textContent=rows.length+' events'+(year?' in '+year:'')+(kind?' · '+IH.KINDS[kind]:'');
+    var h='',cy='';rows.forEach(function(e){var y=e.d.slice(0,4);if(y!==cy){h+=(cy?'</ul>':'')+'<h2 class="yearhead" id="y'+y+'">'+y+'</h2><ul class="tl">';cy=y;}h+=IH.evRow(e).replace('<li','<li data-id="'+E(e.id)+'"'+(e.a?' class="key"':''))});
+    document.getElementById('list').innerHTML=h?h+'</ul>':'<p>No events match. Try another year or theme, or clear the search.</p>';
+    if(!keepSel||!sel||rows.indexOf(sel)<0)sel=rows.filter(function(e){return e.a})[0]||rows[0]||null;
+    mark();panel(sel);
+  }
+  function mark(){[].forEach.call(document.querySelectorAll('#list li[data-id]'),function(li){li.classList.toggle('on',!!sel&&li.dataset.id===sel.id)})}
+  document.getElementById('dec').onclick=function(e){var b=e.target.closest('button');if(b&&!b.disabled){year=b.dataset.v;draw();if(!wide())document.getElementById('count').scrollIntoView({behavior:'smooth'})}};
   document.getElementById('fk').onclick=function(e){var b=e.target.closest('button');if(b){kind=b.dataset.v;draw()}};
-  document.getElementById('q').oninput=draw;draw();
+  document.getElementById('q').oninput=function(){draw(true)};
+  document.getElementById('list').onclick=function(e){
+    if(!wide())return;var li=e.target.closest('li[data-id]');if(!li||e.target.closest('.tag'))return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();sel=ev.filter(function(x){return x.id===li.dataset.id})[0];mark();panel(sel);
+  };
+  draw();
 });
 </script></body></html>

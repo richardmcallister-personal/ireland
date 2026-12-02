@@ -13,7 +13,9 @@ site/data/            events.json, people.json (built) · chapters.json, sources
 site/index.html       whole-history home: hero + ten era cards from eras.json
 site/1912-1923/       era home (stats, on this day, nine parts, turning points)
 site/erakit.js        ERAKIT(era): site card, person card, key-date row, links; used by every era but 1912–1923
-Timelines: IH.ruler draws the year ruler (bar per year, per month on 1912–1923; key dates; parts) above each list.
+Timelines: IH.ruler draws the year ruler (bar per year; key dates; parts; hover popup) above each era list. The 1912–1923 timeline
+(site/timeline/) instead has a decade navigator (a button per year with month bars and key-date diamonds, counts follow theme
+and search), theme chips, search (names, places, people), and the list beside a sticky context panel (desktop only; phones link straight to the event page).
 site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/
 site/early-christian/ Early Christian era (400–795): the same pages plus people/ and person/ (?id=)
 site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
