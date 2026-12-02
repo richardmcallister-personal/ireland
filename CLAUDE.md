@@ -12,13 +12,16 @@ site/ih.css ih.js     shared tokens + shell (IH.shell, IH.json, IH.evRow, IH.pCa
 site/data/            events.json, people.json (built) · chapters.json, sources.json (hand-written)
 site/index.html       whole-history home: hero + ten era cards from eras.json
 site/1912-1923/       era home (stats, on this day, nine parts, turning points)
-site/erakit.js        ERAKIT(era): site card, person card, key-date row, links; used by prehistory and early-christian
+site/erakit.js        ERAKIT(era): site card, person card, key-date row, links; used by every era but 1912–1923
+Timelines: IH.ruler draws the year ruler (bar per year, per month on 1912–1923; key dates; parts) above each list.
 site/prehistory/      Prehistory era: index, timeline/, sites/, site/ (?id=), map/, sources/
 site/early-christian/ Early Christian era (400–795): the same pages plus people/ and person/ (?id=)
 site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
 site/normans/         Normans and Gaelic lordships era (1169–1534): same page set, generated from viking-age then reworded
 site/conquest/        Conquest and plantation era (1534–1691): same page set, generated from normans then reworded
 site/ascendancy/ site/famine/  Ascendancy and Union (1691–1845), Famine to Home Rule (1845–1912): generated from conquest by tools/make_era_pages.py
+site/data/ascendancy/ site/data/famine/  events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
+site/data/features.json  one "Start here" story per era (hand-written)
 site/data/conquest/   events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/normans/    events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/viking-age/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)

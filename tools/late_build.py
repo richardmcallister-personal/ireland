@@ -121,6 +121,11 @@ TOP=G['TOP']
 rank={t2p[t]:i for i,t in enumerate(TOP) if t in t2p}
 PL=sorted(people.values(), key=lambda p:(rank.get(p['id'],99),-cnt.get(p['id'],0),p['n']))
 TYPES=G['TYPES']; CFORCE=G['CFORCE']; DROPS=G['DROPS']; CATTYPE=G['CATTYPE']
+# hand lists name articles as typed; follow Wikipedia redirects to the canonical title
+TYPES={k:set(v)|{red[x] for x in v if x in red} for k,v in TYPES.items()}
+CFORCE=dict(CFORCE); CFORCE.update({red[x]:y for x,y in G['CFORCE'].items() if x in red})
+DROPS=set(DROPS)|{red[x] for x in DROPS if x in red}
+TOP=G['TOP']
 def year(t,o,e):
     if t in CFORCE: return CFORCE[t]
     for pid in ('P585','P571','P580'):

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Famine to Home Rule, 1845–1912 · Ireland: a history</title><meta name="description" content="Ireland from the Great Famine of 1845 to the third Home Rule bill of 1912: famine and emigration, Young Ireland and the Fenians, the Land War, Parnell and Home Rule, and the Gaelic revival, each linked to its sources."><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main">
+<div class="eraopen"><div><span class="kick">1845–1912</span><h1>Famine to Home Rule</h1><p class="lede">From the failure of the potato crop in 1845 to the third Home Rule bill in 1912. In the Great Famine about a million people died and more than a million left; emigration went on for generations. Tenants organised in the Land War and, through a series of land acts, came to own most farms. Charles Stewart Parnell led the campaign for Home Rule, Fenians pursued independence by force, and a Gaelic and literary revival changed how Ireland saw itself. This section states what happened and links to the evidence.</p><p><a class="btn go" href="timeline/">Explore the era</a></p></div><figure><img src="../img/skibbereen.jpg" alt="Skibbereen, 1847, drawing by James Mahony" width="405" height="560"><figcaption>Skibbereen, 1847. James Mahony, Public domain. <a href="../about/#credits">Image credits</a></figcaption></figure></div>
+<div id="feature"></div>
+<div class="grid g4" id="stats" aria-live="polite"></div>
+<h2>Four parts</h2><div class="grid g2" id="periods"></div>
+<h2>Places and records to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and records</a></p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
+<h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
+</main>
+<script src="../ih.js"></script><script src="../erakit.js"></script><script>var K=ERAKIT("famine");</script><script>
+IH.shell('fm');
+Promise.all([IH.json('famine/sites'),IH.json('famine/periods'),IH.json('famine/milestones'),IH.json('famine/sources'),IH.json('famine/people'),IH.json('famine/events')]).then(function(r){
+  var s=r[0],per=r[1],ms=r[2],src=r[3],pp=r[4],ev=r[5],E=IH.esc,byW=K.index(s.concat(pp));
+  var ns=src.reduce(function(a,g){return a+g.items.length},0);
+  document.getElementById('stats').innerHTML=[[ev.length,'dated events','timeline/'],[pp.length,'people','people/'],[s.length,'places and records','sites/'],[ns,'source collections','sources/']].map(function(x){return '<a class="card stat chap" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('');
+  document.getElementById('periods').innerHTML=per.map(function(c){return '<a class="card chap" href="timeline/?c='+encodeURIComponent(c.id)+'"><span class="yrs">'+E(c.yrs)+'</span><h3>'+E(c.t)+'</h3><p>'+E(c.p)+'</p></a>'}).join('');
+  var want=["Great Famine (Ireland)", "Young Ireland rebellion", "Irish Republican Brotherhood", "Fenian Rising", "Land War", "Irish National Land League", "Gaelic Athletic Association", "Conradh na Gaeilge"];
+  document.getElementById('feat').innerHTML=want.map(function(w){return byW[w]}).filter(Boolean).map(K.card).join('');
+  document.getElementById('ms').innerHTML=ms.filter(function(m){return m.k}).map(function(m){return K.mRow(m,byW)}).join('');
+  var pw=["Charles Stewart Parnell", "Michael Davitt", "John Mitchel", "Thomas Davis (Young Irelander)", "Jeremiah O'Donovan Rossa", "Anna Catherine Parnell", "Douglas Hyde", "Isaac Butt"];
+  document.getElementById('pfeat').innerHTML=pw.map(function(w){return byW[w]}).filter(Boolean).map(K.pCard).join('');
+});
+</script></body></html>

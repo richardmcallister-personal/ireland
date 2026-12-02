@@ -82,3 +82,18 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
 
 ## Favicon (2 Dec 2026)
 Round tower (option 3 of six on the design canvas). Files in site/ root, linked from all 47 pages.
+
+## 2 Dec 2026: two eras, redesign, ruler
+
+- Open now: eight eras. New: Ascendancy and Union (1691–1845: 742 entries, 1616 people, 121 places, 26 key dates) and
+  Famine to Home Rule (1845–1912: 552 entries, 890 people, 76 places, 29 key dates). One builder, tools/late_build.py,
+  with hand lists in tools/late_cfg.py; tools/late_extra.py adds titles; tools/dib_era.py resolves DIB links.
+- Era pages redesigned from Richard's brief: title beside captioned image, "Start here" story (data/features.json),
+  ten-era strip at the foot. Kept: colour per era, People in the nav. Rejected: "Stories" nav, single green accent.
+- Timelines: year ruler (IH.ruler). On this day now draws on every era and never falls back to the month.
+- Footer holds the ten eras and About; top bar is Eras only. Favicon: round tower ("Irish History" on home screens).
+- richardmcallister.app lists the site under History (commit author there is richardmcallister-personal, not Richard's
+  name: a privacy check blocked putting his email in the command).
+- Known gaps: Famine places map only 21 points (workhouses category gave none); Famine hero image is small (405 px);
+  Michael Cusack (disambiguation), Maud Gonne and Alice Milligan are not in Famine people; 3226 people have no portrait
+  (sheet: https://claude.ai/artifact/9xMso5aLfRGEUB2t4F1esV). Two eras still closed: Two states, Troubles and peace.

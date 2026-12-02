@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Places and records · Famine to Home Rule · Ireland: a history</title><meta name="description" content="Famine sites, battles, laws, buildings and institutions of Ireland, 1845 to 1912."><link rel="stylesheet" href="../../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label">Places and records</p><h1>Famine sites, laws and institutions</h1>
+<p class="lede">Places of the Great Famine, the risings of 1848 and 1867, the land acts and Home Rule bills, and the colleges, museums, clubs and societies founded in the period.</p>
+<div class="filters"><select id="fp" aria-label="Period"></select><select id="ft" aria-label="Type"></select><select id="fc" aria-label="County"></select><input type="search" id="q" placeholder="Search by name" aria-label="Search"></div>
+<p class="credit" id="count" aria-live="polite"></p><div class="sites" id="list"></div></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("famine");</script><script>
+IH.shell('fm-sites');
+IH.json('famine/sites').then(function(s){
+  var E=IH.esc;
+  function opts(id,label,vals,cur){document.getElementById(id).innerHTML='<option value="">'+label+'</option>'+vals.map(function(v){return '<option'+(v===cur?' selected':'')+' value="'+E(v)+'">'+E(K.cap(v))+'</option>'}).join('')}
+  function uniq(k){var o={};s.forEach(function(x){if(x[k])o[x[k]]=1});return Object.keys(o).sort()}
+  opts('fp','All periods',uniq('p'),IH.qs('period')||'');opts('ft','All types',uniq('ty'),IH.qs('type')||'');opts('fc','All counties',uniq('co'),IH.qs('county')||'');
+  function draw(){
+    var p=document.getElementById('fp').value,t=document.getElementById('ft').value,c=document.getElementById('fc').value,q=document.getElementById('q').value.trim().toLowerCase();
+    var rows=s.filter(function(x){return (!p||x.p===p)&&(!t||x.ty===t)&&(!c||x.co===c)&&(!q||x.n.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' places and records';
+    document.getElementById('list').innerHTML=rows.map(K.card).join('')||'<p>Nothing matches.</p>';
+  }
+  ['fp','ft','fc'].forEach(function(i){document.getElementById(i).onchange=draw});document.getElementById('q').oninput=draw;draw();
+});
+</script></body></html>

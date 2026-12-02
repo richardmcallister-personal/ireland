@@ -6,10 +6,19 @@ from wd import get
 E=sys.argv[1]; D='tools/data/%s/'%E; T=sys.argv[2:]
 I=json.load(open(D+'info.json')); ent=json.load(open(D+'ent.json')); P=json.load(open(D+'pages.json')); X=json.load(open(D+'extra_titles.json'))
 WP='https://en.wikipedia.org/w/api.php?format=json&formatversion=2&'
-d=get(WP+'action=query&redirects=1&prop=pageprops|description|coordinates|pageimages|extracts&ppprop=wikibase_item|disambiguation&coprimary=all&colimit=max&piprop=name&pilimit=50&exintro=1&explaintext=1&exsentences=2&exlimit=20&titles='+urllib.parse.quote('|'.join(T)))
-for r in d['query'].get('redirects',[]): I['r'][r['from']]=r['to']
-new=[]
-for p in d['query']['pages']:
+new=[]; pages=[]
+for i in range(0,len(T),20):
+    cont=''
+    while True:
+        d=get(WP+'action=query&redirects=1&prop=pageprops|description|coordinates|pageimages|extracts&ppprop=wikibase_item|disambiguation&coprimary=all&colimit=max&piprop=name&pilimit=50&exintro=1&explaintext=1&exsentences=2&exlimit=20&titles='+urllib.parse.quote('|'.join(T[i:i+20]))+cont)
+        for r in d['query'].get('redirects',[]): I['r'][r['from']]=r['to']
+        pages+=d['query']['pages']
+        if 'continue' in d: cont=''.join('&%s=%s'%(k,urllib.parse.quote(str(v))) for k,v in d['continue'].items())
+        else: break
+merged={}
+for p in pages:
+    m=merged.setdefault(p['title'],{}); m.update({k:v for k,v in p.items() if v not in (None,'')})
+for p in merged.values():
     if p.get('missing'): print('missing',p['title']); continue
     o=I['p'].setdefault(p['title'],{})
     if 'pageprops' in p: o['q']=p['pageprops'].get('wikibase_item'); o['dis']='disambiguation' in p['pageprops']
@@ -19,8 +28,9 @@ for p in d['query']['pages']:
     if p.get('extract'): o['x']=p['extract']
     if o.get('q'): new.append(o['q'])
     P['pages'].setdefault(p['title'],[]).append('hand list')
-if new:
-    d=get('https://www.wikidata.org/w/api.php?format=json&action=wbgetentities&props=claims&ids='+'|'.join(new))
+new=sorted(set(new))
+for j in range(0,len(new),40):
+    d=get('https://www.wikidata.org/w/api.php?format=json&action=wbgetentities&props=claims&ids='+'|'.join(new[j:j+40]))
     for q,e in d['entities'].items():
         c=e.get('claims',{}); o={}
         for pid in ('P31','P569','P570','P571','P585','P6829','P21'):

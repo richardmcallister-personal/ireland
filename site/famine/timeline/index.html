@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Timeline · Famine to Home Rule · Ireland: a history</title><meta name="description" content="Dated events in Ireland from 1845 to 1912."><link rel="stylesheet" href="../../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label">Timeline</p><h1>Year by year, 1845 to 1912</h1>
+<p class="lede">Key dates first, then every entry from the year lists. Coverage is uneven: some years have many entries and some none.</p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul></div>
+<h2>From the year lists</h2>
+<div class="filters" id="fc" role="group" aria-label="Period"></div>
+<div class="filters"><input type="search" id="q" placeholder="Filter by word, e.g. famine, land, Fenian" aria-label="Filter events"></div>
+<div class="ruler" id="ruler" role="group" aria-label="Entries per year"></div><p class="rl-key">Bar height: entries in that year. <i></i>Key date. Tap a bar to jump to that year.</p>
+<p class="credit" id="count" aria-live="polite"></p><div id="list"></div></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("famine");</script><script>
+IH.shell('fm-timeline');
+Promise.all([IH.json('famine/events'),IH.json('famine/milestones'),IH.json('famine/people'),IH.json('famine/sites')]).then(function(r){
+  var ev=r[0],ms=r[1],pp=r[2],E=IH.esc,byW=K.index(r[3].concat(pp)),cen=IH.qs('c')||'',C=['1845–1852','1852–1879','1879–1891','1891–1912'];
+  document.getElementById('ms').innerHTML=ms.map(function(m){return K.mRow(m,byW)}).join('');
+  var byId={};pp.forEach(function(p){byId[p.id]=p});
+  var lo=Infinity,hi=-Infinity;ev.forEach(function(e){lo=Math.min(lo,e.y);hi=Math.max(hi,e.y)});
+  var YK=[];for(var y=lo;y<=hi;y++)YK.push(y);var TS=YK.length>200?25:10;
+  var MK={};ms.forEach(function(m){MK[Math.floor(m.y)]=1});
+  var BD=C.map(function(c){var a=Infinity,b=-Infinity;ev.forEach(function(e){if(e.c===c){a=Math.min(a,e.y);b=Math.max(b,e.y)}});return {a:a,b:b,t:c}}).filter(function(x){return x.a<=x.b});
+  function draw(){
+    document.getElementById('fc').innerHTML=[''].concat(C).map(function(c){return '<button type="button" data-v="'+c+'" aria-pressed="'+(cen===c)+'">'+(c||'All periods')+'</button>'}).join('');
+    var q=document.getElementById('q').value.trim().toLowerCase();
+    var rows=ev.filter(function(e){return (!cen||e.c===cen)&&(!q||e.t.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' entries';
+    var cnt={};rows.forEach(function(e){cnt[e.y]=(cnt[e.y]||0)+1});
+    IH.ruler(document.getElementById('ruler'),{keys:YK,counts:cnt,marks:MK,bands:BD,id:function(k){return 'y'+k},label:function(k){return ''+k},tick:function(k){return k%TS===0?''+k:''}});
+
+    var h='',cy=null;rows.forEach(function(e){if(e.y!==cy){h+=(cy!==null?'</ul>':'')+'<h3 class="yearhead" style="font-size:22px" id="y'+e.y+'">'+E(e.yl||(''+e.y))+'</h3><ul class="tl">';cy=e.y}
+      var ps=(e.p||[]).map(function(i){return byId[i]}).filter(Boolean).map(function(p){return '<a href="'+K.pHref(p)+'">'+E(p.n)+'</a>'}).join(', ');
+      h+='<li class="wide"><time>'+E(e.d||'')+'</time><div>'+E(e.t)+(ps?'<span class="sub">People: '+ps+'</span>':'')+'</div></li>'});
+    document.getElementById('list').innerHTML=h?h+'</ul><p class="credit">Entries from Wikipedia\'s year pages for Ireland (CC BY-SA 4.0), which cite newspapers, parliamentary records and standard histories.</p>':'<p>No entries match.</p>';
+  }
+  document.getElementById('fc').onclick=function(e){var b=e.target.closest('button');if(b){cen=b.dataset.v;draw()}};document.getElementById('q').oninput=draw;draw();
+});
+</script></body></html>
