@@ -15,15 +15,15 @@ Promise.all([IH.json('conquest/events'),IH.json('conquest/milestones'),IH.json('
   var byId={};pp.forEach(function(p){byId[p.id]=p});
   var lo=Infinity,hi=-Infinity;ev.forEach(function(e){lo=Math.min(lo,e.y);hi=Math.max(hi,e.y)});
   var YK=[];for(var y=lo;y<=hi;y++)YK.push(y);var TS=YK.length>200?25:10;
-  var MK={};ms.forEach(function(m){MK[Math.floor(m.y)]=1});
+  var MK={};ms.forEach(function(m){MK[Math.floor(m.y)]=1});var MSI=ms.map(function(m){return {y:Math.floor(m.y),t:m.t,k:1}});
   var BD=C.map(function(c){var a=Infinity,b=-Infinity;ev.forEach(function(e){if(e.c===c){a=Math.min(a,e.y);b=Math.max(b,e.y)}});return {a:a,b:b,t:c}}).filter(function(x){return x.a<=x.b});
   function draw(){
     document.getElementById('fc').innerHTML=[''].concat(C).map(function(c){return '<button type="button" data-v="'+c+'" aria-pressed="'+(cen===c)+'">'+(c||'All periods')+'</button>'}).join('');
     var q=document.getElementById('q').value.trim().toLowerCase();
     var rows=ev.filter(function(e){return (!cen||e.c===cen)&&(!q||e.t.toLowerCase().indexOf(q)>=0)});
     document.getElementById('count').textContent=rows.length+' entries';
-    var cnt={};rows.forEach(function(e){cnt[e.y]=(cnt[e.y]||0)+1});
-    IH.ruler(document.getElementById('ruler'),{keys:YK,counts:cnt,marks:MK,bands:BD,id:function(k){return 'y'+k},label:function(k){return ''+k},tick:function(k){return k%TS===0?''+k:''}});
+    var cnt={},itm={};MSI.forEach(function(m){(itm[m.y]=itm[m.y]||[]).push(m)});rows.forEach(function(e){cnt[e.y]=(cnt[e.y]||0)+1;(itm[e.y]=itm[e.y]||[]).push({t:e.t})});
+    IH.ruler(document.getElementById('ruler'),{keys:YK,counts:cnt,items:itm,marks:MK,bands:BD,id:function(k){return 'y'+k},label:function(k){return ''+k},tick:function(k){return k%TS===0?''+k:''}});
 
     var h='',cy=null;rows.forEach(function(e){if(e.y!==cy){h+=(cy!==null?'</ul>':'')+'<h3 class="yearhead" style="font-size:22px" id="y'+e.y+'">'+E(e.yl||(''+e.y))+'</h3><ul class="tl">';cy=e.y}
       var ps=(e.p||[]).map(function(i){return byId[i]}).filter(Boolean).map(function(p){return '<a href="'+K.pHref(p)+'">'+E(p.n)+'</a>'}).join(', ');

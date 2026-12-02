@@ -219,3 +219,12 @@ ul.tl li.note{color:var(--muted);font-style:italic;display:block}
 .rl-key{font-size:14px;color:var(--muted);margin:-10px 0 16px}
 .rl-key i{display:inline-block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px var(--ink);margin:0 4px 0 2px}
 @media (max-width:760px){.ruler .rl-in,.ruler .rl-bands{min-width:calc(var(--n) * 9px + 16px)}}
+
+.rl-tip{position:fixed;z-index:50;background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--shadow);padding:10px 12px;font-size:14px;line-height:1.35;pointer-events:none}
+.rl-tip[hidden]{display:none}
+.rl-tip b{font:700 16px/1.2 var(--head);display:block}
+.rl-tip small{display:block;color:var(--muted);font:500 12px/1.3 var(--label);letter-spacing:.06em;margin-top:2px}
+.rl-tip ul{margin:6px 0 4px;padding:0;list-style:none}
+.rl-tip li{padding:3px 0;border-top:1px solid var(--rule)}
+.rl-tip li.key{font-weight:600}
+.rl-tip li.key:before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px var(--ink);margin:0 7px 1px 1px}

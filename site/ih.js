@@ -96,7 +96,7 @@ var IH = (function () {
     var h = '<div class="rl-in" style="grid-template-columns:repeat(' + o.keys.length + ',minmax(2px,1fr))">';
     o.keys.forEach(function (k) {
       var n = o.counts[k] || 0, b = bi(k), ht = n ? Math.max(3, Math.round(44 * Math.sqrt(n / max))) : 0, tk = o.tick(k);
-      h += '<button type="button" class="rl-b' + (b % 2 ? ' odd' : '') + (n ? '' : ' none') + '" data-k="' + k + '"' + (n ? '' : ' tabindex="-1" disabled') + ' title="' + esc(o.label(k)) + ': ' + n + (n === 1 ? ' entry' : ' entries') + (o.marks[k] ? ' · key date' : '') + '" aria-label="' + esc(o.label(k)) + ', ' + n + ' entries">' +
+      h += '<button type="button" class="rl-b' + (b % 2 ? ' odd' : '') + (n ? '' : ' none') + '" data-k="' + k + '"' + (n ? '' : ' tabindex="-1" disabled') + (o.items ? ' data-t="' : ' title="') + esc(o.label(k)) + ': ' + n + (n === 1 ? ' entry' : ' entries') + (o.marks[k] ? ' · key date' : '') + '" aria-label="' + esc(o.label(k)) + ', ' + n + ' entries">' +
         (o.marks[k] ? '<i class="rl-m"></i>' : '') + '<span style="height:' + ht + 'px"></span>' + (tk ? '<em>' + esc(tk) + '</em>' : '') + '</button>';
     });
     h += '</div><div class="rl-bands" style="grid-template-columns:repeat(' + o.keys.length + ',minmax(2px,1fr))">' + o.bands.map(function (b, i) {
@@ -104,8 +104,30 @@ var IH = (function () {
       return '<span class="' + (i % 2 ? 'odd' : '') + '" style="grid-column:' + (s + 1) + '/' + (e + 2) + '">' + esc(b.t) + '</span>';
     }).join('') + '</div>';
     el.innerHTML = h;
+    if (o.items) {
+      var tip = document.getElementById('rlTip');
+      if (!tip) { tip = document.createElement('div'); tip.id = 'rlTip'; tip.className = 'rl-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+      var show = function (b) {
+        var k = b.dataset.k, its = o.items[k] || [], n = o.counts[k] || 0; if (!n) { tip.hidden = true; return; }
+        tip.innerHTML = '<b>' + esc(o.label(k)) + '</b><small>' + n + (n === 1 ? ' entry' : ' entries') + '</small><ul>' + its.slice(0, 5).map(function (x) {
+          return '<li' + (x.k ? ' class="key"' : '') + '>' + esc(x.t.length > 110 ? x.t.slice(0, 107) + '…' : x.t) + '</li>'; }).join('') + '</ul>' +
+          (its.length > 5 ? '<small>and ' + (its.length - 5) + ' more. Click to see them.</small>' : '<small>Click to jump to the list.</small>');
+        tip.hidden = false;
+        var r = b.getBoundingClientRect(), w = Math.min(320, innerWidth - 16), x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+        tip.style.width = w + 'px'; tip.style.left = x + 'px';
+        var th = tip.offsetHeight, y = r.top - th - 8; if (y < 8) y = r.bottom + 8;
+        tip.style.top = y + 'px';
+      };
+      var hide = function () { tip.hidden = true; };
+      el.onmouseover = function (ev) { var b = ev.target.closest('.rl-b'); if (b && matchMedia('(hover:hover)').matches) show(b); };
+      el.onmouseleave = hide; el.onscroll = hide;
+      el.addEventListener('focusin', function (ev) { var b = ev.target.closest('.rl-b'); if (b) show(b); });
+      el.addEventListener('focusout', hide);
+      addEventListener('scroll', hide, { passive: true });
+    }
     el.onclick = function (ev) {
       var b = ev.target.closest('.rl-b'); if (!b || b.disabled) return;
+      var tp = document.getElementById('rlTip'); if (tp) tp.hidden = true;
       var t = document.getElementById(o.id(b.dataset.k)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
   }
