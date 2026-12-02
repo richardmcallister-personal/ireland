@@ -164,4 +164,40 @@ ul.tl li.wide{grid-template-columns:170px 1fr}
 :root[data-era="conquest"]{--accent:#6b2d3e;--accent-ink:#fff}
 @media (prefers-color-scheme:dark){:root[data-era="conquest"]:not([data-theme="light"]){--accent:#d68aa0;--accent-ink:#1a0a0f}}
 :root[data-era="conquest"][data-theme="dark"]{--accent:#d68aa0;--accent-ink:#1a0a0f}
+:root[data-era="ascendancy"]{--accent:#4a4a7a;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root[data-era="ascendancy"]:not([data-theme="light"]){--accent:#a3a3dc;--accent-ink:#10101f}}
+:root[data-era="ascendancy"][data-theme="dark"]{--accent:#a3a3dc;--accent-ink:#10101f}
+:root[data-era="famine"]{--accent:#3d3d3d;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root[data-era="famine"]:not([data-theme="light"]){--accent:#bdbdbd;--accent-ink:#111}}
+:root[data-era="famine"][data-theme="dark"]{--accent:#bdbdbd;--accent-ink:#111}
 ul.tl li.note{color:var(--muted);font-style:italic;display:block}
+
+/* era opening: title and words beside a captioned image (2 Dec 2026) */
+.eraopen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:6px 0 26px}
+.eraopen .kick{font:500 14px/1.3 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.eraopen h1{margin:6px 0 12px}
+.eraopen .lede{margin-bottom:16px}
+.eraopen figure{margin:0;background:var(--paper);box-shadow:4px 4px 0 var(--shadow)}
+.eraopen figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover}
+.eraopen figcaption,.feature figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
+.eraopen figcaption a,.feature figcaption a{color:var(--muted)}
+.btn.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.feature{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start;background:var(--paper);box-shadow:4px 4px 0 var(--shadow);border-left:8px solid var(--accent);padding:18px 20px;margin:8px 0 10px}
+.feature.noimg{grid-template-columns:1fr}
+.feature figure{margin:0}.feature figure img{display:block;width:100%;height:190px;object-fit:cover}
+.feature .kick{font:500 13px/1.3 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.feature h2{margin:6px 0 8px;padding:0;border:0}
+.feature p{margin:0 0 12px;max-width:68ch}
+.feature .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.erastrip{max-width:1168px;margin:34px auto 0;padding:0 20px}
+.erastrip .bars{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.erastrip .bars a,.erastrip .bars span{display:block;height:12px;background:var(--rule)}
+.erastrip .bars a{background:var(--muted);opacity:.55}
+.erastrip .bars a:hover{opacity:1}
+.erastrip .bars .on{background:var(--accent);opacity:1;height:12px}
+.erastrip .nav{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font:500 13px/1.3 var(--label);letter-spacing:.08em}
+.erastrip .nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.erastrip .nav a:hover{text-decoration:underline}
+.erastrip .here{color:var(--accent);text-align:center;align-self:center}
+@media (max-width:760px){.eraopen{grid-template-columns:1fr;gap:16px}.eraopen figure{order:-1;margin:0 -20px}.eraopen figure img{max-height:280px}.feature{grid-template-columns:1fr}.feature figure img{height:170px}.erastrip .here{display:none}}
+.erastrip .nav a:last-child{text-align:right;justify-content:flex-end}.erastrip .nav>*{flex:1}

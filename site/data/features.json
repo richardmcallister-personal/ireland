@@ -1,0 +1,66 @@
+{
+ "prehistory": {
+  "kick": "About 3200 BC",
+  "t": "Newgrange and the winter sunrise",
+  "w": "Newgrange",
+  "href": "site/?id=Q339503",
+  "img": null,
+  "p": "Built about 3200 BC, Newgrange is older than the great stones of Stonehenge and the pyramids at Giza. For a few mornings around the winter solstice, the rising sun shines through a roof-box above the entrance, along the 19-metre passage and onto the floor of the chamber."
+ },
+ "early-christian": {
+  "kick": "About 544",
+  "t": "Clonmacnoise",
+  "w": "Clonmacnoise",
+  "href": "site/?id=Q927223",
+  "img": "Clonmacnoise_6.jpg",
+  "p": "The annals date Ciarán’s foundation at Clonmacnoise, on the Shannon in County Offaly, to about 544. It stood where the river met the main road across the midlands, and grew into one of Ireland’s great monasteries: a centre of learning and craft, and the burial place of kings."
+ },
+ "viking-age": {
+  "kick": "Good Friday 1014",
+  "t": "The battle of Clontarf",
+  "w": "Battle of Clontarf",
+  "href": "site/?id=Q868027",
+  "img": "'Battle_of_Clontarf',_oil_on_canvas_painting_by_Hugh_Frazer,_1826.jpg",
+  "p": "At Clontarf, outside Dublin, the army of the high king Brian Boru defeated the king of Leinster and his Norse allies from Dublin, Orkney and the Isles. Brian was killed in the battle. It was a war between Irish kings as much as one against the Norse, and Dublin stayed a Norse town."
+ },
+ "normans": {
+  "kick": "1366",
+  "t": "The Statutes of Kilkenny",
+  "w": "Statutes of Kilkenny",
+  "href": "site/?id=Q240435",
+  "img": null,
+  "p": "A parliament at Kilkenny forbade the settlers of the Lordship to take up Irish dress, speech, law or marriage partners. The statutes show how far the colony had adopted Gaelic ways in two centuries, and how little power the government in Dublin had to stop it."
+ },
+ "conquest": {
+  "kick": "September 1607",
+  "t": "The Flight of the Earls",
+  "w": "Flight of the Earls",
+  "href": "site/?id=Q1430504",
+  "img": "Earls_VaticanFresco.png",
+  "p": "Hugh O’Neill, Earl of Tyrone, and Rory O’Donnell, Earl of Tyrconnell, sailed from Rathmullan on Lough Swilly with nearly a hundred followers and never came back. Both died in exile in Rome. Their lands were declared forfeit, and the Plantation of Ulster followed from 1609."
+ },
+ "ascendancy": {
+  "kick": "May to September 1798",
+  "t": "The rebellion of 1798",
+  "w": "Irish Rebellion of 1798",
+  "href": null,
+  "img": null,
+  "p": "The United Irishmen rose in Leinster in May and in Antrim and Down in June. The largest rising, in Wexford, ended when Crown forces stormed the rebel camp on Vinegar Hill on 21 June. A French force landed at Killala in August and was defeated at Ballinamuck. Thousands died, many of them civilians killed by both sides."
+ },
+ "famine": {
+  "kick": "21 October 1879",
+  "t": "The Land League",
+  "w": "Irish National Land League",
+  "href": null,
+  "img": null,
+  "p": "After a run of bad harvests, Michael Davitt founded the Irish National Land League in Castlebar, with Charles Stewart Parnell as its president. Its rent strikes and the boycott, named after a Mayo land agent, Captain Charles Boycott, helped win the 1881 Land Act and began the move from landlords to farmers who owned their land."
+ },
+ "1912-1923": {
+  "kick": "Easter Monday, 24 April 1916",
+  "t": "The Easter Rising",
+  "w": "Easter Rising",
+  "href": "timeline/?year=1916",
+  "img": null,
+  "p": "Volunteers and members of the Irish Citizen Army seized the GPO and other buildings in Dublin, and Patrick Pearse read the Proclamation of the Irish Republic outside the GPO. They surrendered on 29 April. Fifteen of the leaders were executed in Ireland that May, and opinion began to swing towards the republicans."
+ }
+}

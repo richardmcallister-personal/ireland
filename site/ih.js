@@ -33,6 +33,21 @@ var IH = (function () {
         return ERAS[e[0]] ? '<li><a href="' + root + e[0] + '/"><span>' + e[1] + '</span>' + e[2] + '</a></li>' : '<li class="soon"><span>' + e[1] + '</span>' + e[2] + ' <em>coming</em></li>';
       }).join('') + '</ul></nav>' +
       '<nav aria-label="About"><h2>About</h2><ul><li><a href="' + root + 'about/"' + (cur === 'about' ? ' aria-current="page"' : '') + '>About this site</a></li><li><a href="' + root + 'about/">Method and limits</a></li><li><a href="' + root + 'about/#credits">Image credits</a></li><li><a href="https://richardmcallister.app">More sites by Richard McAllister</a></li></ul></nav></div>';
+    if (inEra) {
+      var ix = ALL.map(function (e) { return e[0]; }).indexOf(ERA.id), openI = ALL.map(function (e, i) { return ERAS[e[0]] ? i : -1; }).filter(function (i) { return i >= 0; });
+      var prev = openI.filter(function (i) { return i < ix; }).pop(), next = openI.filter(function (i) { return i > ix; })[0];
+      var st = document.createElement('nav'); st.className = 'erastrip'; st.setAttribute('aria-label', 'Where this era sits');
+      st.innerHTML = '<div class="bars">' + ALL.map(function (e, i) { var tt = e[1] + ' · ' + e[2]; return i === ix ? '<span class="on" title="' + tt + '"></span>' : ERAS[e[0]] ? '<a href="' + root + e[0] + '/" title="' + tt + '" aria-label="' + tt + '"></a>' : '<span title="' + tt + ' (to come)"></span>'; }).join('') + '</div>' +
+        '<div class="nav">' + (prev !== undefined ? '<a href="' + root + ALL[prev][0] + '/">← ' + ALL[prev][2] + '</a>' : '<span></span>') + '<span class="here">' + ERA.yrs + ' · ' + ERA.t + '</span>' + (next !== undefined ? '<a href="' + root + ALL[next][0] + '/">' + ALL[next][2] + ' →</a>' : '<span></span>') + '</div>';
+      document.body.appendChild(st);
+    }
+    var fe = document.getElementById('feature');
+    if (fe && ERA) json('features').then(function (F) {
+      var x = F[ERA.id]; if (!x) return;
+      var base = root + ERA.id + '/', wl = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(x.w.replace(/ /g, '_')), more = x.href ? base + x.href : wl;
+      fe.innerHTML = '<section class="feature' + (x.img ? '' : ' noimg') + '" aria-labelledby="ftH">' + (x.img ? '<figure><img src="' + thumb(x.img, 520) + '" alt="" loading="lazy"><figcaption>Image: Wikimedia Commons, credited on <a href="' + more + '">the page</a></figcaption></figure>' : '') +
+        '<div><span class="kick">Start here · ' + esc(x.kick) + '</span><h2 id="ftH">' + esc(x.t) + '</h2><p>' + esc(x.p) + '</p><div class="acts"><a class="btn go" href="' + more + '">Read more</a><a href="' + wl + '">Wikipedia: ' + esc(x.w) + '</a></div></div></section>';
+    }).catch(function () { });
     document.body.appendChild(f);
     document.getElementById('ihTheme').onclick = function () {
       var d = document.documentElement, now = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');

@@ -100,6 +100,10 @@ labels, Source Serif 4 body; all three self-hosted. Tokens in `ih.css` `:root` (
 --shadow --accent --accent-ink --tint --band --on-band --mark --gold`), dark variants below. `--accent` is the era
 colour: `IH.shell(cur)` sets `data-era` on `<html>` for era pages and `ih.css` has one colour block per open era
 (light `c`, dark `cd` from eras.json). Top bar has only Eras; About, method, credits and all ten eras live in the footer (IH.shell, ALL list in ih.js).
+Era pages (2 Dec 2026, from Richard's redesign brief): `.eraopen` puts title, lede and "Explore the era" beside the captioned
+hero image (caption from eras.json); `#feature` is filled from data/features.json, one hand-written "Start here" story per
+era, worded only from that era's sourced key dates and linked to its place page and article; IH.shell adds `.erastrip`
+(ten bars, previous and next open era) at the foot of every era page. Kept against the brief: one colour per era, People in the nav.
 Never hard-code a colour in a page. Every image needs its credit in eras.json;
 the about page lists them. Period-specific heading faces per era (broadside for 1912–1923, uncial for Early
 Christian) were discussed but are not built. 44px tap targets, sentence case.
