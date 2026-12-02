@@ -102,6 +102,9 @@ colour: `IH.shell(cur)` sets `data-era` on `<html>` for era pages and `ih.css` h
 (light `c`, dark `cd` from eras.json). Never hard-code a colour in a page. Every image needs its credit in eras.json;
 the about page lists them. Period-specific heading faces per era (broadside for 1912–1923, uncial for Early
 Christian) were discussed but are not built. 44px tap targets, sentence case.
+Favicon (chosen 2 Dec 2026, option 3 on the canvas): round tower, limestone on ink with a gold cap. site/favicon.svg is
+the source; favicon.ico, apple-touch-icon.png (square, no rounding), icon-192/512, icon-mask-512 and site.webmanifest
+are made from it with rsvg-convert. Every page head links them; a new page must copy that block.
 
 ## Checks before pushing
 

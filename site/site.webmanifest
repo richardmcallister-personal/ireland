@@ -1,0 +1,26 @@
+{
+ "name": "Ireland: a history, indexed",
+ "short_name": "Irish History",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#e6e9e3",
+ "theme_color": "#14201c",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -79,3 +79,6 @@ v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `i
 2. Parse Wikipedia's War of Independence and Civil War timelines for several hundred more dated entries.
 3. County pages (events and people by county), then search + sitemap.
 4. Link people to their Bureau of Military History witness statements and pension files.
+
+## Favicon (2 Dec 2026)
+Round tower (option 3 of six on the design canvas). Files in site/ root, linked from all 47 pages.
