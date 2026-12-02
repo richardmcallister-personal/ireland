@@ -3,6 +3,7 @@
 <div class="filters" id="fy" role="group" aria-label="Year"></div>
 <div class="filters" id="fk" role="group" aria-label="Theme"></div>
 <div class="filters"><input type="search" id="q" placeholder="Filter by word, e.g. Cork, ambush, election" aria-label="Filter events"></div>
+<div class="ruler" id="ruler" role="group" aria-label="Events per month"></div><p class="rl-key">Bar height: events in that month. <i></i>Key date. Tap a bar to jump to that month.</p>
 <p class="credit" id="count" aria-live="polite"></p><div id="list"></div></main>
 <script src="../ih.js"></script><script>
 IH.shell('timeline');
@@ -10,6 +11,9 @@ Promise.all([IH.json('events'),IH.json('chapters')]).then(function(r){
   var ev=r[0],ch=r[1],year=IH.qs('year')||'',kind='',part=IH.qs('part')||'',E=IH.esc;
   var c=ch.filter(function(x){return x.id===part})[0];
   if(c){document.getElementById('h').textContent=c.t+', '+c.yrs;document.getElementById('lede').textContent=c.p;}
+  var YK=[];for(var y=1912;y<=1923;y++)for(var m=1;m<=12;m++)YK.push(y+'-'+(m<10?'0':'')+m);
+  var BD=[];
+  var MK={};ev.forEach(function(e){if(e.a)MK[e.d.slice(0,7)]=1});
   function btn(v,l,cur){return '<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>'}
   function draw(){
     var fy=btn('','All years',year);for(var y=1912;y<=1923;y++)fy+=btn(''+y,y,year);
@@ -18,7 +22,9 @@ Promise.all([IH.json('events'),IH.json('chapters')]).then(function(r){
     var q=document.getElementById('q').value.trim().toLowerCase();
     var rows=ev.filter(function(e){return (!year||e.d.slice(0,4)===year)&&(!kind||e.k===kind)&&(!c||year||(e.d>=c.from&&e.d<=c.to+'~'))&&(!q||(e.t+' '+(e.desc||'')).toLowerCase().indexOf(q)>=0)});
     document.getElementById('count').textContent=rows.length+' events';
-    var h='',cy='';rows.forEach(function(e){var y=e.d.slice(0,4);if(y!==cy){h+=(cy?'</ul>':'')+'<h2 class="yearhead">'+y+'</h2><ul class="tl">';cy=y;}h+=IH.evRow(e)});
+    var cnt={};rows.forEach(function(e){if(e.d.length>=7){var k=e.d.slice(0,7);cnt[k]=(cnt[k]||0)+1}});
+    IH.ruler(document.getElementById('ruler'),{keys:YK,counts:cnt,marks:MK,bands:BD,id:function(k){return 'm'+k},label:function(k){return IH.MONTHS[+k.slice(5)-1]+' '+k.slice(0,4)},tick:function(k){return k.slice(5)==='01'?k.slice(0,4):''}});
+    var seenM={},h='',cy='';rows.forEach(function(e){var y=e.d.slice(0,4);if(y!==cy){h+=(cy?'</ul>':'')+'<h2 class="yearhead">'+y+'</h2><ul class="tl">';cy=y;}var mk=e.d.slice(0,7),row=IH.evRow(e);if(e.d.length>=7&&!seenM[mk]){seenM[mk]=1;row=row.replace('<li','<li id="m'+mk+'"')}h+=row});
     document.getElementById('list').innerHTML=h?h+'</ul>':'<p>No events match.</p>';
   }
   document.getElementById('fy').onclick=function(e){var b=e.target.closest('button');if(b){year=b.dataset.v;draw()}};

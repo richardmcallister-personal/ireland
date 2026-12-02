@@ -86,6 +86,28 @@ var IH = (function () {
     }
     return { html: '<li>Nothing on record.</li>', note: '' };
   }
+  // Year ruler: one bar per year (or month), height = entries; key dates marked; parts shaded; a bar jumps to its heading.
+  // o = {keys: [..in order], counts: {key:n}, marks: {key:1}, bands: [{a:key, b:key, t:label}], id: key->element id, label: key->text, tick: key->tick text or ''}
+  function ruler(el, o) {
+    el.style.setProperty('--n', o.keys.length);
+    var max = 1; o.keys.forEach(function (k) { max = Math.max(max, o.counts[k] || 0); });
+    var bi = function (k) { for (var i = 0; i < o.bands.length; i++) if (k >= o.bands[i].a && k <= o.bands[i].b) return i; return -1; };
+    var h = '<div class="rl-in" style="grid-template-columns:repeat(' + o.keys.length + ',minmax(2px,1fr))">';
+    o.keys.forEach(function (k) {
+      var n = o.counts[k] || 0, b = bi(k), ht = n ? Math.max(3, Math.round(44 * Math.sqrt(n / max))) : 0, tk = o.tick(k);
+      h += '<button type="button" class="rl-b' + (b % 2 ? ' odd' : '') + (n ? '' : ' none') + '" data-k="' + k + '"' + (n ? '' : ' tabindex="-1" disabled') + ' title="' + esc(o.label(k)) + ': ' + n + (n === 1 ? ' entry' : ' entries') + (o.marks[k] ? ' · key date' : '') + '" aria-label="' + esc(o.label(k)) + ', ' + n + ' entries">' +
+        (o.marks[k] ? '<i class="rl-m"></i>' : '') + '<span style="height:' + ht + 'px"></span>' + (tk ? '<em>' + esc(tk) + '</em>' : '') + '</button>';
+    });
+    h += '</div><div class="rl-bands" style="grid-template-columns:repeat(' + o.keys.length + ',minmax(2px,1fr))">' + o.bands.map(function (b, i) {
+      var s = o.keys.indexOf(b.a), e = o.keys.indexOf(b.b); if (s < 0 || e < 0) return '';
+      return '<span class="' + (i % 2 ? 'odd' : '') + '" style="grid-column:' + (s + 1) + '/' + (e + 2) + '">' + esc(b.t) + '</span>';
+    }).join('') + '</div>';
+    el.innerHTML = h;
+    el.onclick = function (ev) {
+      var b = ev.target.closest('.rl-b'); if (!b || b.disabled) return;
+      var t = document.getElementById(o.id(b.dataset.k)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
   function evRow(e, full) {
     return '<li' + (full ? ' class="full"' : '') + '><time datetime="' + esc(e.d) + '">' + esc(full ? fmtDate(e.d) : fmtDay(e.d)) + '</time><div><a href="' + evHref(e) + '">' + esc(e.t) + '</a>' +
       (e.k && KINDS[e.k] ? '<span class="tag">' + KINDS[e.k] + '</span>' : '') + (e.desc ? '<span class="sub">' + esc(e.desc) + '</span>' : '') + '</div></li>';
@@ -109,5 +131,5 @@ var IH = (function () {
       }).catch(function () { });
   }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
-  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
+  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();

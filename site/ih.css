@@ -201,3 +201,21 @@ ul.tl li.note{color:var(--muted);font-style:italic;display:block}
 .erastrip .here{color:var(--accent);text-align:center;align-self:center}
 @media (max-width:760px){.eraopen{grid-template-columns:1fr;gap:16px}.eraopen figure{order:-1;margin:0 -20px}.eraopen figure img{max-height:280px}.feature{grid-template-columns:1fr}.feature figure img{height:170px}.erastrip .here{display:none}}
 .erastrip .nav a:last-child{text-align:right;justify-content:flex-end}.erastrip .nav>*{flex:1}
+
+/* year ruler on timeline pages */
+.ruler{overflow-x:auto;margin:4px 0 18px;padding:6px 2px 2px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow);-webkit-overflow-scrolling:touch}
+.ruler .rl-in,.ruler .rl-bands{display:grid;gap:1px;min-width:100%;padding:0 8px}
+.rl-b{position:relative;height:64px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.rl-b span{display:block;background:var(--accent);opacity:.85}
+.rl-b.odd span{opacity:.6}
+.rl-b:hover span,.rl-b:focus-visible span{opacity:1;outline:2px solid var(--ink)}
+.rl-b.none{cursor:default}
+.rl-b.none:after{content:"";display:block;height:1px;background:var(--rule)}
+.rl-m{position:absolute;top:2px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px var(--ink)}
+.rl-b em{position:absolute;bottom:-17px;left:0;font:500 11px/1 var(--label);letter-spacing:.04em;font-style:normal;color:var(--muted);white-space:nowrap}
+.ruler .rl-bands{margin-top:20px}
+.ruler .rl-bands span{font:500 11px/1.2 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--tint);padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ruler .rl-bands span.odd{background:var(--rule)}
+.rl-key{font-size:14px;color:var(--muted);margin:-10px 0 16px}
+.rl-key i{display:inline-block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px var(--ink);margin:0 4px 0 2px}
+@media (max-width:760px){.ruler .rl-in,.ruler .rl-bands{min-width:calc(var(--n) * 9px + 16px)}}
