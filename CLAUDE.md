@@ -99,7 +99,8 @@ Limestone ground, ink band, index cards (square, offset shadow), Playfair Displa
 labels, Source Serif 4 body; all three self-hosted. Tokens in `ih.css` `:root` (`--bg --paper --ink --muted --rule
 --shadow --accent --accent-ink --tint --band --on-band --mark --gold`), dark variants below. `--accent` is the era
 colour: `IH.shell(cur)` sets `data-era` on `<html>` for era pages and `ih.css` has one colour block per open era
-(light `c`, dark `cd` from eras.json). Never hard-code a colour in a page. Every image needs its credit in eras.json;
+(light `c`, dark `cd` from eras.json). Top bar has only Eras; About, method, credits and all ten eras live in the footer (IH.shell, ALL list in ih.js).
+Never hard-code a colour in a page. Every image needs its credit in eras.json;
 the about page lists them. Period-specific heading faces per era (broadside for 1912–1923, uncial for Early
 Christian) were discussed but are not built. 44px tap targets, sentence case.
 Favicon (chosen 2 Dec 2026, option 3 on the canvas): round tower, limestone on ink with a gold cap. site/favicon.svg is

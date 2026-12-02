@@ -118,10 +118,20 @@ ul.tl .sub{display:block;color:var(--muted);font-size:15px;font-weight:400}
 #map{height:68vh;min-height:420px;border:1px solid var(--ink);background:var(--tint)}
 .mini{height:240px;border:1px solid var(--ink)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:500 14px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer}
-footer.site{background:var(--band);color:var(--on-band);margin-top:30px}
-footer.site .in{max-width:1168px;margin:0 auto;padding:22px 20px;font-size:15px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer.site{background:var(--band);color:var(--on-band);margin-top:40px;border-top:6px solid var(--accent)}
+footer.site .in{max-width:1168px;margin:0 auto;padding:32px 20px 40px;font-size:15px;display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:28px 40px}
 footer.site a{color:var(--on-band)}
+footer.site .brand{text-decoration:none}
+footer.site .fb p{color:var(--on-band-muted);margin:12px 0 16px;line-height:1.5}
+footer.site h2{font:500 13px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:6px 0 10px;border:0;padding:0}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li a,footer.site li.soon{display:flex;gap:10px;align-items:center;min-height:36px;text-decoration:none}
+footer.site li a:hover{text-decoration:underline;text-underline-offset:4px}
+footer.site li span{font:500 12px var(--label);letter-spacing:.08em;color:var(--on-band-muted);min-width:84px}
+footer.site li.soon{color:var(--on-band-muted)}
+footer.site li em{font:500 11px var(--label);letter-spacing:.12em;text-transform:uppercase;font-style:normal;opacity:.8}
 footer.site button{font:500 13px var(--label);letter-spacing:.14em;text-transform:uppercase;background:none;color:var(--on-band);border:1px solid var(--on-band-muted);padding:8px 12px;min-height:44px;cursor:pointer}
+@media (max-width:860px){footer.site .in{grid-template-columns:1fr}footer.site li a{min-height:44px}}
 @media (max-width:640px){h1{font-size:32px}h1.long{font-size:24px}ul.tl li,ul.tl li.full{grid-template-columns:1fr;gap:2px}nav.main{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav.main a{white-space:nowrap}.hero .in{padding-top:150px}}
 /* Era colours. One block per open era. */
 :root[data-era="1912-1923"]{--accent:#8c1c13;--accent-ink:#fff}

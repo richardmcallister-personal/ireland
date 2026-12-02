@@ -1,6 +1,7 @@
 /* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
 var IH = (function () {
-  var NAV = [['', 'Eras'], ['about/', 'About']];
+  var NAV = [['', 'Eras']];
+  var ALL = [['prehistory', 'To AD 400', 'Prehistory'], ['early-christian', '400–795', 'Early Christian Ireland'], ['viking-age', '795–1169', 'The Viking age'], ['normans', '1169–1534', 'Normans and Gaelic lordships'], ['conquest', '1534–1691', 'Conquest and plantation'], ['ascendancy', '1691–1845', 'Ascendancy and Union'], ['famine', '1845–1912', 'Famine to Home Rule'], ['1912-1923', '1912–1923', 'The revolutionary decade'], ['two-states', '1923–1968', 'Two states'], ['troubles', '1968–today', 'Troubles and peace']];
   var ERAS = {
     '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },
     'early-christian': { id: 'early-christian', yrs: '400–795', t: 'Early Christian Ireland', nav: [['early-christian/', 'Overview', 'ec'], ['early-christian/timeline/', 'Timeline', 'ec-timeline'], ['early-christian/people/', 'People', 'ec-people'], ['early-christian/sites/', 'Places and treasures', 'ec-sites'], ['early-christian/map/', 'Map', 'ec-map'], ['early-christian/sources/', 'Sources', 'ec-sources']] },
@@ -25,7 +26,13 @@ var IH = (function () {
         ERA.nav.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[2] === cur ? ' aria-current="page" style="text-decoration:underline;text-underline-offset:5px"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>' : '');
     document.body.insertBefore(h, document.body.firstChild);
     var f = document.createElement('footer'); f.className = 'site';
-    f.innerHTML = '<div class="in"><div>Ireland: a history, indexed.<br>Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0); every page links to its sources. <a href="' + root + 'about/">Method, limits and image credits</a></div><div><button type="button" id="ihTheme">Light / dark</button></div></div>';
+    f.innerHTML = '<div class="in"><div class="fb"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a>' +
+      '<p>Every event, person and place in Irish history, each linked to its sources. Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0).</p>' +
+      '<button type="button" id="ihTheme">Light / dark</button></div>' +
+      '<nav aria-label="Eras"><h2>Eras</h2><ul>' + ALL.map(function (e) {
+        return ERAS[e[0]] ? '<li><a href="' + root + e[0] + '/"><span>' + e[1] + '</span>' + e[2] + '</a></li>' : '<li class="soon"><span>' + e[1] + '</span>' + e[2] + ' <em>coming</em></li>';
+      }).join('') + '</ul></nav>' +
+      '<nav aria-label="About"><h2>About</h2><ul><li><a href="' + root + 'about/"' + (cur === 'about' ? ' aria-current="page"' : '') + '>About this site</a></li><li><a href="' + root + 'about/">Method and limits</a></li><li><a href="' + root + 'about/#credits">Image credits</a></li><li><a href="https://richardmcallister.app">More sites by Richard McAllister</a></li></ul></nav></div>';
     document.body.appendChild(f);
     document.getElementById('ihTheme').onclick = function () {
       var d = document.documentElement, now = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
