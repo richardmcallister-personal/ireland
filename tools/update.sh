@@ -29,3 +29,13 @@ python3 tools/nm_build.py      # -> site/data/normans/{events,people,sites}.json
 # Conquest and plantation era
 until python3 tools/cq_fetch.py; do sleep 60; done   # slow: Wikimedia rate limits
 python3 tools/cq_build.py      # -> site/data/conquest/{events,people,sites}.json
+
+# Ascendancy and Union era
+until python3 tools/as_fetch.py; do sleep 60; done   # slow: Wikimedia rate limits
+python3 tools/late_build.py ascendancy   # hand lists in tools/late_cfg.py
+python3 tools/dib_era.py ascendancy && python3 tools/late_build.py ascendancy
+
+# Famine to Home Rule era
+until python3 tools/fm_fetch.py; do sleep 60; done
+python3 tools/late_build.py famine
+python3 tools/dib_era.py famine && python3 tools/late_build.py famine

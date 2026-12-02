@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Timeline · Ascendancy and Union · Ireland: a history</title><meta name="description" content="Dated events in Ireland from 1691 to 1845."><link rel="stylesheet" href="../../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label">Timeline</p><h1>Year by year, 1691 to 1845</h1>
+<p class="lede">Key dates first, then every entry from the year lists. Ireland moved from the old Julian calendar to the Gregorian one in 1752, so earlier dates can differ by eleven days between accounts. Coverage is uneven: some years have many entries and some none.</p>
+<h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul></div>
+<h2>From the year lists</h2>
+<div class="filters" id="fc" role="group" aria-label="Period"></div>
+<div class="filters"><input type="search" id="q" placeholder="Filter by word, e.g. union, rebellion, tithe" aria-label="Filter events"></div>
+<p class="credit" id="count" aria-live="polite"></p><div id="list"></div></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("ascendancy");</script><script>
+IH.shell('as-timeline');
+Promise.all([IH.json('ascendancy/events'),IH.json('ascendancy/milestones'),IH.json('ascendancy/people'),IH.json('ascendancy/sites')]).then(function(r){
+  var ev=r[0],ms=r[1],pp=r[2],E=IH.esc,byW=K.index(r[3].concat(pp)),cen=IH.qs('c')||'',C=['1691–1760','1760–1800','1801–1829','1829–1845'];
+  document.getElementById('ms').innerHTML=ms.map(function(m){return K.mRow(m,byW)}).join('');
+  var byId={};pp.forEach(function(p){byId[p.id]=p});
+  function draw(){
+    document.getElementById('fc').innerHTML=[''].concat(C).map(function(c){return '<button type="button" data-v="'+c+'" aria-pressed="'+(cen===c)+'">'+(c||'All periods')+'</button>'}).join('');
+    var q=document.getElementById('q').value.trim().toLowerCase();
+    var rows=ev.filter(function(e){return (!cen||e.c===cen)&&(!q||e.t.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' entries';
+    var h='',cy=null;rows.forEach(function(e){if(e.y!==cy){h+=(cy!==null?'</ul>':'')+'<h3 class="yearhead" style="font-size:22px" id="y'+e.y+'">'+E(e.yl||(''+e.y))+'</h3><ul class="tl">';cy=e.y}
+      var ps=(e.p||[]).map(function(i){return byId[i]}).filter(Boolean).map(function(p){return '<a href="'+K.pHref(p)+'">'+E(p.n)+'</a>'}).join(', ');
+      h+='<li class="wide"><time>'+E(e.d||'')+'</time><div>'+E(e.t)+(ps?'<span class="sub">People: '+ps+'</span>':'')+'</div></li>'});
+    document.getElementById('list').innerHTML=h?h+'</ul><p class="credit">Entries from Wikipedia\'s year pages for Ireland (CC BY-SA 4.0), which cite newspapers, parliamentary records and standard histories.</p>':'<p>No entries match.</p>';
+  }
+  document.getElementById('fc').onclick=function(e){var b=e.target.closest('button');if(b){cen=b.dataset.v;draw()}};document.getElementById('q').oninput=draw;draw();
+});
+</script></body></html>

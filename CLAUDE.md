@@ -18,6 +18,7 @@ site/early-christian/ Early Christian era (400–795): the same pages plus peopl
 site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
 site/normans/         Normans and Gaelic lordships era (1169–1534): same page set, generated from viking-age then reworded
 site/conquest/        Conquest and plantation era (1534–1691): same page set, generated from normans then reworded
+site/ascendancy/ site/famine/  Ascendancy and Union (1691–1845), Famine to Home Rule (1845–1912): generated from conquest by tools/make_era_pages.py
 site/data/conquest/   events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/normans/    events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/viking-age/ events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
@@ -91,6 +92,16 @@ wrangler.jsonc        assets-only config
   (milestones.json) are hand-worded from those entries in neutral terms. No casualty figures of our own.
 - Places: battles and sieges from the Irish categories (CFORCE gives years the text lacks), plus hand lists (LAW,
   BOOK, FORT, PCAST, PTOWN, WARS) in cq_build.py.
+
+## Ascendancy and Union (1691–1845) and Famine to Home Rule (1845–1912) rules
+
+- tools/as_fetch.py / tools/fm_fetch.py, then one builder for both: `python3 tools/late_build.py ascendancy|famine`, with every
+  hand list in tools/late_cfg.py (PER periods, EV event years, D/B people bounds, TYPES, CATTYPE, CFORCE, DROPS, TOP).
+  tools/late_extra.py adds a few titles without re-reading the crawl (re-running a fetch would shift its cached batches).
+  tools/dib_era.py <era> resolves Dictionary of Irish Biography links.
+- Event years: Ascendancy 1692–1844, Famine 1845–1911, so the boundary years are not shown twice.
+- Famine: no death or emigration figures of our own; the year entries and the linked sources carry them. "Historians debate"
+  rather than a verdict on government policy.
 
 ## Design
 

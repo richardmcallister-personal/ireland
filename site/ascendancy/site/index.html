@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Place · Ascendancy and Union · Ireland: a history</title><link rel="stylesheet" href="../../ih.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label" id="kind">Place</p><h1 id="h">Loading…</h1>
+<div class="two"><div><div class="card" id="lead"></div><h2 id="nh">Also in this county</h2><div class="sites" id="near"></div></div>
+<aside><div class="card"><dl class="facts" id="facts"></dl></div><div id="mapwrap" hidden><h2>Where</h2><div id="mini" class="mini"></div></div><h2>Sources</h2><div class="card"><ul class="src" id="src"></ul></div></aside></div></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("ascendancy");</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+IH.shell('as-sites');
+IH.json('ascendancy/sites').then(function(all){
+  var E=IH.esc,id=IH.qs('id'),s=all.filter(function(x){return x.id===id})[0];
+  if(!s){document.getElementById('h').textContent='Not found';return;}
+  document.title=s.n+' · Ascendancy and Union · Ireland: a history';
+  document.getElementById('h').textContent=s.n;document.getElementById('kind').textContent=K.cap(s.ty)+(K.where(s)?' · '+K.where(s):'');
+  if(s.desc)document.getElementById('lead').innerHTML='<p>'+E(s.desc)+'</p>';
+  IH.wikiLead(s.w,document.getElementById('lead'));
+  var f='<dt>Type</dt><dd><a href="../sites/?type='+encodeURIComponent(s.ty)+'">'+E(K.cap(s.ty))+'</a></dd>';
+  if(s.p)f+='<dt>'+(s.pk||'Century')+'</dt><dd><a href="../sites/?period='+encodeURIComponent(s.p)+'">'+E(s.p)+'</a></dd>';
+  if(s.co)f+='<dt>County</dt><dd><a href="../sites/?county='+encodeURIComponent(s.co)+'">'+E(s.co)+'</a></dd>';
+  document.getElementById('facts').innerHTML=f;
+  var near=all.filter(function(x){return x!==s&&s.co&&x.co===s.co}).slice(0,6);
+  if(near.length)document.getElementById('near').innerHTML=near.map(K.card).join('');else document.getElementById('nh').hidden=true;
+  var r='<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(s.w.replace(/ /g,'_'))+'">Wikipedia: '+E(s.w)+'</a><small>Article and its references</small></li>';
+  if(/^Q\d+$/.test(s.id))r+='<li><a href="https://www.wikidata.org/wiki/'+s.id+'">Wikidata '+s.id+'</a><small>Structured record</small></li>';
+  if(s.lat!=null)r+=K.NI[s.co]?'<li><a href="https://www.communities-ni.gov.uk/topics/historic-environment">Historic Environment Record of Northern Ireland</a><small>The official monument record</small></li>':'<li><a href="https://www.archaeology.ie/">National Monuments Service</a><small>The official Sites and Monuments Record</small></li>';
+  r+='<li><a href="https://www.landedestates.ie/">Landed Estates Database</a><small>Estates, houses and families, University of Galway</small></li>'+'<li><a href="../sources/">All source collections</a></li>';
+  document.getElementById('src').innerHTML=r;
+  if(s.lat!=null&&window.L){document.getElementById('mapwrap').hidden=false;var m=L.map('mini',{scrollWheelZoom:false}).setView([s.lat,s.lon],11);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);L.marker([s.lat,s.lon]).addTo(m);}
+});
+</script></body></html>
