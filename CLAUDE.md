@@ -126,7 +126,8 @@ Christian) were discussed but are not built. 44px tap targets, sentence case.
 Favicon (chosen 2 Dec 2026, option 3 on the canvas): round tower, limestone on ink with a gold cap. site/favicon.svg is
 the source; favicon.ico, apple-touch-icon.png (square, no rounding), icon-192/512, icon-mask-512 and site.webmanifest
 are made from it with rsvg-convert. Every page head links them and names the home-screen icon "Irish History"
-(apple-mobile-web-app-title, application-name, manifest short_name); a new page must copy that block.
+(apple-mobile-web-app-title, application-name, manifest short_name); a new page must copy that block. Saved to a home screen it opens
+full screen (manifest display "standalone", apple-mobile-web-app-capable): no browser bar, so no Safari back button; the site nav does the job.
 
 ## Adaptive layout (iPhone Duo and other widths, 3 Dec 2026)
 
