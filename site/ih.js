@@ -47,8 +47,20 @@ var IH = (function () {
     if (fe && ERA) json('features').then(function (F) {
       var x = F[ERA.id]; if (!x) return;
       var base = root + ERA.id + '/', wl = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(x.w.replace(/ /g, '_')), more = x.href ? base + x.href : wl;
+
+      var st = '';
+      if (x.story) {
+        var lk = function (l) { return l.map(function (o) { return '<a href="' + base + o.href + '">' + esc(o.n) + '</a>'; }).join(' · '); };
+        st = '<details class="fstory" id="story"' + (location.hash === '#story' ? ' open' : '') + '><summary>Read the full story</summary><div class="fs-in"><div class="fs-text">' +
+          x.story.map(function (s) { return '<h3>' + esc(s.h) + '</h3>' + s.p.map(function (q) { return '<p>' + esc(q) + '</p>'; }).join(''); }).join('') +
+          (x.note ? '<p class="credit">' + esc(x.note) + '</p>' : '') + '</div><aside class="fs-side">' +
+          (x.steps ? '<h3>Step by step</h3><ol class="fs-steps">' + x.steps.map(function (s) { return '<li><time>' + esc(s.d) + '</time>' + esc(s.t) + '</li>'; }).join('') + '</ol>' : '') +
+          (x.people ? '<h3>People</h3><p class="fs-links">' + lk(x.people) + '</p>' : '') + (x.places ? '<h3>Places and records</h3><p class="fs-links">' + lk(x.places) + '</p>' : '') +
+          (x.sources ? '<h3>Sources</h3><ul class="fs-src">' + x.sources.map(function (s) { return '<li><a href="' + esc(s.u) + '">' + esc(s.n) + '</a><small>' + esc(s.by) + '</small></li>'; }).join('') + '</ul>' : '') +
+          '</aside></div></details>';
+      }
       fe.innerHTML = '<section class="feature' + (x.img ? '' : ' noimg') + '" aria-labelledby="ftH">' + (x.img ? '<figure><img src="' + thumb(x.img, 520) + '" alt="" loading="lazy"><figcaption>Image: Wikimedia Commons, credited on <a href="' + more + '">the page</a></figcaption></figure>' : '') +
-        '<div><span class="kick">Start here · ' + esc(x.kick) + '</span><h2 id="ftH">' + esc(x.t) + '</h2><p>' + esc(x.p) + '</p><div class="acts"><a class="btn go" href="' + more + '">Read more</a><a href="' + wl + '">Wikipedia: ' + esc(x.w) + '</a></div></div></section>';
+        '<div><span class="kick">Start here · ' + esc(x.kick) + '</span><h2 id="ftH">' + esc(x.t) + '</h2><p>' + esc(x.p) + '</p><div class="acts">' + (x.story ? '' : '<a class="btn go" href="' + more + '">Read more</a>') + (x.story ? '<a href="#story" class="btn go" onclick="var d=document.getElementById(\'story\');d.open=true;d.scrollIntoView({behavior:\'smooth\'});return false">Read the full story</a><a class="btn" href="' + more + '">Place page</a>' : '') + '<a href="' + wl + '">Wikipedia: ' + esc(x.w) + '</a></div></div>' + st + '</section>';
     }).catch(function () { });
     document.body.appendChild(f);
     document.getElementById('ihTheme').onclick = function () {

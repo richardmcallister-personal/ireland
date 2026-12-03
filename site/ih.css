@@ -261,3 +261,17 @@ ul.tl li.note{color:var(--muted);font-style:italic;display:block}
 @media (max-width:860px){.tl-split{grid-template-columns:1fr}.ctx{display:none}
  .decade{display:flex;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.dy{flex:0 0 74px}.dy.all{flex-basis:60px}
  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.tl-ctl input{min-width:0;width:100%}}
+
+/* long "Start here" story */
+.feature .fstory{grid-column:1/-1;border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
+.fstory summary{font:500 14px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.fs-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:30px;margin-top:6px}
+.fs-text{max-width:68ch}.fs-text h3{font:700 21px/1.25 var(--head);margin:18px 0 6px}.fs-text h3:first-child{margin-top:4px}
+.fs-text p{margin:0 0 12px;line-height:1.6}
+.fs-side h3{font:500 13px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}.fs-side h3:first-child{margin-top:4px}
+.fs-steps{list-style:none;margin:0;padding:0;border-left:3px solid var(--accent)}
+.fs-steps li{padding:4px 0 8px 12px;font-size:15px;line-height:1.35}
+.fs-steps time{display:block;font:500 12px/1.4 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.fs-links{font-size:15px;line-height:1.7}
+.fs-src{list-style:none;margin:0;padding:0}.fs-src li{padding:4px 0;font-size:15px}.fs-src small{display:block;color:var(--muted)}
+@media (max-width:760px){.fs-in{grid-template-columns:1fr;gap:4px}}
