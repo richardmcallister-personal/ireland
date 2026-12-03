@@ -128,9 +128,16 @@ the source; favicon.ico, apple-touch-icon.png (square, no rounding), icon-192/51
 are made from it with rsvg-convert. Every page head links them and names the home-screen icon "Irish History"
 (apple-mobile-web-app-title, application-name, manifest short_name); a new page must copy that block.
 
+## Adaptive layout (iPhone Duo and other widths, 3 Dec 2026)
+
+Width only, no device checks. One switch at 600 px: below it one column (phones, the Duo closed at about 466, Split View
+halves); from 600 the two-pane layouts (era opening and Start here card side by side, timeline list beside its panel,
+two-column footer); the full desktop layout from 861 is unchanged. Every page has `viewport-fit=cover`, and the page
+containers pad each side with `max(20px, env(safe-area-inset-*))`. The 1912–1923 timeline's JS uses the same 600 check.
+
 ## Checks before pushing
 
-`node --check` each page's last script block and `site/ih.js`; load every page at 1280 and 390, light and dark:
+`node --check` each page's last script block and `site/ih.js`; load every page at 1280 and 390, light and dark, plus 466, 669 and 951 (the Duo's closed and open widths):
 no page errors, no horizontal overflow.
 
 ## Richard's preferences
