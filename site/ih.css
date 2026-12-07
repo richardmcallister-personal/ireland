@@ -283,3 +283,8 @@ ul.tl li.note{color:var(--muted);font-style:italic;display:block}
 header.site .in,.erabar .in,main,.hero .in,footer.site .in,.erastrip{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 footer.site .in{padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 24px))}
 @media (max-width:599px){.tl-split{grid-template-columns:1fr}}
+/* Duo re-check (7 Dec 2026): 44 px touch targets for the era strip and footer links, shorter home hero when height is scarce */
+.erastrip .bars a,.erastrip .bars span{box-sizing:content-box;height:12px;padding-top:32px;background-clip:content-box}
+.erastrip .bars .on{height:12px}
+@media (pointer:coarse){footer.site li a{min-height:44px}}
+@media (max-height:520px){.hero{min-height:240px}.hero .in{padding-top:72px}}

@@ -135,6 +135,9 @@ Width only, no device checks. One switch at 600 px: below it one column (phones,
 halves); from 600 the two-pane layouts (era opening and Start here card side by side, timeline list beside its panel,
 two-column footer); the full desktop layout from 861 is unchanged. Every page has `viewport-fit=cover`, and the page
 containers pad each side with `max(20px, env(safe-area-inset-*))`. The 1912–1923 timeline's JS uses the same 600 check.
+Touch targets: the era strip bars are 44 px tall hit areas (12 px visible); footer links are 44 px on touch screens
+(`pointer:coarse`). The home hero drops to 240 px when the screen is under 520 px tall (Duo closed landscape, phones in landscape).
+Re-check (7 Dec 2026) matrix: 420 and 466 x 678, 678 x 466, 669 x 951, 951 x 669, Split View 470, plus resize without reload.
 
 ## Checks before pushing
 
