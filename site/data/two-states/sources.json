@@ -1,0 +1,89 @@
+[
+ {
+  "g": "Debates and state papers",
+  "items": [
+   {
+    "n": "Houses of the Oireachtas: debates",
+    "u": "https://www.oireachtas.ie/en/debates/",
+    "by": "Houses of the Oireachtas",
+    "d": "Every Dáil and Seanad debate since 1919, searchable."
+   },
+   {
+    "n": "Stormont Papers",
+    "u": "https://stormontpapers.ahds.ac.uk/",
+    "by": "Queen's University Belfast and others",
+    "d": "Hansard of the Northern Ireland parliament, 1921 to 1972."
+   },
+   {
+    "n": "Documents on Irish Foreign Policy",
+    "u": "https://www.difp.ie/",
+    "by": "Royal Irish Academy",
+    "d": "The state's own diplomatic papers, 1919 to 1957, from the Boundary Commission to neutrality."
+   },
+   {
+    "n": "National Archives of Ireland: cabinet papers",
+    "u": "https://www.nationalarchives.ie/",
+    "by": "National Archives of Ireland",
+    "d": "Department of the Taoiseach files, released after thirty years."
+   },
+   {
+    "n": "PRONI: cabinet papers of Northern Ireland",
+    "u": "https://www.nidirect.gov.uk/proni",
+    "by": "Public Record Office of Northern Ireland",
+    "d": "Stormont cabinet conclusions and files."
+   }
+  ]
+ },
+ {
+  "g": "Elections",
+  "items": [
+   {
+    "n": "ElectionsIreland.org",
+    "u": "https://electionsireland.org/",
+    "by": "Seán Donnelly",
+    "d": "Results for every Dáil, Seanad, presidential and referendum vote, candidate by candidate."
+   },
+   {
+    "n": "Northern Ireland Parliament elections",
+    "u": "https://www.election.demon.co.uk/stormont/",
+    "by": "Nicholas Whyte, ARK",
+    "d": "Results for every Stormont election, 1921 to 1969."
+   }
+  ]
+ },
+ {
+  "g": "Film, radio and lives",
+  "items": [
+   {
+    "n": "RTÉ Archives",
+    "u": "https://www.rte.ie/archives/",
+    "by": "RTÉ",
+    "d": "Radio from 1926 and television from 1961, including the Lemass–O'Neill meeting and the first civil rights marches."
+   },
+   {
+    "n": "British Pathé",
+    "u": "https://www.britishpathe.com/",
+    "by": "British Pathé",
+    "d": "Newsreels of both states: the Eucharistic Congress, the opening of Stormont, the Belfast Blitz, the declaration of the Republic."
+   },
+   {
+    "n": "Irish Film Institute: Irish Independent Film Archive",
+    "u": "https://ifiplayer.ie/",
+    "by": "Irish Film Institute",
+    "d": "Free newsreels and documentaries on the IFI Player, including the Irish Movietone and Amharc Éireann reels."
+   },
+   {
+    "n": "Dictionary of Irish Biography",
+    "u": "https://www.dib.ie/",
+    "by": "Royal Irish Academy",
+    "d": "Scholarly lives of the politicians, officials and campaigners on this section's people pages."
+   },
+   {
+    "n": "CAIN: background to the conflict",
+    "u": "https://cain.ulster.ac.uk/",
+    "by": "Ulster University",
+    "d": "Documents on discrimination, the civil rights movement and Northern politics before 1968."
+   }
+  ]
+ }
+]

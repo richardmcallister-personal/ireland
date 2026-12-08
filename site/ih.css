@@ -36,7 +36,7 @@ nav.main a{padding:10px 12px;font:500 13px/1 var(--label);letter-spacing:.16em;t
 nav.main a[aria-current="page"]{border-bottom-color:var(--gold)}
 .erabar{background:var(--accent);color:var(--accent-ink)}
 .erabar .in{max-width:1168px;margin:0 auto;padding:0 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:44px}
-.erabar a{color:var(--accent-ink);text-decoration:none;font:500 13px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+.erabar a,header.site .erabar a{color:var(--accent-ink);text-decoration:none;font:500 13px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
 .erabar span{font:italic 400 15px var(--body);opacity:.9}
 main{max-width:1168px;margin:0 auto;padding:24px 20px 60px}
 h1{font:900 44px/1.05 var(--head);margin:6px 0 12px}
@@ -171,6 +171,9 @@ ul.tl li.wide{grid-template-columns:170px 1fr}
 :root[data-era="famine"]{--accent:#3d3d3d;--accent-ink:#fff}
 @media (prefers-color-scheme:dark){:root[data-era="famine"]:not([data-theme="light"]){--accent:#bdbdbd;--accent-ink:#111}}
 :root[data-era="famine"][data-theme="dark"]{--accent:#bdbdbd;--accent-ink:#111}
+:root[data-era="two-states"]{--accent:#1f5d50;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root[data-era="two-states"]:not([data-theme="light"]){--accent:#6fc2ae;--accent-ink:#0c1f1a}}
+:root[data-era="two-states"][data-theme="dark"]{--accent:#6fc2ae;--accent-ink:#0c1f1a}
 ul.tl li.note{color:var(--muted);font-style:italic;display:block}
 
 /* era opening: title and words beside a captioned image (2 Dec 2026) */
@@ -288,3 +291,25 @@ footer.site .in{padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 24px)
 .erastrip .bars .on{height:12px}
 @media (pointer:coarse){footer.site li a{min-height:44px}}
 @media (max-height:520px){.hero{min-height:240px}.hero .in{padding-top:72px}}
+
+/* region tag on Two states entries */
+.rg{display:inline-block;font:500 11px/1 var(--label);letter-spacing:.1em;padding:3px 5px;margin-right:4px;vertical-align:1px;border:1px solid var(--ink)}
+.rg-ni{background:var(--ink);color:var(--paper)}
+
+/* Two states: politics side by side, films */
+.pol{background:var(--paper);box-shadow:4px 4px 0 var(--shadow);border-left:6px solid var(--accent);margin:0 0 12px;padding:4px 18px}
+.pol summary{font:700 20px/1.3 var(--head);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}
+.pol summary span{font:500 13px/1 var(--label);letter-spacing:.12em;color:var(--accent)}
+.pol-in{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:4px 0 14px}
+.pol-in h3{font:500 13px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:8px 0}
+.pol-in p{line-height:1.6;margin:0 0 12px;max-width:70ch}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.film{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto 1fr auto;column-gap:14px;padding:14px 16px;background:var(--paper);box-shadow:4px 4px 0 var(--shadow);color:var(--ink);text-decoration:none;border-top:5px solid var(--accent)}
+.film:hover b{text-decoration:underline}
+.film .play{grid-row:1/5;width:52px;height:52px;border-radius:50%;background:var(--band);position:relative}
+.film .play:after{content:"";position:absolute;left:21px;top:16px;border-left:16px solid var(--gold);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.film .fd{font:500 12px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.film b{font:700 19px/1.25 var(--head);margin:2px 0 4px}
+.film .fp{font-size:15px;line-height:1.45;color:var(--muted)}
+.film .fw{font:500 13px/1.3 var(--label);letter-spacing:.08em;margin-top:8px;color:var(--ink)}
+@media (max-width:599px){.pol-in{grid-template-columns:1fr;gap:4px}}

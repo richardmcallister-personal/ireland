@@ -21,6 +21,7 @@ site/early-christian/ Early Christian era (400–795): the same pages plus peopl
 site/viking-age/      Viking age era (795–1169): same page set as early-christian (generated from it, then reworded)
 site/normans/         Normans and Gaelic lordships era (1169–1534): same page set, generated from viking-age then reworded
 site/conquest/        Conquest and plantation era (1534–1691): same page set, generated from normans then reworded
+site/two-states/  Two states (1923–1968): generated from ascendancy, plus politics and film sections
 site/ascendancy/ site/famine/  Ascendancy and Union (1691–1845), Famine to Home Rule (1845–1912): generated from conquest by tools/make_era_pages.py
 site/data/ascendancy/ site/data/famine/  events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/features.json  one "Start here" story per era (hand-written)
@@ -107,6 +108,17 @@ wrangler.jsonc        assets-only config
 - Event years: Ascendancy 1692–1844, Famine 1845–1911, so the boundary years are not shown twice.
 - Famine: no death or emigration figures of our own; the year entries and the linked sources carry them. "Historians debate"
   rather than a verdict on government policy.
+
+## Two states rules (1923–1968)
+
+- tools/ts_fetch.py, then `python3 tools/late_build.py two-states` (CFG['two-states'] in tools/late_cfg.py), tools/dib_era.py two-states.
+  Year pages for both "<year> in Ireland" and "<year> in Northern Ireland", 1924–1967; each entry carries `rg` (`ie` or `ni`) and
+  the timeline filters on it (`?r=ie|ni`). Some events are on both pages and show twice; that is deliberate.
+- People: party, office and IRA categories plus a hand list. Period = death minus five or birth plus fifty (`PEAK`), whichever is earlier.
+- Era home adds "The politics, part by part" (periods.json `ie` and `ni` paragraph arrays, Dublin and Belfast side by side)
+  and "On film" (data/two-states/films.json: `d t p by u`). Films are links to the archive's own player (IFI Archive Player,
+  RTÉ Archives), never embedded or copied; only add a clip whose page you have opened.
+- Neutral wording for both communities and all parties; quotes only where the source gives them; no casualty figures of our own.
 
 ## Design
 

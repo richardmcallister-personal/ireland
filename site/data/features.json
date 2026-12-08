@@ -288,5 +288,175 @@
   "href": "timeline/?year=1916",
   "img": null,
   "p": "Volunteers and members of the Irish Citizen Army seized the GPO and other buildings in Dublin, and Patrick Pearse read the Proclamation of the Irish Republic outside the GPO. They surrendered on 29 April. Fifteen of the leaders were executed in Ireland that May, and opinion began to swing towards the republicans."
+ },
+ "two-states": {
+  "kick": "1924–1925",
+  "t": "The Boundary Commission",
+  "w": "Irish Boundary Commission",
+  "img": "",
+  "p": "The 1921 Treaty promised a commission to redraw the border “in accordance with the wishes of the inhabitants”. It sat in 1924 and 1925, proposed small transfers both ways, and was buried when its findings leaked. The three governments then agreed to leave the 1920 line as it was.",
+  "story": [
+   {
+    "h": "A promise in the Treaty, 1921–1922",
+    "p": [
+     "Article 12 of the Anglo-Irish Treaty, signed on 6 December 1921, said that if Northern Ireland chose to leave the new Free State, a commission of three would settle the boundary between them in accordance with the wishes of the inhabitants, so far as that fitted economic and geographic conditions. Nationalists read it as a way to take large parts of Fermanagh, Tyrone, south Armagh, south Down and Derry city. Unionists read it as a small adjustment of the line, at most.",
+     "Northern Ireland opted out on 7 December 1922, the day after the Free State came into being. Earlier that year Michael Collins and James Craig had tried to settle matters between themselves in the Craig–Collins Agreement, which soon broke down, and in October the Free State set up the North-Eastern Boundary Bureau to prepare its case."
+    ]
+   },
+   {
+    "h": "Stalling, 1922–1924",
+    "p": [
+     "The Civil War held everything up. When the Free State pressed for the commission in 1923 and 1924, Craig's government refused to take part at all: it had never agreed to the Treaty, so it would not name a commissioner, appear before the commission or give evidence.",
+     "London and Dublin passed legislation in 1924 so the British government could name a member for Northern Ireland itself. In the summer the South African judge Richard Feetham was appointed chairman, and in October the British named the Belfast unionist journalist Joseph R. Fisher for the North. The Free State's member was Eoin MacNeill, its Minister for Education. Some 2000 Ulster Special Constabulary were mobilised along the border in September."
+    ]
+   },
+   {
+    "h": "The commission at work, 1924–1925",
+    "p": [
+     "The commission first met on 6 November 1924 at Clement's Inn in London, toured the border in December, and took formal evidence between March and July 1925 at Armagh, Rostrevor, Newcastle, Enniskillen, Derry and Omagh.",
+     "Feetham's reading of Article 12 decided the outcome. The existing line would stand unless a clear reason to move it was shown; there would be no remaking of the map, and Northern Ireland had to stay recognisably the same territory. He ruled out plebiscites, so the commission worked mainly from the religious figures of the 1911 census and the evidence heard in 1925."
+    ]
+   },
+   {
+    "h": "What it would have done",
+    "p": [
+     "The draft award shortened the border from about 280 miles to 219. About 282 square miles would have gone to the Free State, with some 31000 people, most of them Catholic: parts of south Armagh, south-west Fermanagh around Belleek, Belcoo and Garrison, and small areas of Tyrone near Killeter and Castlederg. About 78 square miles would have gone to Northern Ireland, with some 7600 people: Pettigo, Mullyash in Monaghan, and parts of east Donegal around Muff, Carrigans, Bridgend and St Johnston.",
+     "Derry city and Newry stayed in Northern Ireland. The commission judged a Catholic majority of about 55 per cent in Derry too small to justify moving it."
+    ]
+   },
+   {
+    "h": "The leak, November 1925",
+    "p": [
+     "The commission agreed its work was done on 5 November 1925. Two days later the London Morning Post printed an account of its findings with a rough map. The news that the Free State would lose part of Donegal and gain far less than nationalists had expected caused uproar in Dublin.",
+     "MacNeill withdrew from the commission on 20 November and resigned from the government on 24 November. He was criticised for not having warned his colleagues; he answered that the commissioners had agreed to keep their work confidential."
+    ]
+   },
+   {
+    "h": "The deal, 3 December 1925",
+    "p": [
+     "Rather than publish the award, the three governments settled privately in London. On 3 December W. T. Cosgrave, Craig and the British prime minister Stanley Baldwin signed an agreement that left the 1920 boundary as it was. In return Britain dropped its claim under Article 5 of the Treaty to a Free State share of the United Kingdom's public debt, put at £157 million, though the Free State still had to meet compensation for damage done in the War of Independence.",
+     "Cosgrave told the Dáil he had gone for “a huge nought” on the debt and got it, and that the nationalists left in the North would depend on the goodwill of their neighbours. Westminster confirmed the agreement on 8 and 9 December; the Dáil approved it by 71 votes to 20 on 10 December, with MacNeill voting in favour, and the Seanad by 27 to 19 on 16 December."
+    ]
+   },
+   {
+    "h": "Afterwards",
+    "p": [
+     "The report was not published. A few copies were kept and the rest destroyed, and the full text appeared only in 1969. The border of 1920 has not changed since.",
+     "For nationalists in Fermanagh, Tyrone, south Armagh and Derry, 1925 ended the hope that the Treaty would bring them into the Free State, and partition became the fixed ground on which both states' politics were played for the next forty years."
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "d": "6 December 1921",
+    "t": "Treaty signed; Article 12 provides for a boundary commission"
+   },
+   {
+    "d": "March 1922",
+    "t": "Craig–Collins Agreement, soon abandoned"
+   },
+   {
+    "d": "7 December 1922",
+    "t": "Northern Ireland opts out of the Free State"
+   },
+   {
+    "d": "1924",
+    "t": "Craig refuses to name a commissioner; legislation lets London name one"
+   },
+   {
+    "d": "August 1924",
+    "t": "Richard Feetham appointed chairman"
+   },
+   {
+    "d": "October 1924",
+    "t": "Joseph R. Fisher named for Northern Ireland"
+   },
+   {
+    "d": "6 November 1924",
+    "t": "Commission first meets in London"
+   },
+   {
+    "d": "3 March – 2 July 1925",
+    "t": "Hearings in Armagh, Rostrevor, Newcastle, Enniskillen, Derry and Omagh"
+   },
+   {
+    "d": "7 November 1925",
+    "t": "Morning Post prints the leaked findings"
+   },
+   {
+    "d": "20 November 1925",
+    "t": "Eoin MacNeill withdraws from the commission"
+   },
+   {
+    "d": "24 November 1925",
+    "t": "MacNeill resigns from the government"
+   },
+   {
+    "d": "3 December 1925",
+    "t": "Cosgrave, Craig and Baldwin sign the boundary agreement"
+   },
+   {
+    "d": "10 December 1925",
+    "t": "Dáil approves the agreement, 71 to 20"
+   },
+   {
+    "d": "16 December 1925",
+    "t": "Seanad approves it, 27 to 19"
+   },
+   {
+    "d": "1969",
+    "t": "The commission's report is published"
+   }
+  ],
+  "people": [
+   {
+    "n": "W. T. Cosgrave",
+    "href": "person/?id=Q465770"
+   },
+   {
+    "n": "James Craig, Viscount Craigavon",
+    "href": "person/?id=Q336809"
+   },
+   {
+    "n": "Richard Feetham",
+    "href": "person/?id=Q1464543"
+   },
+   {
+    "n": "Eoin MacNeill",
+    "href": "person/?id=Q1346298"
+   },
+   {
+    "n": "Kevin O'Higgins",
+    "href": "person/?id=Q963914"
+   }
+  ],
+  "places": [
+   {
+    "n": "Irish Boundary Commission",
+    "href": "site/?id=Q3778369"
+   },
+   {
+    "n": "Government of Ireland Act 1920",
+    "href": "site/?id=Q129968"
+   }
+  ],
+  "sources": [
+   {
+    "n": "Irish Boundary Commission",
+    "by": "Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Irish_Boundary_Commission"
+   },
+   {
+    "n": "MacNeill, Eoin",
+    "by": "Dictionary of Irish Biography",
+    "u": "https://www.dib.ie/biography/macneill-eoin-john-a5283"
+   },
+   {
+    "n": "Boundary Commission debates, December 1925",
+    "by": "Houses of the Oireachtas",
+    "u": "https://www.oireachtas.ie/en/debates/find/?datePeriod=dates&fromDate=07%2F12%2F1925&toDate=10%2F12%2F1925"
+   }
+  ],
+  "href": "site/?id=Q3778369"
  }
 }

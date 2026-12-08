@@ -97,3 +97,14 @@ Round tower (option 3 of six on the design canvas). Files in site/ root, linked 
 - Known gaps: Famine places map only 21 points (workhouses category gave none); Famine hero image is small (405 px);
   Michael Cusack (disambiguation), Maud Gonne and Alice Milligan are not in Famine people; 3226 people have no portrait
   (sheet: https://claude.ai/artifact/9xMso5aLfRGEUB2t4F1esV). Two eras still closed: Two states, Troubles and peace.
+
+## 8 Dec 2026: Two states (1923–1968)
+
+- Open now: nine eras. Two states: 695 year entries (527 Free State/Ireland, 168 Northern Ireland, tagged and filterable),
+  337 people (181 with DIB links), 98 places and records (every general election in both states), 43 key dates for both states.
+- Era home has "The politics, part by part" (Dublin and Belfast side by side for each of four parts), "On film" (ten clips,
+  1928–1968, opening at the IFI Archive Player or RTÉ Archives) and a full Boundary Commission "Start here" story.
+- Fix for every era: in dark mode the era bar links were light text on the pale era colour; they now use --accent-ink.
+- Gaps: map has only 8 points (most records are laws, parties and elections); the Boundary Commission story has no image;
+  1968 entries are left to the Troubles era, so the civil rights marches of 1968 appear only as a film and in the part text.
+  Last closed era: Troubles and peace.

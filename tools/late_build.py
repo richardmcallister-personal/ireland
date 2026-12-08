@@ -36,7 +36,10 @@ for t,o in info.items():
     if e.get('P570'): d,dp=wd(e['P570'][0])
     if (d and (d<G['D'][0] or d>G['D'][1])) or (b and (b>G['B'][1] or b<G['B'][0])): continue
     cen=None
-    if d and dp>=8: cen=cen_of_year(min(max(d-5,PER_LO),PER_HI))
+    if d and dp>=8:
+        y=d-5
+        if G.get('PEAK') and b and bp>=8: y=min(y,b+G['PEAK'])
+        cen=cen_of_year(min(max(y,PER_LO),PER_HI))
     elif b and bp>=8: cen=cen_of_year(min(max(b+30,PER_LO),PER_HI))
     if not cen:
         for c in cats.get(t,[]):
@@ -81,9 +84,9 @@ def clean(s):
     s=re.sub(r"'{2,}",'',s); s=re.sub(r'<[^>]+>','',s); s=re.sub(r'\[https?://\S+\s*([^\]]*)\]',r'\1',s); s=s.replace('&mdash;','—').replace('&ndash;','–').replace('&nbsp;',' ')
     return re.sub(r'\s+',' ',s).strip(), lk
 MON='January|February|March|April|May|June|July|August|September|October|November|December'
-events=[]; seen=set()
+events=[]; seen=set(); seen40=set()
 for page in sorted(CEN):
-    ym=re.match(r'^(\d{4}) in Ireland$',page)
+    ym=re.match(r'^(\d{4}) in (?:Ireland|Northern Ireland)$',page); NI=page.endswith('Northern Ireland')
     y=int(ym.group(1)) if ym else None; yl=None; n=0; inev=not ym
     for line in CEN[page].split('\n'):
         if ym:
@@ -104,9 +107,13 @@ for page in sorted(CEN):
             cut=t.rfind('. ',0,300); t=t[:cut+1] if cut>80 else t[:t.rfind(' ',0,295)]+'…'
         if (y,t[:60]) in seen: continue
         seen.add((y,t[:60]))
+        if NI and (y,t[:40].lower()) in seen40: continue
+        seen40.add((y,t[:40].lower()))
         ev={'id':'e%d-%d-%d'%(y,n,len(events)),'y':y,'t':t,'c':cen_of_year(y)}; n+=1
         if yl and yl!=str(y) and not ym: ev['yl']=yl
         if d: ev['d']=d
+        if G.get('REGIONS'): ev['rg']='ni' if NI else 'ie'
+        if G.get('REGIONS'): ev['src']=page
         ps=[]
         for l in lk:
             pid=t2p.get(l) or t2p.get(canon.get(l,l))
