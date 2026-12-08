@@ -22,6 +22,7 @@ site/viking-age/      Viking age era (795–1169): same page set as early-christ
 site/normans/         Normans and Gaelic lordships era (1169–1534): same page set, generated from viking-age then reworded
 site/conquest/        Conquest and plantation era (1534–1691): same page set, generated from normans then reworded
 site/two-states/  Two states (1923–1968): generated from ascendancy, plus politics and film sections
+site/troubles/  Troubles and peace (1968–today): generated from two-states
 site/ascendancy/ site/famine/  Ascendancy and Union (1691–1845), Famine to Home Rule (1845–1912): generated from conquest by tools/make_era_pages.py
 site/data/ascendancy/ site/data/famine/  events.json, people.json, sites.json (built) · periods, milestones, sources (hand-written)
 site/data/features.json  one "Start here" story per era (hand-written)
@@ -119,6 +120,15 @@ wrangler.jsonc        assets-only config
   and "On film" (data/two-states/films.json: `d t p by u`). Films are links to the archive's own player (IFI Archive Player,
   RTÉ Archives), never embedded or copied; only add a clip whose page you have opened.
 - Neutral wording for both communities and all parties; quotes only where the source gives them; no casualty figures of our own.
+
+## Troubles and peace rules (1968–today)
+
+- tools/tr_fetch.py, then `python3 tools/late_build.py troubles` (CFG['troubles']), tools/dib_era.py troubles. Year pages for Ireland and
+  Northern Ireland, 1968–2025, with `rg` as in Two states. Last part is "1998–today" (late_build reads "today" as open-ended).
+- The most contested era. Neutral names (republican, loyalist, unionist, nationalist; the IRA, the UVF, the security forces);
+  no casualty figures of our own (the lede cites the CAIN index of deaths); no list of the dead; people killed in the conflict are not
+  crawled as a category. Living people appear only for their public roles.
+- Same era-home sections as Two states (politics part by part, On film from RTÉ Archives, links only).
 
 ## Design
 

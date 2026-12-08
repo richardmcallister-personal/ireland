@@ -23,7 +23,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:Irelands_history.jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Farmers, tomb builders and goldsmiths, from the first settlers to the Iron Age."
   },
   {
    "id": "early-christian",
@@ -41,7 +42,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:KellsFol032vChristEnthroned.jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Patrick, the monasteries and the great illuminated books."
   },
   {
    "id": "viking-age",
@@ -59,7 +61,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:St._Kevin's_Kitchen,_Glendalough,_Co._Wicklow_(2023).jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Raids, the first towns at Dublin and Waterford, and Brian Boru at Clontarf."
   },
   {
    "id": "normans",
@@ -77,7 +80,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:Trim_Castle_6.jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Strongbow’s landing, the Lordship, and the Gaelic lords who won much of it back."
   },
   {
    "id": "conquest",
@@ -95,7 +99,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:WALKER(1893)_p187_VIEW_OF_LONDONDERRY_DURING_THE_SIEGE_OF_1688-89.jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Tudor reconquest, the Flight of the Earls, plantation, 1641 and the Williamite war."
   },
   {
    "id": "ascendancy",
@@ -113,7 +118,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:GILBERT(1896)_p109_PROSPECTIVE_VIEW_OF_THE_PARLIAMENT_HOUSE,_DUBLIN.jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Penal laws, Grattan’s Parliament, the 1798 rebellion and the Act of Union."
   },
   {
    "id": "famine",
@@ -131,7 +137,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:Skibbereen_by_James_Mahony,_1847.JPG"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "The Great Famine, emigration, the Land War and the fight for Home Rule."
   },
   {
    "id": "1912-1923",
@@ -149,7 +156,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_(6937669789).jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "The Home Rule crisis, the Easter Rising, the War of Independence and the Civil War."
   },
   {
    "id": "two-states",
@@ -174,7 +182,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:StormontGeneral.jpg"
     }
    ],
-   "open": true
+   "open": true,
+   "hook": "Partition, Stormont, de Valera’s Ireland and the road to 1968."
   },
   {
    "id": "troubles",
@@ -192,7 +201,8 @@
      "page": "https://commons.wikimedia.org/wiki/File:Peace_Line,_Belfast_-_geograph_-_1254138.jpg"
     }
    ],
-   "open": false
+   "open": true,
+   "hook": "Civil rights, thirty years of conflict, the Good Friday Agreement and a changed Republic."
   }
  ]
 }

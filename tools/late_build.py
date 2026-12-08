@@ -12,13 +12,14 @@ canon={t:t for t in info}; canon.update({a:b for a,b in red.items() if b in info
 cats={}
 for t,cs in P.items(): cats.setdefault(canon.get(t,t),[]).extend(cs)
 PER=G['PER']; LO,HI=G['EV']
+def _hi(p): v=p.split('–')[1]; return 2100 if v=='today' else int(v)
 def cen_of_year(y):
-    st=[int(p.split('–')[0]) for p in PER]+[int(PER[-1].split('–')[1])+1]
+    st=[int(p.split('–')[0]) for p in PER]+[_hi(PER[-1])+1]
     for i,p in enumerate(PER):
         if st[i]<=y<st[i+1]: return p
     return None
 ORD={}
-PER_LO=int(PER[0].split('–')[0]); PER_HI=int(PER[-1].split('–')[1])
+PER_LO=int(PER[0].split('–')[0]); PER_HI=_hi(PER[-1])
 def wd(v):
     t,prec=v; m=re.match(r'([+-])(\d{4})',t)
     if not m or m.group(1)=='-': return None,prec
@@ -29,6 +30,7 @@ people={}; t2p={}
 for t,o in info.items():
     e=ent.get(o.get('q') or '',{})
     if 'Q5' not in e.get('P31',[]): continue
+    if G.get('THIN') and cats.get(t) and all(c in G['THIN'] for c in cats[t]) and t not in G['TOP']: continue
     if re.search(r'^(King|Queen|Monarch) of |British monarch|King of Great Britain|Queen of Great Britain|Prince of Wales',o.get('desc') or ''): continue
     desc=o.get('desc') or ''; x=o.get('x') or ''
     b=bp=d=dp=None
@@ -74,6 +76,8 @@ def clean(s):
     s=re.sub(r'<ref[^>]*/>','',s); s=re.sub(r'<ref[^>]*>.*?</ref>','',s,flags=re.S)
     s=re.sub(r'\{\{(?:lang|langx)\|[a-z-]+\|([^|}]*)[^}]*\}\}',r'\1',s)
     s=re.sub(r'\{\{circa\|?([^}]*)\}\}',r'c. \1',s)
+    if G.get('SUBHEADS'):
+        s=re.sub(r'<ref[^>]*>.*$','',s); s=re.sub(r'\{\{(?:cite|Cite|citation)[^}]*\}\}?','',s); s=re.sub(r'\{\{[^{}]*\}\}','',s); s=s.split('{{')[0]
     for _ in range(3): s=re.sub(r'\{\{[^{}]*\}\}','',s)
     lk=[]
     def L(m):
@@ -87,20 +91,26 @@ MON='January|February|March|April|May|June|July|August|September|October|Novembe
 events=[]; seen=set(); seen40=set()
 for page in sorted(CEN):
     ym=re.match(r'^(\d{4}) in (?:Ireland|Northern Ireland)$',page); NI=page.endswith('Northern Ireland')
-    y=int(ym.group(1)) if ym else None; yl=None; n=0; inev=not ym
+    y=int(ym.group(1)) if ym else None; yl=None; n=0; inev=not ym; pend=''
     for line in CEN[page].split('\n'):
         if ym:
-            h=re.match(r'^==+\s*([^=]+?)\s*==+',line)
-            if h: inev=h.group(1).strip().lower()=='events'; continue
+            h=re.match(r'^(==+)\s*([^=]+?)\s*==+',line)
+            if h:
+                if len(h.group(1))==2 or not G.get('SUBHEADS'): inev=h.group(2).strip().lower()=='events'
+                pend=''; continue
         else:
             m=re.match(r'^;\s*(?:c\.\s*)?(\d{3,4})(.*)$',line.strip())
             if m: y=int(m.group(1)); yl=re.sub(r"'{2,}|\[|\]",'',line.strip()[1:]).strip(); n=0; continue
             if re.match(r'^==\s*(See also|References|Notes|Further reading|External links)',line): y=None
-        m=re.match(r'^\*+\s*(.*)$',line)
+        m=re.match(r'^(\*+)\s*(.*)$',line)
         if not m or not inev or y is None or y<LO or y>HI: continue
-        t,lk=clean(m.group(1))
+        t,lk=clean(m.group(2))
+        if G.get('SUBHEADS'):
+            if len(m.group(1))==1: pend=''
+            if re.match(r'^(\d{1,2}\s+(?:'+MON+r')|(?:'+MON+r')\s+\d{1,2})$',t): pend=t; continue
         dm=re.match(r'^(\d{1,2}\s+(?:'+MON+r')|(?:'+MON+r')\s+\d{1,2})\s*[-–—:,]\s*(.*)$',t); d=''
         if dm: d=dm.group(1); t=dm.group(2)
+        elif G.get('SUBHEADS') and len(m.group(1))>1 and pend: d=pend
         if len(t)<12: continue
         t=t[0].upper()+t[1:]
         if len(t)>300:
@@ -119,7 +129,22 @@ for page in sorted(CEN):
             pid=t2p.get(l) or t2p.get(canon.get(l,l))
             if pid and pid not in ps: ps.append(pid)
         if ps: ev['p']=ps
+        if G.get('CAP'): ev['_lk']=[canon.get(l,l) for l in lk]
         events.append(ev)
+if G.get('CAP'):
+    # recent year pages run to hundreds of entries; keep those that link to the era's people or records first, then by page order
+    known=set(t2p)|set(canon.get(x,x) for x in G['TYPES'].get('__all__',[]))
+    kt=set().union(*G['TYPES'].values()); kt|={red[x] for x in kt if x in red}
+    grp={}
+    for i,ev in enumerate(events): grp.setdefault((ev['y'],ev.get('rg')),[]).append((i,ev))
+    keep=set()
+    for k,lst in grp.items():
+        if len(lst)<=G['CAP']: keep|={i for i,_ in lst}; continue
+        pr=G.get('PRIO')
+        sc=sorted(lst,key=lambda x:(-(len(x[1].get('p',[]))*2+sum(1 for l in x[1].get('_lk',[]) if l in kt)+(100 if pr and re.search(pr,x[1]['t']) else 0)),x[0]))
+        keep|={i for i,_ in sc[:G['CAP']]}
+    events=[ev for i,ev in enumerate(events) if i in keep]
+for ev in events: ev.pop('_lk',None)
 events.sort(key=lambda e:e['y'])
 cnt={}
 for e in events:

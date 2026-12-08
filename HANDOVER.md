@@ -108,3 +108,17 @@ Round tower (option 3 of six on the design canvas). Files in site/ root, linked 
 - Gaps: map has only 8 points (most records are laws, parties and elections); the Boundary Commission story has no image;
   1968 entries are left to the Troubles era, so the civil rights marches of 1968 appear only as a film and in the part text.
   Last closed era: Troubles and peace.
+
+## 9 Dec 2026: Troubles and peace (1968–today); home page redesign
+
+- All ten eras open. Troubles and peace: 2191 year entries (Ireland and Northern Ireland, 1968–2025, tagged by state, capped at 30
+  per year page with entries tied to the era's people and records kept first), 407 people (79 with DIB links), 153 places and records,
+  51 key dates, 14 RTÉ Archives clips, Good Friday Agreement "Start here" story, four parts with Dublin and Belfast side by side.
+- late_build.py: `SUBHEADS` (month sub-headings and date-only bullets on modern year pages), `CAP`/`PRIO` (per-year cap; key-date
+  entries kept), `THIN` (people found only through armed-group categories are dropped unless hand-listed), "today" as a period end.
+- Home page, from an outside review: Start exploring button; Story of the day (one era's Start here story, changes daily, with its
+  sources and links to the other nine); era cards carry a one-line hook (eras.json `hook`) and their Start here title; On this day leads
+  with one entry and its era picture, the rest as one-line links (IH.otd now also returns `hit`).
+- Not done from the review: a cross-era Turning points page (next), a whole-island map, a quick tour.
+- Gaps: Troubles map has 26 points; Republic politicians thin where Wikipedia files them only in sub-categories; the Good Friday
+  story has no image.

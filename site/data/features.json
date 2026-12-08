@@ -458,5 +458,230 @@
    }
   ],
   "href": "site/?id=Q3778369"
+ },
+ "troubles": {
+  "kick": "10 April 1998",
+  "t": "The Good Friday Agreement",
+  "w": "Good Friday Agreement",
+  "img": "",
+  "p": "After nearly two years of talks chaired by George Mitchell, the British and Irish governments and eight Northern parties reached agreement in Belfast on Good Friday, 10 April 1998. It set up shared government in the North, new links North and South and between the two islands, and settled that Northern Ireland's status would change only with the consent of a majority there.",
+  "story": [
+   {
+    "h": "The road to the talks",
+    "p": [
+     "The Downing Street Declaration of December 1993 and the IRA and loyalist ceasefires of 1994 opened the way to talks, but arguments over the decommissioning of paramilitary weapons held them up. In January 1996 a commission under the former US senator George Mitchell proposed that parties sign up to principles of democracy and non-violence and that decommissioning run alongside negotiations rather than before them.",
+     "The IRA ended its ceasefire with the Canary Wharf bomb in February 1996. Multi-party talks began in June 1996 without Sinn Féin. After the elections of Tony Blair in May 1997 and Bertie Ahern in June, the IRA restored its ceasefire in July, and Sinn Féin entered the talks in September; the Democratic Unionist Party and the UK Unionist Party left in protest. David Trimble's Ulster Unionists stayed."
+    ]
+   },
+   {
+    "h": "The deal of 10 April 1998",
+    "p": [
+     "Mitchell set a deadline of midnight on 9 April. Blair and Ahern came to Castle Buildings at Stormont, and the talks ran through the night into Good Friday. Agreement was announced in the late afternoon of 10 April.",
+     "It came in two parts: a multi-party agreement among eight Northern parties and groupings (the Ulster Unionists, the Progressive Unionists, the Ulster Democratic Party, the SDLP, Sinn Féin, Alliance, the Women's Coalition and Labour), and a treaty between the two governments. The DUP was the only large party to oppose it."
+    ]
+   },
+   {
+    "h": "Three strands",
+    "p": [
+     "Strand one set up a Northern Ireland Assembly elected by proportional representation, with cross-community voting on key decisions and an Executive whose posts are shared out among the parties by the d'Hondt method, led jointly by a First and a deputy First Minister.",
+     "Strand two created the North/South Ministerial Council for cooperation across the island. Strand three created the British–Irish Council and the British–Irish Intergovernmental Conference."
+    ]
+   },
+   {
+    "h": "Consent, the constitution and the 1920 Act",
+    "p": [
+     "Both governments accepted that Northern Ireland would stay in the United Kingdom until a majority there, and in the Republic, chose otherwise, and committed themselves to give effect to that choice. People born in Northern Ireland could be Irish, British or both.",
+     "The Republic changed Articles 2 and 3 of its constitution, replacing the territorial claim with an aspiration to unity by consent, and Britain repealed the Government of Ireland Act 1920."
+    ]
+   },
+   {
+    "h": "Prisoners, weapons and policing",
+    "p": [
+     "Prisoners belonging to groups on ceasefire were to be released early, within two years. Parties undertook to use their influence to achieve decommissioning within two years of the referendums. An independent commission would review policing, and there would be a review of criminal justice."
+    ]
+   },
+   {
+    "h": "The referendums of 22 May 1998",
+    "p": [
+     "Voters in Northern Ireland approved the agreement by 71 per cent on a turnout of 81 per cent. In the Republic, 94 per cent approved the change to Articles 2 and 3, on a turnout of 56 per cent. It was the first time since 1918 that people across the island had voted on the same day on the same question."
+    ]
+   },
+   {
+    "h": "Afterwards",
+    "p": [
+     "The Assembly was elected in June 1998. Trimble and Seamus Mallon of the SDLP became First and deputy First Minister, and Trimble and John Hume shared the Nobel Peace Prize that October. Power was devolved on 2 December 1999, but the institutions were suspended within two months over decommissioning, and again from 2002 to 2007.",
+     "The IRA said in September 2005 that it had put all its arms beyond use. The St Andrews Agreement of 2006 brought the DUP and Sinn Féin into government together in May 2007. The agreement's institutions have since collapsed and returned more than once, but its framework has stood."
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "d": "15 December 1993",
+    "t": "Downing Street Declaration"
+   },
+   {
+    "d": "31 August 1994",
+    "t": "IRA ceasefire"
+   },
+   {
+    "d": "13 October 1994",
+    "t": "Loyalist ceasefire"
+   },
+   {
+    "d": "January 1996",
+    "t": "Mitchell principles"
+   },
+   {
+    "d": "9 February 1996",
+    "t": "IRA ceasefire ends with the Canary Wharf bomb"
+   },
+   {
+    "d": "June 1996",
+    "t": "Multi-party talks begin"
+   },
+   {
+    "d": "20 July 1997",
+    "t": "IRA ceasefire restored"
+   },
+   {
+    "d": "September 1997",
+    "t": "Sinn Féin enters the talks; the DUP and UKUP leave"
+   },
+   {
+    "d": "10 April 1998",
+    "t": "Agreement reached at Castle Buildings, Belfast"
+   },
+   {
+    "d": "22 May 1998",
+    "t": "Referendums North and South"
+   },
+   {
+    "d": "25 June 1998",
+    "t": "First Assembly election"
+   },
+   {
+    "d": "1 July 1998",
+    "t": "Trimble and Mallon elected First and deputy First Minister"
+   },
+   {
+    "d": "2 December 1999",
+    "t": "Power devolved; the British–Irish Agreement enters into force"
+   },
+   {
+    "d": "26 September 2005",
+    "t": "IRA arms put beyond use"
+   },
+   {
+    "d": "8 May 2007",
+    "t": "Paisley and McGuinness take office"
+   }
+  ],
+  "people": [
+   {
+    "n": "George J. Mitchell",
+    "href": "person/?id=Q368920"
+   },
+   {
+    "n": "John Hume",
+    "href": "person/?id=Q193630"
+   },
+   {
+    "n": "David Trimble",
+    "href": "person/?id=Q192556"
+   },
+   {
+    "n": "Seamus Mallon",
+    "href": "person/?id=Q3476695"
+   },
+   {
+    "n": "Gerry Adams",
+    "href": "person/?id=Q76139"
+   },
+   {
+    "n": "Ian Paisley",
+    "href": "person/?id=Q296597"
+   },
+   {
+    "n": "Martin McGuinness",
+    "href": "person/?id=Q57689"
+   },
+   {
+    "n": "Mo Mowlam",
+    "href": "person/?id=Q262727"
+   },
+   {
+    "n": "Bertie Ahern",
+    "href": "person/?id=Q154550"
+   },
+   {
+    "n": "Tony Blair",
+    "href": "person/?id=Q9545"
+   },
+   {
+    "n": "Monica McWilliams",
+    "href": "person/?id=Q6900013"
+   },
+   {
+    "n": "David Ervine",
+    "href": "person/?id=Q241830"
+   }
+  ],
+  "places": [
+   {
+    "n": "Good Friday Agreement",
+    "href": "site/?id=Q208958"
+   },
+   {
+    "n": "Downing Street Declaration",
+    "href": "site/?id=Q3038322"
+   },
+   {
+    "n": "Northern Ireland Assembly",
+    "href": "site/?id=Q285714"
+   },
+   {
+    "n": "Northern Ireland Executive",
+    "href": "site/?id=Q2665914"
+   },
+   {
+    "n": "North/South Ministerial Council",
+    "href": "site/?id=Q1800594"
+   },
+   {
+    "n": "British–Irish Council",
+    "href": "site/?id=Q2655795"
+   },
+   {
+    "n": "Independent International Commission on Decommissioning",
+    "href": "site/?id=Q3024713"
+   },
+   {
+    "n": "St Andrews Agreement",
+    "href": "site/?id=Q2822798"
+   }
+  ],
+  "sources": [
+   {
+    "n": "Good Friday Agreement",
+    "by": "Wikipedia",
+    "u": "https://en.wikipedia.org/wiki/Good_Friday_Agreement"
+   },
+   {
+    "n": "The Belfast Agreement (text)",
+    "by": "UK government",
+    "u": "https://www.gov.uk/government/publications/the-belfast-agreement"
+   },
+   {
+    "n": "The Agreement: chronology and documents",
+    "by": "CAIN, Ulster University",
+    "u": "https://cain.ulster.ac.uk/events/peace/talks.htm"
+   },
+   {
+    "n": "Good Friday Agreement (RTÉ News, 10 April 1998)",
+    "by": "RTÉ Archives",
+    "u": "https://www.rte.ie/archives/2018/0405/952385-good-friday-agreement/"
+   }
+  ],
+  "href": "site/?id=Q208958"
  }
 }

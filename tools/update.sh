@@ -42,3 +42,6 @@ python3 tools/dib_era.py famine && python3 tools/late_build.py famine
 until python3 tools/ts_fetch.py; do sleep 60; done
 python3 tools/late_build.py two-states
 python3 tools/dib_era.py two-states && python3 tools/late_build.py two-states
+until python3 tools/tr_fetch.py; do sleep 60; done
+python3 tools/late_build.py troubles
+python3 tools/dib_era.py troubles && python3 tools/late_build.py troubles

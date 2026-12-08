@@ -1,44 +1,55 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Ireland: a history, indexed</title><meta name="description" content="The history of Ireland in ten eras, from Newgrange to the Good Friday Agreement: every event, person and place, each linked to the archive that holds the evidence."><link rel="stylesheet" href="ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
 <div class="hero"><img src="img/clonmacnoise.jpg" alt="High cross and ruined churches at Clonmacnoise, County Offaly" width="960" height="640" fetchpriority="high"><span class="cap">Clonmacnoise, County Offaly</span>
-<div class="in"><div><span class="kick">From Newgrange to the Good Friday Agreement</span><h1>The history of Ireland</h1></div><p>Every event, person and place, each linked to the archive that holds the evidence.</p></div></div>
+<div class="in"><div><span class="kick">From Newgrange to the Good Friday Agreement</span><h1>The history of Ireland</h1></div><div><p>Every event, person and place, each linked to the archive that holds the evidence.</p><a class="btn hgo" href="#story">Start exploring</a></div></div></div>
 <main id="main">
-<h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px">Ten eras <span class="label" id="openn" style="margin:0;color:var(--ink)"></span></h2>
+<section class="hstory" id="story" aria-label="Story of the day"></section>
+<h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">Ten eras <span class="label" id="openn" style="margin:0;color:var(--ink)"></span></h2>
 <div class="eras" id="eras"></div>
-<h2>On this day</h2><div class="card" id="otdcard" style="border-left:12px solid var(--mark)"><ul class="tl" id="otd"><li>Loading…</li></ul></div>
+<h2>On this day</h2><div id="otd" class="hotd"><p>Loading…</p></div>
 <p class="credit"><a href="about/#credits">Image credits</a></p>
 </main>
 <script src="ih.js"></script><script>
 IH.shell('');
-IH.json('eras').then(function(d){
-  var E=IH.esc,dark=function(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+var E=IH.esc,R=IH.root,dark=function(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+var DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+Promise.all([IH.json('eras'),IH.json('features')]).then(function(r){
+  var d=r[0],F=r[1],byId={};d.eras.forEach(function(e){byId[e.id]=e});
   function draw(){
     document.getElementById('eras').innerHTML=d.eras.map(function(e){
       var pics=e.img.map(function(i){return '<img loading="lazy" src="img/'+E(i.f)+'-s.jpg" alt="'+E(i.cap)+'" style="object-position:'+E(e.pos)+'">'}).join('');
-      var cap=e.img.map(function(i){return i.cap}).join(' and ');
-      var inner='<span class="pic">'+pics+'</span><span class="txt"><span class="yrs">'+E(e.yrs)+'</span><b>'+E(e.t)+'</b><span class="cap">'+E(cap)+'</span><span class="st">'+(e.open?'Open':'To come')+'</span></span>';
+      var inner='<span class="pic">'+pics+'</span><span class="txt"><span class="yrs">'+E(e.yrs)+'</span><b>'+E(e.t)+'</b><span class="hook">'+E(e.hook||'')+'</span>'+(F[e.id]&&e.open?'<span class="sh">Start here: '+E(F[e.id].t)+'</span>':'')+'<span class="st">'+(e.open?'Open':'To come')+'</span></span>';
       var st=' style="--era:'+(dark()?e.cd:e.c)+'"';
       return e.open?'<a class="era" href="'+E(e.id)+'/"'+st+'>'+inner+'</a>':'<div class="era"'+st+'>'+inner+'</div>';
     }).join('');
+    // Story of the day: one era's Start here story, the same all day, a different era each day.
+    var ids=d.eras.filter(function(e){return e.open&&F[e.id]}).map(function(e){return e.id}),k=ids[DAY%ids.length],x=F[k],e=byId[k];
+    var base=R+k+'/',wl='https://en.wikipedia.org/wiki/'+encodeURIComponent(x.w.replace(/ /g,'_')),go=base+(x.story?'#story':'#feature');
+    var fb='img/'+E(e.img[0].f)+'-s.jpg';var img=x.img?'<img src="'+IH.thumb(x.img,640)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+fb+'\'">':'<img src="img/'+E(e.img[0].f)+'-s.jpg" alt="'+E(e.img[0].cap)+'" style="object-position:'+E(e.pos)+'">';
+    var src=x.sources?x.sources.map(function(s){return '<a href="'+E(s.u)+'">'+E(s.n)+'</a> ('+E(s.by)+')'}).join(' · '):'<a href="'+wl+'">'+E(x.w)+'</a> (Wikipedia)'+(x.href?' · <a href="'+base+E(x.href)+'">the place page</a>, with its own sources':'');
+    var others=ids.filter(function(i){return i!==k}).map(function(i){return '<a href="'+R+i+'/'+(F[i].story?'#story':'#feature')+'" style="--era:'+(dark()?byId[i].cd:byId[i].c)+'"><span>'+E(byId[i].yrs)+'</span>'+E(F[i].t)+'</a>'}).join('');
+    document.getElementById('story').innerHTML='<div class="hs-main" style="--era:'+(dark()?e.cd:e.c)+'"><a class="hs-pic" href="'+go+'">'+img+'</a><div class="hs-txt"><span class="kick">Story of the day · '+E(e.t)+' · '+E(x.kick)+'</span><h2>'+E(x.t)+'</h2><p>'+E(x.p)+'</p><a class="btn" href="'+go+'">'+(x.story?'Read the full story':'Explore this story')+'</a><p class="hs-src"><b>Sources</b> '+src+'</p></div></div><nav class="hs-more" aria-label="More stories"><b>More stories</b>'+others+'</nav>';
   }
-  var n=d.eras.filter(function(e){return e.open}).length,W=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];document.getElementById('openn').textContent=W[n]+' open · '+W[d.eras.length-n].toLowerCase()+' to come';
-  draw();document.getElementById('ihTheme').addEventListener('click',draw);
-});
-(function(){
-  var E=IH.esc,R=IH.root,ids=Object.keys(IH.ERAS).filter(function(k){return k!=='1912-1923'&&k!=='prehistory'});
+  var n=d.eras.filter(function(e){return e.open}).length,W=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];document.getElementById('openn').textContent=n===d.eras.length?'All open':W[n]+' open · '+W[d.eras.length-n].toLowerCase()+' to come';
+  draw();document.getElementById('ihTheme').addEventListener('click',function(){setTimeout(draw,0)});
+  // On this day: the day's lead entry large, with its era's picture; the rest as one-line links.
+  var ids=Object.keys(IH.ERAS).filter(function(k){return k!=='1912-1923'&&k!=='prehistory'});
   var opt=function(n){return IH.json(n).catch(function(){return []})};
-  var jobs=[IH.json('events')].concat(ids.map(function(k){return opt(k+'/milestones')}),ids.map(function(k){return opt(k+'/events')}));
-  Promise.all(jobs).then(function(r){
+  Promise.all([IH.json('events')].concat(ids.map(function(k){return opt(k+'/milestones')}),ids.map(function(k){return opt(k+'/events')}))).then(function(r){
     var rows=[];
-    r[0].forEach(function(e){var d=IH.dayOf(e.d);if(d)rows.push({m:d[0],dd:d[1],y:+e.d.slice(0,4),html:IH.evRow(e,true)})});
+    r[0].forEach(function(e){var dd=IH.dayOf(e.d);if(dd)rows.push({m:dd[0],dd:dd[1],y:+e.d.slice(0,4),t:e.t,href:IH.evHref(e),era:'1912-1923',key:e.ds==='hand'})});
     ids.forEach(function(k,i){
-      var era=IH.ERAS[k],seen={},tag='<span class="tag">'+E(era.yrs)+'</span>';
-      r[1+i].forEach(function(m){var d=IH.dayOf(m.d);if(!d)return;var y=Math.floor(m.y);seen[y+'-'+d.join('-')]=1;
-        rows.push({m:d[0],dd:d[1],y:y,html:'<li class="full"><time>'+d[1]+' '+IH.MONTHS[d[0]-1]+' '+y+'</time><div><a href="'+R+k+'/">'+E(m.t)+'</a>'+tag+'</div></li>'})});
-      r[1+ids.length+i].forEach(function(e){var d=IH.dayOf(e.d);if(!d||seen[e.y+'-'+d.join('-')])return;
-        rows.push({m:d[0],dd:d[1],y:e.y,html:'<li class="full"><time>'+d[1]+' '+IH.MONTHS[d[0]-1]+' '+e.y+'</time><div><a href="'+R+k+'/timeline/">'+E(e.t)+'</a>'+tag+'</div></li>'})});
+      var seen={};
+      r[1+i].forEach(function(m){var dd=IH.dayOf(m.d);if(!dd)return;var y=Math.floor(m.y);seen[y+'-'+dd.join('-')]=1;rows.push({m:dd[0],dd:dd[1],y:y,t:m.t,href:R+k+'/',era:k,key:true})});
+      r[1+ids.length+i].forEach(function(e){var dd=IH.dayOf(e.d);if(!dd||seen[e.y+'-'+dd.join('-')])return;rows.push({m:dd[0],dd:dd[1],y:e.y,t:e.t,href:R+k+'/timeline/',era:k})});
     });
-    var o=IH.otd(rows);
-    document.getElementById('otd').innerHTML=(o.note?'<li class="wide note">'+E(o.note)+'</li>':'')+o.html;
-  }).catch(function(e){document.getElementById('otd').innerHTML='<li>Could not load the data ('+E(e.message)+').</li>'});
-})();
+    rows.forEach(function(x){x.html=''});
+    var o=IH.otd(rows),h=o.hit;
+    if(!h.length){document.getElementById('otd').innerHTML='<p>Nothing on record.</p>';return}
+    var keys=h.filter(function(x){return x.key}),pool=keys.length?keys:h,lead=pool[DAY%pool.length],e=byId[lead.era];
+    var day=lead.dd+' '+IH.MONTHS[lead.m-1];
+    document.getElementById('otd').innerHTML=(o.note?'<p class="note">'+E(o.note)+'</p>':'')+
+      '<a class="ot-lead" href="'+lead.href+'" style="--era:'+(dark()?e.cd:e.c)+'"><img src="img/'+E(e.img[0].f)+'-s.jpg" alt="" loading="lazy" style="object-position:'+E(e.pos)+'"><span><time>'+day+' '+lead.y+'</time><b>'+E(lead.t)+'</b><small>'+E(e.t)+' · '+E(e.yrs)+'</small></span></a>'+
+      (h.length>1?'<ul class="ot-list">'+h.filter(function(x){return x!==lead}).map(function(x){return '<li><time>'+x.y+'</time><a href="'+x.href+'">'+E(x.t)+'</a><small>'+E(byId[x.era].t)+'</small></li>'}).join('')+'</ul>':'');
+  }).catch(function(err){document.getElementById('otd').innerHTML='<p>Could not load the data ('+E(err.message)+').</p>'});
+});
 </script></body></html>

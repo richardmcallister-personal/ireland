@@ -11,6 +11,7 @@ var IH = (function () {
     'ascendancy': { id: 'ascendancy', yrs: '1691–1845', t: 'Ascendancy and Union', nav: [['ascendancy/', 'Overview', 'as'], ['ascendancy/timeline/', 'Timeline', 'as-timeline'], ['ascendancy/people/', 'People', 'as-people'], ['ascendancy/sites/', 'Places and records', 'as-sites'], ['ascendancy/map/', 'Map', 'as-map'], ['ascendancy/sources/', 'Sources', 'as-sources']] },
     'famine': { id: 'famine', yrs: '1845–1912', t: 'Famine to Home Rule', nav: [['famine/', 'Overview', 'fm'], ['famine/timeline/', 'Timeline', 'fm-timeline'], ['famine/people/', 'People', 'fm-people'], ['famine/sites/', 'Places and records', 'fm-sites'], ['famine/map/', 'Map', 'fm-map'], ['famine/sources/', 'Sources', 'fm-sources']] },
     'two-states': { id: 'two-states', yrs: '1923–1968', t: 'Two states', nav: [['two-states/', 'Overview', 'ts'], ['two-states/timeline/', 'Timeline', 'ts-timeline'], ['two-states/people/', 'People', 'ts-people'], ['two-states/sites/', 'Places and records', 'ts-sites'], ['two-states/map/', 'Map', 'ts-map'], ['two-states/sources/', 'Sources', 'ts-sources']] },
+    'troubles': { id: 'troubles', yrs: '1968–today', t: 'Troubles and peace', nav: [['troubles/', 'Overview', 'tr'], ['troubles/timeline/', 'Timeline', 'tr-timeline'], ['troubles/people/', 'People', 'tr-people'], ['troubles/sites/', 'Places and records', 'tr-sites'], ['troubles/map/', 'Map', 'tr-map'], ['troubles/sources/', 'Sources', 'tr-sources']] },
     'prehistory': { id: 'prehistory', yrs: 'To AD 400', t: 'Prehistory', nav: [['prehistory/', 'Overview', 'pre'], ['prehistory/timeline/', 'Timeline', 'pre-timeline'], ['prehistory/sites/', 'Sites', 'pre-sites'], ['prehistory/map/', 'Map', 'pre-map'], ['prehistory/sources/', 'Sources', 'pre-sources']] }
   };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -95,10 +96,10 @@ var IH = (function () {
     for (var i = 0; i < 366; i++) {
       var mo = probe.getMonth() + 1, dd = probe.getDate();
       var hit = rows.filter(function (r) { return r.m === mo && r.dd === dd; }).sort(function (a, b) { return a.y - b.y; });
-      if (hit.length) return { html: hit.map(function (r) { return r.html; }).join(''), note: i === 0 ? '' : 'Nothing on record for ' + now.getDate() + ' ' + MN[now.getMonth()] + '. The next date with an entry is ' + dd + ' ' + MN[mo - 1] + '.' };
+      if (hit.length) return { hit: hit, html: hit.map(function (r) { return r.html; }).join(''), note: i === 0 ? '' : 'Nothing on record for ' + now.getDate() + ' ' + MN[now.getMonth()] + '. The next date with an entry is ' + dd + ' ' + MN[mo - 1] + '.' };
       probe.setDate(probe.getDate() + 1);
     }
-    return { html: '<li>Nothing on record.</li>', note: '' };
+    return { hit: [], html: '<li>Nothing on record.</li>', note: '' };
   }
   // Year ruler: one bar per year (or month), height = entries; key dates marked; parts shaded; a bar jumps to its heading.
   // o = {keys: [..in order], counts: {key:n}, marks: {key:1}, bands: [{a:key, b:key, t:label}], id: key->element id, label: key->text, tick: key->tick text or ''}

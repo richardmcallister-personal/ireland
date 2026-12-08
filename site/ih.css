@@ -174,6 +174,9 @@ ul.tl li.wide{grid-template-columns:170px 1fr}
 :root[data-era="two-states"]{--accent:#1f5d50;--accent-ink:#fff}
 @media (prefers-color-scheme:dark){:root[data-era="two-states"]:not([data-theme="light"]){--accent:#6fc2ae;--accent-ink:#0c1f1a}}
 :root[data-era="two-states"][data-theme="dark"]{--accent:#6fc2ae;--accent-ink:#0c1f1a}
+:root[data-era="troubles"]{--accent:#2a4d7a;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root[data-era="troubles"]:not([data-theme="light"]){--accent:#86b0e6;--accent-ink:#0a1422}}
+:root[data-era="troubles"][data-theme="dark"]{--accent:#86b0e6;--accent-ink:#0a1422}
 ul.tl li.note{color:var(--muted);font-style:italic;display:block}
 
 /* era opening: title and words beside a captioned image (2 Dec 2026) */
@@ -313,3 +316,38 @@ footer.site .in{padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 24px)
 .film .fp{font-size:15px;line-height:1.45;color:var(--muted)}
 .film .fw{font:500 13px/1.3 var(--label);letter-spacing:.08em;margin-top:8px;color:var(--ink)}
 @media (max-width:599px){.pol-in{grid-template-columns:1fr;gap:4px}}
+
+/* Home (9 Dec 2026): story of the day, era hooks, On this day lead */
+.hero .btn.hgo{margin-top:14px;background:var(--gold);color:#14201c}
+.era .hook{font-size:15px;line-height:1.35}
+.era .sh{font:500 12px/1.3 var(--label);letter-spacing:.06em;color:var(--era);margin-top:auto}
+.era .sh+.st{margin-top:4px}
+.hstory{margin:26px 0 10px;scroll-margin-top:12px}
+.hs-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--paper);box-shadow:4px 4px 0 var(--shadow);border-top:8px solid var(--era)}
+.hs-pic{display:block;min-height:260px;background:var(--tint)}.hs-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.hs-txt{padding:22px 24px 20px}
+.hs-txt .kick{font:500 13px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--era)}
+.hs-txt h2{margin:6px 0 10px;padding:0;border:0;font-size:clamp(28px,3.4vw,40px)}
+.hs-txt p{margin:0 0 14px}
+.hs-txt .btn{background:var(--era);color:var(--paper)}
+.hs-src{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0 0!important}.hs-src b{font:500 12px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+.hs-src a{color:var(--muted)}
+.hs-more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.hs-more b{font:500 12px var(--label);letter-spacing:.14em;text-transform:uppercase;margin-right:4px}
+.hs-more a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 12px;background:var(--paper);border-left:4px solid var(--era);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2;box-shadow:2px 2px 0 var(--shadow)}
+.hs-more a span{font:500 11px var(--label);letter-spacing:.1em;color:var(--muted)}
+.hs-more a:hover{text-decoration:underline}
+.hotd .note{font-style:italic;color:var(--muted);margin:0 0 10px}
+.ot-lead{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--paper);box-shadow:4px 4px 0 var(--shadow);border-left:8px solid var(--era);text-decoration:none;color:var(--ink)}
+.ot-lead img{width:100%;height:100%;min-height:130px;object-fit:cover;display:block}
+.ot-lead span{padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.ot-lead time{font:500 13px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--era)}
+.ot-lead b{font:900 24px/1.2 var(--head)}.ot-lead:hover b{text-decoration:underline}
+.ot-lead small{font-size:14px;color:var(--muted)}
+.ot-list{list-style:none;margin:12px 0 0;padding:0;columns:2 340px;column-gap:28px}
+.ot-list li{break-inside:avoid;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:10px;padding:7px 0;border-top:1px solid var(--rule)}
+.ot-list time{font:500 13px var(--label);color:var(--muted);padding-top:2px}
+.ot-list a{color:var(--ink)}.ot-list small{grid-column:2;font-size:13px;color:var(--muted)}
+@media (max-width:599px){.hs-main{grid-template-columns:1fr}.hs-pic{min-height:0;height:200px}.hs-txt{padding:18px 18px 16px}.ot-lead{grid-template-columns:1fr}.ot-lead img{height:150px;min-height:0}.hs-more a{flex:1 1 100%}}
+
+.tl li div{overflow-wrap:anywhere}

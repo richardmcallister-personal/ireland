@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>People · Troubles and peace · Ireland: a history</title><meta name="description" content="Politicians, ministers, campaigners, republicans and loyalists, 1968 to today."><link rel="stylesheet" href="../../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label">People</p><h1>Governments, oppositions and campaigners</h1>
+<p class="lede">Everyone from these years with an encyclopaedia entry: heads of government and their ministers, TDs, MLAs and Secretaries of State, members of every party North and South, civil rights campaigners, republicans and loyalists, churchmen, diplomats and trade unionists. Living people are included only for their public roles.</p>
+<div class="filters" id="fr" role="group" aria-label="Role"></div>
+<div class="filters"><select id="fc" aria-label="Period"></select><input type="search" id="q" placeholder="Search by name" aria-label="Search people"></div>
+<p class="credit" id="count" aria-live="polite"></p><div class="people" id="list"></div><p><button type="button" id="more" class="btn" hidden>Show more</button></p></main>
+<script src="../../ih.js"></script><script src="../../erakit.js"></script><script>var K=ERAKIT("troubles");</script><script>
+IH.shell('tr-people');
+IH.json('troubles/people').then(function(pp){
+  var role=IH.qs('role')||'',n=120,roles={},E=IH.esc,C=['1968–1972','1972–1985','1985–1998','1998–today'];
+  pp.forEach(function(p){(p.r||[]).forEach(function(x){roles[x]=(roles[x]||0)+1})});
+  var rk=Object.keys(roles).sort(function(a,b){return roles[b]-roles[a]});
+  document.getElementById('fc').innerHTML='<option value="">All periods</option>'+C.map(function(c){return '<option'+(c===IH.qs('c')?' selected':'')+'>'+c+'</option>'}).join('');
+  function draw(){
+    document.getElementById('fr').innerHTML='<button type="button" data-v="" aria-pressed="'+(role==='')+'">Everyone</button>'+rk.map(function(k){return '<button type="button" data-v="'+E(k)+'" aria-pressed="'+(role===k)+'">'+E(k)+' ('+roles[k]+')</button>'}).join('');
+    var q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fc').value;
+    var rows=pp.filter(function(p){return (!role||(p.r||[]).indexOf(role)>=0)&&(!c||p.c===c)&&(!q||p.n.toLowerCase().indexOf(q)>=0)});
+    document.getElementById('count').textContent=rows.length+' people';
+    document.getElementById('list').innerHTML=rows.slice(0,n).map(K.pCard).join('');
+    document.getElementById('more').hidden=rows.length<=n;
+  }
+  document.getElementById('fr').onclick=function(e){var b=e.target.closest('button');if(b){role=b.dataset.v;n=120;draw()}};
+  document.getElementById('q').oninput=function(){n=120;draw()};document.getElementById('fc').onchange=function(){n=120;draw()};
+  document.getElementById('more').onclick=function(){n+=240;draw()};draw();
+});
+</script></body></html>
