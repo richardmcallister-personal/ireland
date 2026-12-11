@@ -129,7 +129,7 @@ Round tower (option 3 of six on the design canvas). Files in site/ root, linked 
 - One page per person and per place across all eras: site/p/<Q>/ (6729) and site/pl/<Q>/ (1135), static HTML with title, description,
   canonical and og tags, built by tools/build_index.py. Every era person and place page links to it ("across every era").
 - Search engines: sitemap.xml (7925 addresses), robots.txt, custom 404 page (wrangler.jsonc not_found_handling: 404-page).
-- Home On this day now loads one month file (data/otd/MM.json, about 60–80 KB) instead of every era's events: about 1 MB down to about 350 KB.
+- Home On this day now loads one month file (data/otd/MM.json, about 60–80 KB) instead of every era's events: about 1000 KB down to about 610 KB on a phone (the rest is images).
 - Turning points page: 343 key dates from all ten eras, era jump bar.
 - Famine people: Maud Gonne and Alice Milligan added (people bound widened to deaths up to 1955). Michael Cusack not added: his
   Wikipedia title resolves to a disambiguation item in Wikidata.
