@@ -51,7 +51,7 @@ CFG = {
             'Battle of Dolly\'s Brae', "Dolly's Brae conflict"},
  },
  'famine': {
-  'PER': ['1845–1852', '1852–1879', '1879–1891', '1891–1912'], 'EV': (1845, 1911), 'D': (1845, 1950), 'B': (1770, 1880), 'SITE': (1845, 1912),
+  'PER': ['1845–1852', '1852–1879', '1879–1891', '1891–1912'], 'EV': (1845, 1911), 'D': (1845, 1955), 'B': (1770, 1880), 'SITE': (1845, 1912),
   'ROLE': [('Young Ireland', 'Young Irelanders'), ('Fenian|Irish Republican Brotherhood|IRB', 'Fenians'), ('Land League|Land War|land agitat|tenant', 'Land campaigners'),
            ('Home Rule|Irish Parliamentary Party|Home Government', 'Home Rulers'), ('[Uu]nionist|Orange', 'Unionists'), ('Gaelic League|Gaelic Athletic|GAA|hurler|Gaelic football', 'Gaelic revival'),
            ('Literary Revival|Abbey Theatre', 'Literary revival'), ('Famine|famine', 'Famine'), ('emigra', 'Emigrants'), ('MP\\b|politician|statesman|Member of', 'Politicians'), ('trade union|labour|Labour', 'Labour')] + COMMON_ROLE,

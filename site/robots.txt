@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://irishhistory.app/sitemap.xml

@@ -1,6 +1,6 @@
 /* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
 var IH = (function () {
-  var NAV = [['', 'Eras']];
+  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points']];
   var ALL = [['prehistory', 'To AD 400', 'Prehistory'], ['early-christian', '400–795', 'Early Christian Ireland'], ['viking-age', '795–1169', 'The Viking age'], ['normans', '1169–1534', 'Normans and Gaelic lordships'], ['conquest', '1534–1691', 'Conquest and plantation'], ['ascendancy', '1691–1845', 'Ascendancy and Union'], ['famine', '1845–1912', 'Famine to Home Rule'], ['1912-1923', '1912–1923', 'The revolutionary decade'], ['two-states', '1923–1968', 'Two states'], ['troubles', '1968–today', 'Troubles and peace']];
   var ERAS = {
     '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },
@@ -25,10 +25,12 @@ var IH = (function () {
     if (inEra) document.documentElement.setAttribute('data-era', ERA.id);
     var h = document.createElement('header'); h.className = 'site';
     h.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="in"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a><nav class="main" aria-label="Site">' +
-      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>' +
+      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav><button type="button" class="sbtn" id="ihSearch" aria-haspopup="dialog" aria-label="Search people, places and dates"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button></div>' +
       (inEra ? '<div class="erabar"><nav class="in" aria-label="' + ERA.yrs + '"><span>' + ERA.yrs + ' · ' + ERA.t + '</span>' +
         ERA.nav.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[2] === cur ? ' aria-current="page" style="text-decoration:underline;text-underline-offset:5px"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>' : '');
     document.body.insertBefore(h, document.body.firstChild);
+    document.getElementById('ihSearch').addEventListener('click', openSearch);
+    document.addEventListener('keydown', function (ev) { if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((ev.target || {}).tagName || '')) { ev.preventDefault(); openSearch(); } });
     var f = document.createElement('footer'); f.className = 'site';
     f.innerHTML = '<div class="in"><div class="fb"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a>' +
       '<p>Every event, person and place in Irish history, each linked to its sources. Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0).</p>' +
@@ -81,6 +83,39 @@ var IH = (function () {
     return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
   }
   function fmtDay(d) { var p = d.split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1] - 1].slice(0, 3) : p.length === 2 ? MONTHS[+p[1] - 1].slice(0, 3) : ''; }
+
+  // Site search: people, places and key dates from every era (data/search.json, built by tools/build_index.py, loaded on first use)
+  var SIX = null, sdlg = null;
+  function fold(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function openSearch() {
+    if (!sdlg) {
+      sdlg = document.createElement('div'); sdlg.className = 'sdlg'; sdlg.setAttribute('role', 'dialog'); sdlg.setAttribute('aria-modal', 'true'); sdlg.setAttribute('aria-label', 'Search');
+      sdlg.innerHTML = '<div class="sbox"><div class="srow"><input type="search" id="sq" placeholder="Search people, places and dates in every era" autocomplete="off" aria-label="Search"><button type="button" class="sx" aria-label="Close">Close</button></div><div class="sres" id="sres" aria-live="polite"><p class="shint">Type a name, place or event. Press / to search from any page.</p></div></div>';
+      document.body.appendChild(sdlg);
+      var q = sdlg.querySelector('#sq'), close = function () { sdlg.hidden = true; document.body.classList.remove('snoscroll'); };
+      sdlg.querySelector('.sx').addEventListener('click', close);
+      sdlg.addEventListener('click', function (ev) { if (ev.target === sdlg) close(); });
+      sdlg.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); if (ev.key === 'Enter') { var a = sdlg.querySelector('.sres a'); if (a) location.href = a.href; } });
+      q.addEventListener('input', function () { runSearch(q.value); });
+    }
+    sdlg.hidden = false; document.body.classList.add('snoscroll'); var q = sdlg.querySelector('#sq'); q.focus(); q.select();
+    if (!SIX) json('search').then(function (d) { SIX = d; d.p.forEach(function (x) { x.f = fold(x[0]); }); d.l.forEach(function (x) { x.f = fold(x[0]); }); d.k.forEach(function (x) { x.f = fold(x[1]); }); runSearch(q.value); });
+  }
+  function runSearch(v) {
+    var out = document.getElementById('sres'); if (!SIX) { out.innerHTML = '<p class="shint">Loading the index…</p>'; return; }
+    var w = fold(v).trim().split(/\s+/).filter(Boolean); if (!w.length || w.join('').length < 2) { out.innerHTML = '<p class="shint">Type a name, place or event. Press / to search from any page.</p>'; return; }
+    function hit(f) { return w.every(function (t) { return f.indexOf(t) >= 0; }); }
+    function score(f) { return (f.indexOf(w[0]) === 0 ? 0 : 1) + f.length / 1000; }
+    var era = function (ix) { return ix.map(function (i) { return SIX.eras[i][1]; }).join(' · '); };
+    var P = SIX.p.filter(function (x) { return hit(x.f); }).sort(function (a, b) { return score(a.f) - score(b.f) || b[3].length - a[3].length; }).slice(0, 8);
+    var L = SIX.l.filter(function (x) { return hit(x.f); }).sort(function (a, b) { return score(a.f) - score(b.f); }).slice(0, 6);
+    var K = SIX.k.filter(function (x) { return hit(x.f); }).slice(0, 6);
+    var h = '';
+    if (P.length) h += '<h3>People</h3><ul>' + P.map(function (x) { return '<li><a href="' + root + 'p/' + x[1] + '/"><b>' + esc(x[0]) + '</b><small>' + esc((x[2] ? x[2] + ' · ' : '') + era(x[3])) + '</small></a></li>'; }).join('') + '</ul>';
+    if (L.length) h += '<h3>Places and records</h3><ul>' + L.map(function (x) { return '<li><a href="' + root + 'pl/' + x[1] + '/"><b>' + esc(x[0]) + '</b><small>' + esc((x[2] ? x[2] + ' · ' : '') + era(x[3])) + '</small></a></li>'; }).join('') + '</ul>';
+    if (K.length) h += '<h3>Key dates</h3><ul>' + K.map(function (x) { return '<li><a href="' + (x[2] ? root + x[2] : root + 'turning-points/') + '"><b>' + esc(x[1]) + '</b><small>' + esc(x[0] + ' · ' + SIX.eras[x[3]][1]) + '</small></a></li>'; }).join('') + '</ul>';
+    out.innerHTML = h || '<p class="shint">Nothing found for “' + esc(v) + '”.</p>';
+  }
   function evHref(e) { return root + 'event/?id=' + encodeURIComponent(e.id); }
   function pHref(p) { return root + 'person/?id=' + encodeURIComponent(p.id); }
   // On this day: rows are {m:1-12, dd:1-31, y, html}. Shows today's rows; if there are none, the next date that has any.

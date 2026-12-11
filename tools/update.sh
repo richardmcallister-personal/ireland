@@ -45,3 +45,4 @@ python3 tools/dib_era.py two-states && python3 tools/late_build.py two-states
 until python3 tools/tr_fetch.py; do sleep 60; done
 python3 tools/late_build.py troubles
 python3 tools/dib_era.py troubles && python3 tools/late_build.py troubles
+python3 tools/build_index.py   # last: On this day months, turning points, search index, person/place pages, sitemap

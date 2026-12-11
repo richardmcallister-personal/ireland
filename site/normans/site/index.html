@@ -8,7 +8,7 @@ IH.json('normans/sites').then(function(all){
   var E=IH.esc,id=IH.qs('id'),s=all.filter(function(x){return x.id===id})[0];
   if(!s){document.getElementById('h').textContent='Not found';return;}
   document.title=s.n+' · Normans and Gaelic lordships · Ireland: a history';
-  document.getElementById('h').textContent=s.n;document.getElementById('kind').textContent=K.cap(s.ty)+(K.where(s)?' · '+K.where(s):'');
+  document.getElementById('h').textContent=s.n;document.getElementById('h').insertAdjacentHTML('afterend','<p class="allera"><a href="'+IH.root+'pl/'+encodeURIComponent(s.id)+'/">This place or record across every era</a></p>');document.getElementById('kind').textContent=K.cap(s.ty)+(K.where(s)?' · '+K.where(s):'');
   if(s.desc)document.getElementById('lead').innerHTML='<p>'+E(s.desc)+'</p>';
   IH.wikiLead(s.w,document.getElementById('lead'));
   var f='<dt>Type</dt><dd><a href="../sites/?type='+encodeURIComponent(s.ty)+'">'+E(K.cap(s.ty))+'</a></dd>';

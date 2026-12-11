@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Turning points: Irish history in one timeline · Ireland: a history</title><meta name="description" content="Every era's key dates in one timeline, from the first settlers to today, each linked to its page and sources."><link rel="canonical" href="https://irishhistory.app/turning-points/"><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main"><p class="label">All ten eras</p><h1>Turning points</h1>
+<p class="lede tp-lede">Every era's key dates in one timeline, from the first evidence of people to today. Each is worded from a dated source entry and links to its page, with the sources there.</p>
+<nav class="tp-eras" id="tpe" aria-label="Jump to an era"></nav>
+<div id="tp"><p>Loading…</p></div>
+</main>
+<script src="../ih.js"></script><script>
+IH.shell('turning-points');
+var E=IH.esc,R=IH.root,dark=function(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+Promise.all([IH.json('eras'),IH.json('turning')]).then(function(r){
+  var eras=r[0].eras,T=r[1];
+  function draw(){
+    document.getElementById('tpe').innerHTML=eras.map(function(e){var n=T.filter(function(t){return t.e===e.id}).length;return '<a href="#era-'+e.id+'" style="--era:'+(dark()?e.cd:e.c)+'"><span>'+E(e.yrs)+'</span>'+E(e.t)+' <small>'+n+'</small></a>'}).join('');
+    document.getElementById('tp').innerHTML=eras.map(function(e){
+      var rows=T.filter(function(t){return t.e===e.id});
+      return '<section class="tp-era" id="era-'+e.id+'" style="--era:'+(dark()?e.cd:e.c)+'"><header><span>'+E(e.yrs)+'</span><h2><a href="'+R+e.id+'/">'+E(e.t)+'</a></h2><p>'+E(e.hook||'')+'</p></header><ol>'+
+        rows.map(function(t){var href=t.href?R+t.href:(t.wk?'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.wk.replace(/ /g,'_')):R+e.id+'/');
+          return '<li'+(t.k?' class="k"':'')+'><time>'+E(t.d)+'</time><a href="'+href+'">'+E(t.t)+'</a>'+(t.rg?'<small>'+(t.rg==='ni'?'Northern Ireland':'Ireland')+'</small>':'')+'</li>'}).join('')+'</ol></section>';
+    }).join('');
+    if(location.hash){var x=document.getElementById(location.hash.slice(1));if(x)x.scrollIntoView();}
+  }
+  draw();document.getElementById('ihTheme').addEventListener('click',function(){setTimeout(draw,0)});
+}).catch(function(err){document.getElementById('tp').innerHTML='<p>Could not load the data ('+E(err.message)+').</p>'});
+</script></body></html>

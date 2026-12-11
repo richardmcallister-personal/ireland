@@ -8,7 +8,7 @@ Promise.all([IH.json('events'),IH.json('people')]).then(function(r){
   var ev=r[0],pp=r[1],E=IH.esc,id=IH.qs('id'),p=pp.filter(function(x){return x.id===id})[0];
   if(!p){document.getElementById('h').textContent='Person not found';return;}
   document.title=p.n+' · Ireland 1912–1923';
-  document.getElementById('h').textContent=p.n;document.getElementById('life').textContent=IH.life(p);
+  document.getElementById('h').textContent=p.n;document.getElementById('h').insertAdjacentHTML('afterend','<p class="allera"><a href="'+IH.root+'p/'+encodeURIComponent(p.id)+'/">'+IH.esc(p.n)+' across every era</a></p>');document.getElementById('life').textContent=IH.life(p);
   if(p.desc)document.getElementById('lead').innerHTML='<p>'+E(p.desc)+'</p>';IH.wikiLead(p.w,document.getElementById('lead'));
   var f='';if(p.b)f+='<dt>Born</dt><dd>'+E(IH.fmtDate(p.b))+'</dd>';if(p.dd)f+='<dt>Died</dt><dd>'+E(IH.fmtDate(p.dd))+'</dd>';
   if(p.r&&p.r.length)f+='<dt>Part</dt><dd>'+p.r.map(function(x){return '<a href="../people/?role='+encodeURIComponent(x)+'">'+E(x)+'</a>'}).join('<br>')+'</dd>';

@@ -31,23 +31,17 @@ Promise.all([IH.json('eras'),IH.json('features')]).then(function(r){
   }
   var n=d.eras.filter(function(e){return e.open}).length,W=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];document.getElementById('openn').textContent=n===d.eras.length?'All open':W[n]+' open · '+W[d.eras.length-n].toLowerCase()+' to come';
   draw();document.getElementById('ihTheme').addEventListener('click',function(){setTimeout(draw,0)});
-  // On this day: the day's lead entry large, with its era's picture; the rest as one-line links.
-  var ids=Object.keys(IH.ERAS).filter(function(k){return k!=='1912-1923'&&k!=='prehistory'});
-  var opt=function(n){return IH.json(n).catch(function(){return []})};
-  Promise.all([IH.json('events')].concat(ids.map(function(k){return opt(k+'/milestones')}),ids.map(function(k){return opt(k+'/events')}))).then(function(r){
-    var rows=[];
-    r[0].forEach(function(e){var dd=IH.dayOf(e.d);if(dd)rows.push({m:dd[0],dd:dd[1],y:+e.d.slice(0,4),t:e.t,href:IH.evHref(e),era:'1912-1923',key:e.ds==='hand'})});
-    ids.forEach(function(k,i){
-      var seen={};
-      r[1+i].forEach(function(m){var dd=IH.dayOf(m.d);if(!dd)return;var y=Math.floor(m.y);seen[y+'-'+dd.join('-')]=1;rows.push({m:dd[0],dd:dd[1],y:y,t:m.t,href:R+k+'/',era:k,key:true})});
-      r[1+ids.length+i].forEach(function(e){var dd=IH.dayOf(e.d);if(!dd||seen[e.y+'-'+dd.join('-')])return;rows.push({m:dd[0],dd:dd[1],y:e.y,t:e.t,href:R+k+'/timeline/',era:k})});
-    });
-    rows.forEach(function(x){x.html=''});
-    var o=IH.otd(rows),h=o.hit;
-    if(!h.length){document.getElementById('otd').innerHTML='<p>Nothing on record.</p>';return}
+  // On this day: one small file per month (built by tools/build_index.py). Today's entries, else the next day that has any.
+  var now=new Date(),mo=now.getMonth()+1,dy=now.getDate(),pad=function(n){return(n<10?'0':'')+n};
+  function pick(m,tries){return IH.json('otd/'+pad(m)).then(function(days){
+    var keys=Object.keys(days).sort(),want=pad(m)+'-'+pad(m===mo?dy:1),k=keys.filter(function(x){return x>=want})[0];
+    if(k)return {k:k,rows:days[k]};if(tries>11)return null;return pick(m%12+1,tries+1)})}
+  pick(mo,0).then(function(r){
+    if(!r){document.getElementById('otd').innerHTML='<p>Nothing on record.</p>';return}
+    var mm=+r.k.slice(0,2),dd=+r.k.slice(3),day=dd+' '+IH.MONTHS[mm-1],today=(mm===mo&&dd===dy);
+    var h=r.rows.map(function(x){return {y:x[0],t:x[1],href:R+x[2],era:x[3],key:x[4]}});
     var keys=h.filter(function(x){return x.key}),pool=keys.length?keys:h,lead=pool[DAY%pool.length],e=byId[lead.era];
-    var day=lead.dd+' '+IH.MONTHS[lead.m-1];
-    document.getElementById('otd').innerHTML=(o.note?'<p class="note">'+E(o.note)+'</p>':'')+
+    document.getElementById('otd').innerHTML=(today?'':'<p class="note">Nothing on record for today; the next date with entries is '+day+'.</p>')+
       '<a class="ot-lead" href="'+lead.href+'" style="--era:'+(dark()?e.cd:e.c)+'"><img src="img/'+E(e.img[0].f)+'-s.jpg" alt="" loading="lazy" style="object-position:'+E(e.pos)+'"><span><time>'+day+' '+lead.y+'</time><b>'+E(lead.t)+'</b><small>'+E(e.t)+' · '+E(e.yrs)+'</small></span></a>'+
       (h.length>1?'<ul class="ot-list">'+h.filter(function(x){return x!==lead}).map(function(x){return '<li><time>'+x.y+'</time><a href="'+x.href+'">'+E(x.t)+'</a><small>'+E(byId[x.era].t)+'</small></li>'}).join('')+'</ul>':'');
   }).catch(function(err){document.getElementById('otd').innerHTML='<p>Could not load the data ('+E(err.message)+').</p>'});
