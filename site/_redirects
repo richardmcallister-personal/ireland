@@ -1,0 +1,11 @@
+# The 1912–1923 era's pages live at the site root; send the era-style addresses there (query strings are kept)
+/1912-1923/timeline/* /timeline/:splat 301
+/1912-1923/timeline /timeline/ 301
+/1912-1923/people/* /people/:splat 301
+/1912-1923/people /people/ 301
+/1912-1923/person/* /person/:splat 301
+/1912-1923/event/* /event/:splat 301
+/1912-1923/map/* /map/:splat 301
+/1912-1923/map /map/ 301
+/1912-1923/sources/* /sources/:splat 301
+/1912-1923/sources /sources/ 301
