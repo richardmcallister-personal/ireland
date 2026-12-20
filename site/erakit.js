@@ -7,7 +7,7 @@ function ERAKIT(era) {
   function pHref(p) { return R + 'person/?id=' + encodeURIComponent(p.id); }
   function where(s) { return s.co ? 'County ' + s.co : (s.pl || ''); }
   function card(s) {
-    return '<a class="site" href="' + href(s) + '"><span class="pic">' + (s.img ? '<img loading="lazy" alt="" src="' + IH.thumb(s.img, 330) + '" onerror="this.remove()">' : '') + '<span>No photograph</span></span>' +
+    return '<a class="site" href="' + href(s) + '"><span class="pic">' + (s.img ? '<img loading="lazy" alt="" src="' + IH.thumb(s.img, 330) + '" onerror="this.remove()">' : '') + '<span class="plate" aria-hidden="true">' + IH.esc((s.n || '?').replace(/^(The|An|Na)\s+/, '').charAt(0)) + '</span></span>' +
       '<span class="txt"><span class="ty">' + E(cap(s.ty)) + (s.p ? ' · ' + E(s.p) : '') + '</span><b>' + E(s.n) + '</b><span class="co">' + E(where(s)) + '</span></span></a>';
   }
   function pCard(p) {

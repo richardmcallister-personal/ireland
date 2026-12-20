@@ -1,0 +1,51 @@
+{
+ "t": "Population of the island of Ireland at each census, 1821–1911",
+ "unit": "millions",
+ "rows": [
+  [
+   1821,
+   6.8
+  ],
+  [
+   1831,
+   7.77
+  ],
+  [
+   1841,
+   8.18
+  ],
+  [
+   1851,
+   6.55
+  ],
+  [
+   1861,
+   5.8
+  ],
+  [
+   1871,
+   5.4
+  ],
+  [
+   1881,
+   5.18
+  ],
+  [
+   1891,
+   4.7
+  ],
+  [
+   1901,
+   4.46
+  ],
+  [
+   1911,
+   4.38
+  ]
+ ],
+ "src": {
+  "n": "Irish population analysis",
+  "by": "Wikipedia, citing Cormac Ó Gráda, “The population of Ireland 1700–1900: a survey”, Annales de démographie historique (1979)",
+  "u": "https://en.wikipedia.org/wiki/Irish_population_analysis"
+ }
+}

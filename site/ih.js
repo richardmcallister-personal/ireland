@@ -25,11 +25,12 @@ var IH = (function () {
     if (inEra) document.documentElement.setAttribute('data-era', ERA.id);
     var h = document.createElement('header'); h.className = 'site';
     h.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="in"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a><nav class="main" aria-label="Site">' +
-      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav><button type="button" class="sbtn" id="ihSearch" aria-haspopup="dialog" aria-label="Search people, places and dates"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button></div>' +
+      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav><button type="button" class="sbtn" id="ihSearch" aria-haspopup="dialog" aria-label="Search people, places and dates"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button><button type="button" class="tbtn" id="ihTheme2" aria-label="Switch light or dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>' +
       (inEra ? '<div class="erabar"><nav class="in" aria-label="' + ERA.yrs + '"><span>' + ERA.yrs + ' · ' + ERA.t + '</span>' +
         ERA.nav.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[2] === cur ? ' aria-current="page" style="text-decoration:underline;text-underline-offset:5px"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>' : '');
     document.body.insertBefore(h, document.body.firstChild);
     document.getElementById('ihSearch').addEventListener('click', openSearch);
+    if (document.querySelector('main .filters')) setTimeout(filterChips, 0);
     document.addEventListener('keydown', function (ev) { if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((ev.target || {}).tagName || '')) { ev.preventDefault(); openSearch(); } });
     var f = document.createElement('footer'); f.className = 'site';
     f.innerHTML = '<div class="in"><div class="fb"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a>' +
@@ -63,7 +64,7 @@ var IH = (function () {
           (x.sources ? '<h3>Sources</h3><ul class="fs-src">' + x.sources.map(function (s) { return '<li><a href="' + esc(s.u) + '">' + esc(s.n) + '</a><small>' + esc(s.by) + '</small></li>'; }).join('') + '</ul>' : '') +
           '</aside></div></details>';
       }
-      fe.innerHTML = '<section class="feature' + (x.img ? '' : ' noimg') + '" aria-labelledby="ftH">' + (x.img ? '<figure><img src="' + thumb(x.img, 520) + '" alt="" loading="lazy"><figcaption>Image: Wikimedia Commons, credited on <a href="' + more + '">the page</a></figcaption></figure>' : '') +
+      fe.innerHTML = '<section class="feature' + (x.img ? '' : ' noimg') + '" aria-labelledby="ftH">' + (x.img ? '<figure><img src="' + thumb(x.img, 520) + '" alt="" loading="lazy" onerror="var f=this.closest(\'section\');if(f)f.classList.add(\'noimg\');this.closest(\'figure\').remove()"><figcaption>Image: Wikimedia Commons, credited on <a href="' + more + '">the page</a></figcaption></figure>' : '') +
         '<div><span class="kick">Start here · ' + esc(x.kick) + '</span><h2 id="ftH">' + esc(x.t) + '</h2><p>' + esc(x.p) + '</p><div class="acts">' + (x.story ? '' : '<a class="btn go" href="' + more + '">Read more</a>') + (x.story ? '<a href="#story" class="btn go" onclick="var d=document.getElementById(\'story\');d.open=true;d.scrollIntoView({behavior:\'smooth\'});return false">Read the full story</a><a class="btn" href="' + more + '">Place page</a>' : '') + '<a href="' + wl + '">Wikipedia: ' + esc(x.w) + '</a></div></div>' + st + '</section>';
     }).catch(function () { });
     document.body.appendChild(f);
@@ -71,6 +72,7 @@ var IH = (function () {
       var d = document.documentElement, now = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
       var nx = now === 'dark' ? 'light' : 'dark'; d.setAttribute('data-theme', nx); try { localStorage.setItem('ih:theme', nx); } catch (e) { }
     };
+    document.getElementById('ihTheme2').onclick = function () { document.getElementById('ihTheme').click(); };
   }
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   var cache = {};
@@ -84,6 +86,46 @@ var IH = (function () {
   }
   function fmtDay(d) { var p = d.split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS[+p[1] - 1].slice(0, 3) : p.length === 2 ? MONTHS[+p[1] - 1].slice(0, 3) : ''; }
 
+
+  // Active filter chips with Clear all, on any page whose filters are .filters groups (selects, a search box, pressed buttons)
+  function filterChips() {
+    var main = document.querySelector('main'), box = document.createElement('div');
+    box.className = 'fchips'; box.setAttribute('aria-live', 'polite');
+    var fl = main.querySelectorAll('.filters'), last = fl[fl.length - 1], anchor = document.getElementById('count');
+    if (anchor) anchor.parentNode.insertBefore(box, anchor); else last.parentNode.insertBefore(box, last.nextSibling);
+    function active() {
+      var out = [];
+      [].forEach.call(main.querySelectorAll('.filters select'), function (s) { if (s.value) out.push({ t: (s.getAttribute('aria-label') || '') + ': ' + s.options[s.selectedIndex].text, clear: function () { s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); } }); });
+      [].forEach.call(main.querySelectorAll('.filters input[type=search]'), function (s) { if (s.value.trim()) out.push({ t: '“' + s.value.trim() + '”', clear: function () { s.value = ''; s.dispatchEvent(new Event('input', { bubbles: true })); } }); });
+      [].forEach.call(main.querySelectorAll('.filters[role=group]'), function (g) { var b = g.querySelector('button[aria-pressed=true]'); if (b && b.dataset.v) out.push({ t: (g.getAttribute('aria-label') || '') + ': ' + b.textContent.replace(/\s*\(\d+\)$/, ''), clear: function () { var z = g.querySelector('button[data-v=""]'); if (z) z.click(); } }); });
+      return out;
+    }
+    function draw() {
+      var a = active();
+      box.innerHTML = a.length ? a.map(function (x, i) { return '<button type="button" class="fchip" data-i="' + i + '" aria-label="Remove filter ' + esc(x.t) + '">' + esc(x.t) + ' <span aria-hidden="true">×</span></button>'; }).join('') + (a.length > 1 ? '<button type="button" class="fclear">Clear all</button>' : '') : '';
+      box._a = a;
+    }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.classList.contains('fclear')) box._a.slice().reverse().forEach(function (x) { x.clear(); }); else box._a[+b.dataset.i].clear();
+      setTimeout(draw, 0);
+    });
+    ['click', 'change', 'input'].forEach(function (k) { main.addEventListener(k, function (ev) { if (ev.target.closest('.filters')) setTimeout(draw, 0); }); });
+    draw();
+  }
+
+  // Span of Irish history: two proportional strips (prehistory against recorded history, then AD 400 to today), each era a link
+  function span(el, eras, opt) {
+    opt = opt || {}; var now = new Date().getFullYear(), dk = function () { var t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
+    function rng(e) { if (e.id === 'prehistory') return [-10500, 400]; var m = e.yrs.split('–'); return [+m[0], m[1] === 'today' ? now : +m[1]]; }
+    function seg(e, a, b, lo, hi) { var w = (Math.min(b, hi) - Math.max(a, lo)) / (hi - lo) * 100; return '<a class="sp-seg' + (e.id === opt.cur ? ' cur' : '') + '" href="' + (opt.href ? opt.href(e) : root + e.id + '/') + '" style="flex:' + w.toFixed(3) + ' 0 0;--era:' + (dk() ? e.cd : e.c) + '" title="' + esc(e.t + ', ' + e.yrs) + '"><span>' + esc(e.t) + '</span></a>'; }
+    var pre = eras[0], r0 = rng(pre), hist = eras.slice(1);
+    var whole = seg(pre, r0[0], r0[1], -10500, now) + '<a class="sp-seg sp-rest" href="#sp2" style="flex:' + ((now - 400) / (now + 10500) * 100).toFixed(3) + ' 0 0" title="AD 400 to today, shown below"><span>400–today</span></a>';
+    var rec = hist.map(function (e) { var r = rng(e); return seg(e, r[0], r[1], 400, now); }).join('');
+    el.innerHTML = '<div class="sp-row"><span class="sp-lbl">c. 10500 BC</span><div class="sp-bar">' + whole + '</div><span class="sp-lbl">today</span></div>' +
+      '<p class="sp-note">Prehistory covers about ' + Math.round((400 + 10500) / (now + 10500) * 100) + ' per cent of the time people have lived in Ireland. The nine eras of written history, AD 400 to today, drawn to the same scale as each other:</p>' +
+      '<div class="sp-row" id="sp2"><span class="sp-lbl">400</span><div class="sp-bar sp-hist">' + rec + '</div><span class="sp-lbl">today</span></div>';
+  }
   // Site search: people, places and key dates from every era (data/search.json, built by tools/build_index.py, loaded on first use)
   var SIX = null, sdlg = null;
   function fold(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
@@ -192,16 +234,16 @@ var IH = (function () {
       '<span><b>' + esc(p.n) + '</b><span>' + esc(life(p)) + (p.desc ? ' · ' + esc(p.desc) : '') + '</span></span></a>';
   }
   /* Wikipedia lead paragraph, fetched in the visitor's browser and credited. */
-  function wikiLead(title, el) {
+  function wikiLead(title, el, noimg) {
     if (!title) return;
     fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.extract) return;
-        var img = d.thumbnail && d.originalimage ? '<img class="hero-img" alt="" src="' + esc(d.thumbnail.source.replace(/\/\d+px-/, '/500px-')) + '" style="max-width:330px;float:right;margin:0 0 10px 16px">' : '';
+        var img = !noimg && d.thumbnail && d.originalimage ? '<img class="hero-img" alt="" src="' + esc(d.thumbnail.source.replace(/\/\d+px-/, '/500px-')) + '" style="max-width:330px;float:right;margin:0 0 10px 16px">' : '';
         el.innerHTML = img + '<p>' + esc(d.extract) + '</p><p class="credit">Text ' + (img ? 'and image ' : '') + 'from <a href="' + esc(d.content_urls.desktop.page) + '">Wikipedia: ' + esc(d.title) + '</a>, CC BY-SA 4.0' + (img ? ' (image licence on its file page)' : '') + '.</p>';
       }).catch(function () { });
   }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
-  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
+  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();

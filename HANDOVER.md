@@ -134,3 +134,19 @@ Round tower (option 3 of six on the design canvas). Files in site/ root, linked 
 - Famine people: Maud Gonne and Alice Milligan added (people bound widened to deaths up to 1955). Michael Cusack not added: his
   Wikipedia title resolves to a disambiguation item in Wikidata.
 - Not done: map gaps in the late eras, 1912–1923 page structure, Irish-language names, images for the Boundary Commission and Good Friday stories.
+
+## 20 Dec 2026: design review fixes (Grok review, the points we agreed with)
+
+- Bugs: no duplicate portrait on p/ and pl/ pages (IH.wikiLead third argument drops its image when the page has one); parts grids
+  are 2x2 (4 across from 1100 px; 3 across for 3 or 6 parts); About title; Start here image falls back to the text-only card if it fails.
+- Header: light/dark button beside Search (#ihTheme2 clicks the footer button).
+- Lists: removable filter chips and Clear all on every page with .filters (IH filterChips, automatic); place cards without a photo
+  show an era-tinted plate with the name's initial instead of "No photograph".
+- Era homes: stat tiles are a ruled index line (no shadows).
+- Maps: muted tiles (CSS filter; inverted in dark mode) and a list beside each era map: click a place to fly to it, click a marker
+  to highlight its row.
+- Span of Irish history (IH.span): prehistory against recorded history, then AD 400 to today to scale; on the home page and Turning points.
+- Turning points: each era has its picture beside its list; key dates bolder with a marker.
+- Famine era home: census population chart 1821–1911 (data/famine/population.json, figures as given in Wikipedia's
+  "Irish population analysis", which cites Ó Gráda 1979). Province figures were not used: no single citable table was found.
+- Not done, by choice: timeline drag filter, proportional spacing on Turning points, inline quotes beyond public-domain texts.

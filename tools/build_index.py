@@ -211,7 +211,7 @@ for p in people.values():
     src.append('<li><a href="https://www.wikidata.org/wiki/%s">Wikidata %s</a><small>Source of the dates shown here</small></li>' % (q, q))
     if p.get('dib'): src.append('<li><a href="https://www.dib.ie/biography/%s">Dictionary of Irish Biography</a><small>Scholarly life, Royal Irish Academy</small></li>' % esc(p['dib']))
     body.append('<h2>Sources</h2><div class="card"><ul class="src">' + ''.join(src) + '</ul></div></aside></div></main>')
-    extra = 'IH.wikiLead(%s,document.getElementById("lead"));' % json.dumps(p['w']) if p.get('w') else ''
+    extra = 'IH.wikiLead(%s,document.getElementById("lead"),%s);' % (json.dumps(p['w']), 'true' if p.get('img') else 'false') if p.get('w') else ''
     title = p['n'] + ' · Ireland: a history'
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon, ogimg=('<meta property="og:image" content="%s">' % esc(commons(p['img'], 800)) if p.get('img') else '')) + ''.join(body) + FOOT.format(extra=extra)
     os.makedirs(os.path.join(S, 'p', q), exist_ok=True)
@@ -238,7 +238,7 @@ for s in places.values():
     if s.get('w'): src.append('<li><a href="%s">Wikipedia: %s</a><small>Article and its references</small></li>' % (esc(wiki(s['w'])), esc(s['w'])))
     if q.startswith('Q'): src.append('<li><a href="https://www.wikidata.org/wiki/%s">Wikidata %s</a><small>Dates and location</small></li>' % (q, q))
     body.append('<h2>Sources</h2><div class="card"><ul class="src">' + ''.join(src) + '</ul></div></aside></div></main>')
-    extra = 'IH.wikiLead(%s,document.getElementById("lead"));' % json.dumps(s['w']) if s.get('w') else ''
+    extra = 'IH.wikiLead(%s,document.getElementById("lead"),%s);' % (json.dumps(s['w']), 'true' if s.get('img') else 'false') if s.get('w') else ''
     out = HEAD.format(title=esc(s['n'] + ' · Ireland: a history'), desc=esc(desc), canon=canon, ogimg=('<meta property="og:image" content="%s">' % esc(commons(s['img'], 800)) if s.get('img') else '')) + ''.join(body) + FOOT.format(extra=extra)
     os.makedirs(os.path.join(S, 'pl', q), exist_ok=True)
     open(os.path.join(S, 'pl', q, 'index.html'), 'w').write(out)

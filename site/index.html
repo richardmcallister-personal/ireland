@@ -4,6 +4,7 @@
 <main id="main">
 <section class="hstory" id="story" aria-label="Story of the day"></section>
 <h2 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">Ten eras <span class="label" id="openn" style="margin:0;color:var(--ink)"></span></h2>
+<div class="span" id="span" aria-label="The ten eras on one time scale"></div>
 <div class="eras" id="eras"></div>
 <h2>On this day</h2><div id="otd" class="hotd"><p>Loading…</p></div>
 <p class="credit"><a href="about/#credits">Image credits</a></p>
@@ -30,7 +31,7 @@ Promise.all([IH.json('eras'),IH.json('features')]).then(function(r){
     document.getElementById('story').innerHTML='<div class="hs-main" style="--era:'+(dark()?e.cd:e.c)+'"><a class="hs-pic" href="'+go+'">'+img+'</a><div class="hs-txt"><span class="kick">Story of the day · '+E(e.t)+' · '+E(x.kick)+'</span><h2>'+E(x.t)+'</h2><p>'+E(x.p)+'</p><a class="btn" href="'+go+'">'+(x.story?'Read the full story':'Explore this story')+'</a><p class="hs-src"><b>Sources</b> '+src+'</p></div></div><nav class="hs-more" aria-label="More stories"><b>More stories</b>'+others+'</nav>';
   }
   var n=d.eras.filter(function(e){return e.open}).length,W=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];document.getElementById('openn').textContent=n===d.eras.length?'All open':W[n]+' open · '+W[d.eras.length-n].toLowerCase()+' to come';
-  draw();document.getElementById('ihTheme').addEventListener('click',function(){setTimeout(draw,0)});
+  draw();IH.span(document.getElementById('span'),d.eras);document.getElementById('ihTheme').addEventListener('click',function(){setTimeout(function(){draw();IH.span(document.getElementById('span'),d.eras)},0)});
   // On this day: one small file per month (built by tools/build_index.py). Today's entries, else the next day that has any.
   var now=new Date(),mo=now.getMonth()+1,dy=now.getDate(),pad=function(n){return(n<10?'0':'')+n};
   function pick(m,tries){return IH.json('otd/'+pad(m)).then(function(days){
