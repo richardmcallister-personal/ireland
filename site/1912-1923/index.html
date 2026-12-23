@@ -6,6 +6,7 @@
 <h2>On this day</h2><div class="card"><ul class="tl" id="otd"><li>Loading…</li></ul></div>
 <h2>The decade in nine parts</h2><div class="grid g3" id="chapters"></div>
 <h2>Year by year</h2><div class="filters" id="years"></div>
+<section id="media" class="media"></section>
 <h2>Turning points</h2><div class="card"><ul class="tl" id="anchors"></ul><p><a class="btn" href="../timeline/">Full timeline</a></p></div>
 </main>
 <script src="../ih.js"></script><script>
@@ -21,4 +22,5 @@ Promise.all([IH.json('events'),IH.json('people'),IH.json('chapters'),IH.json('so
   document.getElementById('years').innerHTML=ys;
   document.getElementById('anchors').innerHTML=ev.filter(function(e){return e.a}).map(function(e){return IH.evRow(e,true)}).join('');
 }).catch(function(e){document.getElementById('otd').innerHTML='<li>Could not load the data ('+IH.esc(e.message)+').</li>'});
+IH.media.section(document.getElementById('media'),'1912-1923');
 </script></body></html>

@@ -5,6 +5,7 @@
 <div class="grid g4" id="stats" aria-live="polite"></div>
 <h2>Four parts</h2><div class="grid g2" id="periods"></div>
 <section class="pop" id="pop" aria-labelledby="popH"></section>
+<section id="media" class="media"></section>
 <h2>Places and records to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and records</a></p>
 <h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
 <h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
@@ -31,4 +32,5 @@ IH.json('famine/population').then(function(P){
     return '<g><rect x="'+x.toFixed(1)+'" y="'+y(r[1]).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(y(0)-y(r[1])).toFixed(1)+'" class="'+(fam?'pb pf':'pb')+'"><title>'+r[0]+': '+r[1]+' million</title></rect><text x="'+(x+w/2).toFixed(1)+'" y="'+(y(r[1])-6).toFixed(1)+'" text-anchor="middle" class="pv">'+r[1]+'</text><text x="'+(x+w/2).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" class="pa">'+r[0]+'</text></g>'}).join('');
   document.getElementById('pop').innerHTML='<h2 id="popH">Population at each census</h2><p class="pop-k">The island of Ireland, in millions. The census of 1851, the first after the Famine, counted 6.55 million people, against 8.18 million in 1841; the count went on falling at every census to 1911.</p><figure class="pop-f"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(P.t)+': '+P.rows.map(function(r){return r[0]+' '+r[1]+' million'}).join(', ')+'">'+g+bars+'</svg><figcaption class="credit">Source: <a href="'+E(P.src.u)+'">'+E(P.src.n)+'</a> ('+E(P.src.by)+'). Figures rounded as given there.</figcaption></figure>';
 });
+IH.media.section(document.getElementById('media'),'famine');
 </script></body></html>

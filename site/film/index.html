@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Film and sound from Irish history · Ireland: a history</title><meta name="description" content="Newsreels, television reports and early recordings from Irish history, era by era: British Pathé, the BFI, AP Archive and RTÉ footage, and public-domain discs from the Library of Congress."><link rel="canonical" href="https://irishhistory.app/film/"><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main" class="filmpage"><p class="label">All ten eras</p><h1>Film and sound</h1>
+<p class="lede">Newsreels, television reports and early recordings, in date order. Film plays here from the archives’ own YouTube channels (British Pathé, the BFI, AP Archive, Reuters, British Movietone and the Government of Ireland); RTÉ Archives and the IFI Archive Player clips open on their own sites. The recordings are public-domain discs from the Library of Congress National Jukebox and freely licensed uploads on the Internet Archive. Dates are the archives’ own; the captions are written for this site.</p>
+<p class="credit">Film and sound start in the 1890s. For earlier eras the songs and places were recorded or filmed later, and the date shown is when.</p>
+<div class="filters" id="eras" role="group" aria-label="Era"></div>
+<div class="filters" id="kinds" role="group" aria-label="Kind"></div>
+<div id="list"></div>
+</main>
+<script src="../ih.js"></script><script>
+IH.shell('film');
+Promise.all([IH.json('media'),IH.json('eras')]).then(function(r){
+  var it=r[0].items,eras=r[1].eras,E=IH.esc,era=IH.qs('e')||'',kind=IH.qs('k')||'';
+  var used=eras.filter(function(e){return it.some(function(m){return m.e===e.id})});
+  function cnt(f){return it.filter(f).length}
+  function chips(){
+    document.getElementById('eras').innerHTML='<button type="button" data-v="" aria-pressed="'+(!era)+'">All eras ('+it.length+')</button>'+used.map(function(e){return '<button type="button" data-v="'+e.id+'" aria-pressed="'+(era===e.id)+'">'+E(e.t)+' ('+cnt(function(m){return m.e===e.id})+')</button>'}).join('');
+    var base=it.filter(function(m){return !era||m.e===era});
+    document.getElementById('kinds').innerHTML=[['','Film and sound'],['film','Film'],['sound','Sound']].map(function(k){return '<button type="button" data-v="'+k[0]+'" aria-pressed="'+(kind===k[0])+'">'+k[1]+' ('+base.filter(function(m){return !k[0]||m.f===k[0]}).length+')</button>'}).join('');
+  }
+  function draw(){
+    chips();
+    var l=it.filter(function(m){return (!era||m.e===era)&&(!kind||m.f===kind)}),h='';
+    var by={};eras.forEach(function(e){by[e.id]=e});
+    used.forEach(function(e){
+      var g=l.filter(function(m){return m.e===e.id});if(!g.length)return;
+      h+='<section class="fgroup" data-era="'+e.id+'"><h2><a href="../'+e.id+'/">'+E(e.t)+'</a> <span>'+E(e.yrs)+'</span></h2><div class="mgrid">'+g.map(function(m){return IH.media.card(m)}).join('')+'</div></section>';
+    });
+    document.getElementById('list').innerHTML=h||'<p>Nothing to show for this choice.</p>';
+    var q=[];if(era)q.push('e='+era);if(kind)q.push('k='+kind);history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):''));
+  }
+  document.getElementById('eras').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){era=b.getAttribute('data-v');draw()}});
+  document.getElementById('kinds').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){kind=b.getAttribute('data-v');draw()}});
+  draw();IH.media.bind(document.getElementById('list'));
+});
+</script></body></html>

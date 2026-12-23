@@ -2,6 +2,19 @@
 
 Read `CLAUDE.md` first. This file says where things stand.
 
+## 23 Dec 2026: film and sound
+
+- 118 clips across six eras: 81 newsreel and TV clips embedded from the archives' own YouTube channels (British Pathé 57, AP Archive 16,
+  BFI 4, British Movietone 2, Reuters 1, Government of Ireland 1; every one checked embeddable), 11 public-domain or CC recordings
+  played natively from the Internet Archive (Library of Congress National Jukebox: McCormack, Moore's Irish Melodies, Patsy Touhey,
+  Morrison), and 26 link cards to RTÉ Archives and the IFI Archive Player (RTÉ requires a licence for any reuse), including the 2RN
+  opening, de Valera 1943 and his 1945 reply to Churchill.
+- New page film/ ("Film and sound" in the top bar), a Film and sound section on six era homes (replacing On film), and the clip at
+  the top of 26 matching 1912–1923 event pages.
+- Not done: Wikimedia Commons film and sound (rate-limited; tools/media_fetch.py ready); no media yet for Prehistory, Viking age,
+  Normans or Conquest beyond what could be honestly labelled as filmed or recorded later.
+- Next: Irish-language toggle across the site (asked 23 Dec).
+
 ## 23 Dec 2026: all-eras map
 
 - New page `atlas/` ("Map" in the top bar): 871 points from every era (mapped places plus 1912–1923 events), built into

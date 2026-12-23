@@ -275,7 +275,7 @@ for s in places.values():
     urls.append(canon)
 
 # ---------- sitemap and robots ----------
-fixed = ['', 'about/', 'turning-points/', 'atlas/', 'timeline/', 'people/', 'map/', 'sources/']
+fixed = ['', 'about/', 'turning-points/', 'atlas/', 'film/', 'timeline/', 'people/', 'map/', 'sources/']
 for e in ORDER:
     if e == '1912-1923': fixed.append('1912-1923/'); continue
     fixed.append(e + '/')

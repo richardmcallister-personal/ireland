@@ -1,0 +1,15 @@
+# era	year	date shown	caption	kind	id (ia: identifier|file; link: url)	source	match words
+ascendancy	1798	recorded 1912	“The Wearing of the Green”, a ballad of the 1798 rising, sung by John McCormack	ia	loc-jukebox-259803-the-wearing-of-the-green|jukebox-259803_the-wearing-of-the-green.mp3	Library of Congress National Jukebox	1798;rebellion
+ascendancy	1808	recorded 1904	“The Harp that Once through Tara's Halls”, from Thomas Moore's Irish Melodies	ia	loc-jukebox-118265-the-harp-that-once-thro-tara-s-halls|jukebox-118265_the-harp-that-once-thro-tara-s-halls.mp3	Library of Congress National Jukebox	Moore
+ascendancy	1808	recorded 1905	“The Meeting of the Waters”, from Thomas Moore's Irish Melodies	ia	loc-jukebox-122017-meeting-of-the-waters|jukebox-122017_meeting-of-the-waters.mp3	Library of Congress National Jukebox	Moore
+ascendancy	1813	recorded 1901	“The Last Rose of Summer”, from Thomas Moore's Irish Melodies	ia	loc-jukebox-5718-the-last-rose-of-summer|jukebox-5718_the-last-rose-of-summer.mp3	Library of Congress National Jukebox	Moore
+ascendancy	1813	recorded 1901	“The Minstrel Boy”, from Thomas Moore's Irish Melodies	ia	loc-jukebox-5497-the-minstrel-boy|jukebox-5497_the-minstrel-boy.mp3	Library of Congress National Jukebox	Moore
+famine	1866	recorded 1908	“Come Back to Erin”, an emigration song of the 1860s	ia	loc-jukebox-719923-come-back-to-erin|jukebox-719923_come-back-to-erin.mp3	Library of Congress National Jukebox	emigra
+famine	1911	March 1911	“Macushla”, sung by John McCormack	ia	loc-jukebox-130145-macushla|jukebox-130145_macushla.mp3	Library of Congress National Jukebox	McCormack
+1912-1923	1919	November 1919	Patsy Touhey, uilleann pipes: a medley of reels	ia	loc-jukebox-34199-medley-of-irish-reels|jukebox-34199_medley-of-irish-reels.mp3	Library of Congress National Jukebox	pipes
+1912-1923	1923	February 1923	Tom Ennis, James Morrison and John Muller: “The Maid Behind the Bar”	ia	loc-jukebox-670072-maid-behind-the-bar|jukebox-670072_maid-behind-the-bar.mp3	Library of Congress National Jukebox	music
+two-states	1924	May 1924	Tom Morrison, flute: “The Tenpenny Bit”	ia	TomMorrisonTheTenpennyBit|05__Tom_Morrison__The_Tenpenny_Bit_Complete_Recordings.mp3	Internet Archive (CC BY-SA 3.0)	music
+two-states	1926	1 January 1926	Douglas Hyde opens 2RN, the first Irish radio station	link	https://www.rte.ie/archives/exhibitions/681-history-of-rte/682-rte-1920s/289997-first-radio-broadcast-from-2rn-1-january-1926	RTÉ Archives	2RN;radio;broadcasting
+two-states	1929	February 1929	James Morrison and John McKenna: “The Boy in the Gap”	ia	JamesMorrisonandJohnMcKennaTheBoyintheGapMissHogansReel|James_Morrison_and_John_McKenna__The_Boy_in_the_Gap_Miss_Hogans_Reel.mp3	Internet Archive (CC BY-SA 3.0)	music
+two-states	1943	17 March 1943	Éamon de Valera's St Patrick's Day broadcast	link	https://www.rte.ie/archives/exhibitions/eamon-de-valera/719124-address-by-mr-de-valera	RTÉ Archives	de Valera;St Patrick
+two-states	1945	16 May 1945	Éamon de Valera replies to Winston Churchill	link	https://www.rte.ie/archives/exhibitions/eamon-de-valera/719137-de-valera-response-to-churchill	RTÉ Archives	Churchill;neutrality

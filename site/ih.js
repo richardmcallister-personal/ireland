@@ -1,6 +1,6 @@
 /* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
 var IH = (function () {
-  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points'], ['atlas/', 'Map']];
+  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points'], ['atlas/', 'Map'], ['film/', 'Film<span class="nlong"> and sound</span>']];
   var ALL = [['prehistory', 'To AD 400', 'Prehistory'], ['early-christian', '400–795', 'Early Christian Ireland'], ['viking-age', '795–1169', 'The Viking age'], ['normans', '1169–1534', 'Normans and Gaelic lordships'], ['conquest', '1534–1691', 'Conquest and plantation'], ['ascendancy', '1691–1845', 'Ascendancy and Union'], ['famine', '1845–1912', 'Famine to Home Rule'], ['1912-1923', '1912–1923', 'The revolutionary decade'], ['two-states', '1923–1968', 'Two states'], ['troubles', '1968–today', 'Troubles and peace']];
   var ERAS = {
     '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },
@@ -245,5 +245,51 @@ var IH = (function () {
       }).catch(function () { });
   }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
-  return { shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
+
+  /* Film and sound: lazy YouTube players (archives' own channels), native audio (public-domain recordings), link cards (RTÉ, IFI). */
+  var MED = {
+    card: function (m, big) {
+      var cap = '<figcaption><span class="md">' + esc(m.d) + '</span><b>' + esc(m.t) + '</b>' + (m.p ? '<span class="mp">' + esc(m.p) + '</span>' : '');
+      if (m.k === 'yt') return '<figure class="mclip' + (big ? ' big' : '') + '" data-yt="' + esc(m.id) + '"><button type="button" class="mplay" aria-label="Play: ' + esc(m.t) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(m.id) + '/hqdefault.jpg"><span class="mbtn" aria-hidden="true"></span></button>' +
+        cap + '<span class="ms">' + esc(m.by) + ' · <a href="https://www.youtube.com/watch?v=' + esc(m.id) + '">YouTube ↗</a></span></figcaption></figure>';
+      if (m.k === 'ia') return '<figure class="mclip snd' + (big ? ' big' : '') + '"><div class="mdisc" aria-hidden="true"><i></i></div>' + cap +
+        '<audio controls preload="none" src="https://archive.org/download/' + esc(m.id) + '/' + esc(m.file) + '"></audio><span class="ms">' + esc(m.by) + ' · <a href="https://archive.org/details/' + esc(m.id) + '">Source ↗</a></span></figcaption></figure>';
+      return '<figure class="mclip lnk' + (m.f === 'sound' ? ' snd' : '') + '"><a class="mlink" href="' + esc(m.u) + '"><span class="mbtn" aria-hidden="true"></span><span>' + (m.f === 'sound' ? 'Listen' : 'Watch') + ' at ' + esc(m.by) + ' ↗</span></a>' + cap + '<span class="ms">' + esc(m.by) + ' (opens their site)</span></figcaption></figure>';
+    },
+    bind: function (root) {
+      if (root.__mb) return; root.__mb = 1;
+      root.addEventListener('click', function (ev) {
+        var b = ev.target.closest('.mplay'); if (!b) return;
+        var f = b.closest('.mclip'), id = f.getAttribute('data-yt');
+        document.querySelectorAll('.mclip.on').forEach(function (o) { if (o !== f && o.__btn) { o.querySelector('.mframe').replaceWith(o.__btn); o.classList.remove('on'); } });
+        f.__btn = b; f.classList.add('on');
+        var w = document.createElement('div'); w.className = 'mframe';
+        w.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1" title="' + esc(f.querySelector('b').textContent) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        b.replaceWith(w);
+      });
+      root.addEventListener('play', function (ev) { document.querySelectorAll('audio').forEach(function (a) { if (a !== ev.target) a.pause(); }); }, true);
+    },
+    /* Era-home section: el gets heading, kind filter and a grid; shows 9 then "Show all". */
+    section: function (el, era) {
+      return json('media').then(function (d) {
+        var all = d.items.filter(function (m) { return m.e === era; }); if (!all.length) { el.hidden = true; return; }
+        var nf = all.filter(function (m) { return m.f === 'film'; }).length, ns = all.length - nf, kind = '', open = false;
+        el.innerHTML = '<h2 id="mediaH">Film and sound</h2><p class="credit">' + (nf ? 'Newsreel and television footage plays here from the archives’ own YouTube channels (British Pathé, the BFI, AP Archive, Reuters, British Movietone); RTÉ and IFI clips open on their sites. ' : '') + (ns ? 'Recordings are public-domain discs from the Library of Congress National Jukebox and the Internet Archive. ' : '') + 'Dates are the archives’ own; captions are ours. <a href="' + root + 'film/?e=' + era + '">Every era’s film and sound</a></p>' +
+          (nf && ns ? '<div class="filters mk" role="group" aria-label="Show"><button type="button" class="chip" aria-pressed="true" data-k="">All ' + all.length + '</button><button type="button" class="chip" aria-pressed="false" data-k="film">Film ' + nf + '</button><button type="button" class="chip" aria-pressed="false" data-k="sound">Sound ' + ns + '</button></div>' : '') +
+          '<div class="mgrid"></div><p class="mmore" hidden><button type="button" class="btn">Show all</button></p>';
+        var g = el.querySelector('.mgrid'), more = el.querySelector('.mmore');
+        function draw() {
+          var l = all.filter(function (m) { return !kind || m.f === kind; });
+          g.innerHTML = (open ? l : l.slice(0, 9)).map(function (m) { return MED.card(m); }).join('');
+          more.hidden = open || l.length <= 9; more.querySelector('button').textContent = 'Show all ' + l.length;
+        }
+        el.addEventListener('click', function (ev) {
+          var c = ev.target.closest('.mk .chip'); if (c) { kind = c.getAttribute('data-k'); el.querySelectorAll('.mk .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); draw(); }
+          if (ev.target.closest('.mmore button')) { open = true; draw(); }
+        });
+        draw(); MED.bind(el);
+      }).catch(function () { el.hidden = true; });
+    }
+  };
+  return { media: MED, shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();

@@ -4,6 +4,7 @@
 <div id="feature"></div>
 <div class="grid g4" id="stats" aria-live="polite"></div>
 <h2>Four parts</h2><div class="grid g2" id="periods"></div>
+<section id="media" class="media"></section>
 <h2>Places and records to start with</h2><div class="sites" id="feat"></div><p><a class="btn" href="sites/">All places and records</a></p>
 <h2>Key dates</h2><div class="card"><ul class="tl" id="ms"></ul><p><a class="btn" href="timeline/">Full timeline</a></p></div>
 <h2>People to start with</h2><div class="people" id="pfeat"></div><p><a class="btn" href="people/">All people</a></p>
@@ -21,4 +22,5 @@ Promise.all([IH.json('ascendancy/sites'),IH.json('ascendancy/periods'),IH.json('
   var pw=["Jonathan Swift", "Henry Grattan", "Theobald Wolfe Tone", "Lord Edward FitzGerald", "Mary Ann McCracken", "Robert Emmet", "Daniel O'Connell", "Maria Edgeworth"];
   document.getElementById('pfeat').innerHTML=pw.map(function(w){return byW[w]}).filter(Boolean).map(K.pCard).join('');
 });
+IH.media.section(document.getElementById('media'),'ascendancy');
 </script></body></html>

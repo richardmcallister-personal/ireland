@@ -508,3 +508,35 @@ body.snoscroll{overflow:hidden}
 .at-grid>*{min-width:0}
 @media (max-width:860px){.at-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){header.site .brand{flex:1 0 100%}nav.main{flex:1 1 0}}
+
+/* Film and sound (23 Dec 2026): lazy YouTube players, native audio, link cards */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin:14px 0}
+.mclip{margin:0;background:var(--paper);box-shadow:4px 4px 0 var(--shadow);border-top:5px solid var(--accent);display:flex;flex-direction:column;min-width:0}
+.mclip figcaption{padding:12px 16px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.mclip .md{font:500 12px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.mclip b{font:700 19px/1.25 var(--head)}
+.mclip .mp{font-size:15px;line-height:1.45;color:var(--muted)}
+.mclip .ms{font:500 12px/1.4 var(--label);letter-spacing:.06em;color:var(--muted);margin-top:auto;padding-top:6px}
+.mclip .ms a{color:inherit}
+.mplay,.mframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;background:var(--band);cursor:pointer;overflow:hidden}
+.mplay img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05);transition:transform .3s}
+.mplay:hover img,.mplay:focus-visible img{transform:scale(1.03)}
+.mplay:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.mbtn{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--band);box-shadow:0 0 0 3px var(--gold)}
+.mbtn:after{content:"";position:absolute;left:26px;top:20px;border-left:19px solid var(--gold);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mclip.snd .mdisc{height:96px;background:var(--band);display:flex;align-items:center;justify-content:center}
+.mdisc i{width:70px;height:70px;border-radius:50%;background:repeating-radial-gradient(circle,var(--gold) 0 1px,var(--band) 1px 4px);box-shadow:0 0 0 2px var(--gold);position:relative}
+.mdisc i:after{content:"";position:absolute;inset:25px;border-radius:50%;background:var(--accent)}
+.mclip audio{width:100%;margin-top:8px;min-height:44px}
+.mclip.lnk .mlink{display:flex;align-items:center;gap:14px;min-height:96px;padding:0 16px;background:var(--band);color:var(--on-band);text-decoration:none;font:500 14px/1.3 var(--label);letter-spacing:.08em}
+.mclip.lnk .mlink .mbtn{position:relative;left:auto;top:auto;flex:0 0 52px;width:52px;height:52px;margin:0}
+.mclip.lnk .mlink .mbtn:after{left:21px;top:15px;border-left-width:16px;border-top-width:11px;border-bottom-width:11px}
+.mclip.lnk .mlink:hover span:last-child{text-decoration:underline}
+.mclip.big{max-width:860px}
+.mclip.big b{font-size:24px}
+.mmore{margin:4px 0 0}
+#evmedia .mgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.fgroup h2 a{color:inherit}
+.fgroup h2 span{font:500 14px/1 var(--label);letter-spacing:.12em;color:var(--muted);margin-left:8px}
+@media (max-width:640px){.nlong{display:none}}
