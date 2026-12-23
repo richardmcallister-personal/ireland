@@ -2,6 +2,16 @@
 
 Read `CLAUDE.md` first. This file says where things stand.
 
+## 23 Dec 2026: all-eras map
+
+- New page `atlas/` ("Map" in the top bar): 871 points from every era (mapped places plus 1912–1923 events), built into
+  `data/atlas.json` by `tools/build_index.py`. Year slider under the map with Play, era jump buttons and an All dates box;
+  `?y=1798` opens at a year. Places dated only to a period or century show for the whole of it; the window around the
+  chosen year is wide in prehistory (600 years) and narrows to 3 years after 1900.
+- Phones: header puts the site name on its own row with Eras, Turning points, Map, search and theme below; on the map
+  page the timeline sits between the map and the list.
+- Checked at 1280, 390, 466, 669, 951, light and dark, every page: no errors, no overflow.
+
 ## State
 
 v1 pushed to `main` on 29 Nov 2026. Repo and Cloudflare Worker are both named `ireland`; no custom domain yet.

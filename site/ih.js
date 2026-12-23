@@ -1,6 +1,6 @@
 /* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
 var IH = (function () {
-  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points']];
+  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points'], ['atlas/', 'Map']];
   var ALL = [['prehistory', 'To AD 400', 'Prehistory'], ['early-christian', '400–795', 'Early Christian Ireland'], ['viking-age', '795–1169', 'The Viking age'], ['normans', '1169–1534', 'Normans and Gaelic lordships'], ['conquest', '1534–1691', 'Conquest and plantation'], ['ascendancy', '1691–1845', 'Ascendancy and Union'], ['famine', '1845–1912', 'Famine to Home Rule'], ['1912-1923', '1912–1923', 'The revolutionary decade'], ['two-states', '1923–1968', 'Two states'], ['troubles', '1968–today', 'Troubles and peace']];
   var ERAS = {
     '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },

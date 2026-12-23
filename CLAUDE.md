@@ -34,6 +34,9 @@ site/data/prehistory/ sites.json (built) · periods.json, milestones.json, sourc
 site/<page>/index.html  timeline, event (?id=), people, person (?id=), map, sources (all still 1912–1923 only), about
 site/img/ site/fonts/ era images (Wikimedia Commons, credited in eras.json) · self-hosted fonts (@fontsource, OFL)
 site/turning-points/  every era's key dates in one timeline (data/turning.json)
+site/atlas/           all-eras map (header "Map"): every mapped place and 1912–1923 event from data/atlas.json (built by
+                      build_index.py), a year slider under the map (Play, era jumps, All dates, ?y=YEAR); points dated to a
+                      period or century show for all of it; the window widens with distance from today
 site/p/<Q>/ site/pl/<Q>/  static person and place pages joining every era (built, about 7900; do not edit by hand)
 site/404.html sitemap.xml robots.txt  404 page (wrangler not_found_handling) and search-engine files (sitemap built)
 tools/build_index.py  run after any era build: data/otd/MM.json (home On this day), turning.json, search.json, p/, pl/, sitemap
@@ -141,7 +144,7 @@ Limestone ground, ink band, index cards (square, offset shadow), Playfair Displa
 labels, Source Serif 4 body; all three self-hosted. Tokens in `ih.css` `:root` (`--bg --paper --ink --muted --rule
 --shadow --accent --accent-ink --tint --band --on-band --mark --gold`), dark variants below. `--accent` is the era
 colour: `IH.shell(cur)` sets `data-era` on `<html>` for era pages and `ih.css` has one colour block per open era
-(light `c`, dark `cd` from eras.json). Top bar has Eras, Turning points and Search (IH.shell; panel loads data/search.json on first use, '/' opens it); About, method, credits and all ten eras live in the footer (IH.shell, ALL list in ih.js).
+(light `c`, dark `cd` from eras.json). Top bar has Eras, Turning points, Map and Search (IH.shell; panel loads data/search.json on first use, '/' opens it); About, method, credits and all ten eras live in the footer (IH.shell, ALL list in ih.js).
 Era pages (2 Dec 2026, from Richard's redesign brief): `.eraopen` puts title, lede and "Explore the era" beside the captioned
 hero image (caption from eras.json); `#feature` is filled from data/features.json, one hand-written "Start here" story per
 era, worded only from that era's sourced key dates and linked to its place page and article; IH.shell adds `.erastrip`

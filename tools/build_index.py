@@ -159,6 +159,36 @@ idx = {
 }
 json.dump(idx, open(D('search.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
+
+# ---------- atlas: every mapped place and 1912–1923 event, with a date range for the time slider ----------
+def date_range(e, s):
+    if s.get('y') is not None: return int(s['y']), int(s['y']), 1
+    pv = s.get('p') or ''
+    m = re.match(r'^(\d+)(?:st|nd|rd|th) century$', pv)
+    if m: c = int(m.group(1)); return (c - 1) * 100, (c - 1) * 100 + 99, 0
+    m = re.match(r'^(\d{4})–(\d{4})$', pv)
+    if m: return int(m.group(1)), int(m.group(2)), 0
+    PRE = {'Mesolithic': (-8000, -4000), 'Neolithic': (-4000, -2500), 'Bronze Age': (-2500, -500), 'Iron Age': (-500, 400)}
+    if pv in PRE: return PRE[pv][0], PRE[pv][1], 0
+    yrs = EB[e]['yrs']
+    if e == 'prehistory': return -8000, 400, 0
+    a, b = yrs.split('–'); return int(a), (2026 if b == 'today' else int(b)), 0
+
+atlas = []
+for e in ORDER:
+    ei = EI[e]
+    if e == '1912-1923':
+        for ev in data[e]['events']:
+            if ev.get('lat') is None: continue
+            y = int(ev['d'][:4])
+            atlas.append([round(ev['lat'], 4), round(ev['lon'], 4), y, y, ev['t'][:140], ei, 'event/?id=' + ev['id'], 'event · ' + nice_date(ev['d']) if len(ev['d']) == 10 else 'event', 1])
+        continue
+    for s in data[e]['sites']:
+        if s.get('lat') is None: continue
+        a, b, ex = date_range(e, s)
+        atlas.append([round(s['lat'], 4), round(s['lon'], 4), a, b, s['n'], ei, 'pl/' + s['id'] + '/', (s.get('ty') or '') + ((' · ' + s['p']) if s.get('p') else ''), ex])
+json.dump({'eras': [[e['id'], e['t'], e['yrs'], e['c'], e['cd']] for e in ERAS], 'pts': atlas}, open(D('atlas.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 # ---------- static pages ----------
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta name="color-scheme" content="light dark"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">'
@@ -245,7 +275,7 @@ for s in places.values():
     urls.append(canon)
 
 # ---------- sitemap and robots ----------
-fixed = ['', 'about/', 'turning-points/', 'timeline/', 'people/', 'map/', 'sources/']
+fixed = ['', 'about/', 'turning-points/', 'atlas/', 'timeline/', 'people/', 'map/', 'sources/']
 for e in ORDER:
     if e == '1912-1923': fixed.append('1912-1923/'); continue
     fixed.append(e + '/')
@@ -257,4 +287,4 @@ with open(os.path.join(S, 'sitemap.xml'), 'w') as f:
     for u in allu: f.write('<url><loc>%s</loc></url>\n' % esc(u))
     f.write('</urlset>\n')
 open(os.path.join(S, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n')
-print('otd months 12 · key dates', len(turning), '· people', len(people), '· places', len(places), '· sitemap urls', len(allu))
+print('atlas points', len(atlas), '· otd months 12 · key dates', len(turning), '· people', len(people), '· places', len(places), '· sitemap urls', len(allu))
