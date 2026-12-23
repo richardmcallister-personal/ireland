@@ -540,3 +540,11 @@ body.snoscroll{overflow:hidden}
 .fgroup h2 a{color:inherit}
 .fgroup h2 span{font:500 14px/1 var(--label);letter-spacing:.12em;color:var(--muted);margin-left:8px}
 @media (max-width:640px){.nlong{display:none}}
+.mclip.lnk .mlink{position:relative;overflow:hidden}
+.mclip.hasph .mlink{aspect-ratio:16/9;min-height:0;align-items:flex-end;padding:14px 16px}
+.mclip .mph{position:absolute;inset:0}
+.mclip .mph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.35)}
+.mclip.hasph .mph:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--band) 0,transparent 70%)}
+.mclip.hasph .mbtn,.mclip.hasph .mgo{position:relative;z-index:1}
+.mclip.hasph .mlink .mbtn{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;flex:none}
+.mclip.hasph .mlink .mbtn:after{left:26px;top:20px;border-left-width:19px;border-top-width:12px;border-bottom-width:12px}

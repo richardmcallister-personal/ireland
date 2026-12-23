@@ -1,6 +1,6 @@
 /* Shared shell and helpers. Pages call IH.shell('timeline') then IH.load(). */
 var IH = (function () {
-  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points'], ['atlas/', 'Map'], ['film/', 'Film<span class="nlong"> and sound</span>']];
+  var NAV = [['', 'Eras'], ['turning-points/', 'Turning points'], ['atlas/', 'Map'], ['film/', 'Film<span class="nlong">&nbsp;and sound</span>']];
   var ALL = [['prehistory', 'To AD 400', 'Prehistory'], ['early-christian', '400–795', 'Early Christian Ireland'], ['viking-age', '795–1169', 'The Viking age'], ['normans', '1169–1534', 'Normans and Gaelic lordships'], ['conquest', '1534–1691', 'Conquest and plantation'], ['ascendancy', '1691–1845', 'Ascendancy and Union'], ['famine', '1845–1912', 'Famine to Home Rule'], ['1912-1923', '1912–1923', 'The revolutionary decade'], ['two-states', '1923–1968', 'Two states'], ['troubles', '1968–today', 'Troubles and peace']];
   var ERAS = {
     '1912-1923': { id: '1912-1923', yrs: '1912–1923', t: 'The revolutionary decade', nav: [['1912-1923/', 'Overview', 'era'], ['timeline/', 'Timeline', 'timeline'], ['people/', 'People', 'people'], ['map/', 'Map', 'map'], ['sources/', 'Sources', 'sources']] },
@@ -251,13 +251,32 @@ var IH = (function () {
     card: function (m, big) {
       var cap = '<figcaption><span class="md">' + esc(m.d) + '</span><b>' + esc(m.t) + '</b>' + (m.p ? '<span class="mp">' + esc(m.p) + '</span>' : '');
       if (m.k === 'yt') return '<figure class="mclip' + (big ? ' big' : '') + '" data-yt="' + esc(m.id) + '"><button type="button" class="mplay" aria-label="Play: ' + esc(m.t) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(m.id) + '/hqdefault.jpg"><span class="mbtn" aria-hidden="true"></span></button>' +
-        cap + '<span class="ms">' + esc(m.by) + ' · <a href="https://www.youtube.com/watch?v=' + esc(m.id) + '">YouTube ↗</a></span></figcaption></figure>';
+        cap + '<span class="ms">' + esc(m.by) + ' · <a href="https://www.youtube.com/watch?v=' + esc(m.id) + '">YouTube ↗</a>' + (m.also ? ' · <a href="' + esc(m.also) + '">Also at ' + (/ifiarchive/.test(m.also) ? 'IFI Archive Player' : 'RTÉ Archives') + ' ↗</a>' : '') + '</span></figcaption></figure>';
       if (m.k === 'ia') return '<figure class="mclip snd' + (big ? ' big' : '') + '"><div class="mdisc" aria-hidden="true"><i></i></div>' + cap +
         '<audio controls preload="none" src="https://archive.org/download/' + esc(m.id) + '/' + esc(m.file) + '"></audio><span class="ms">' + esc(m.by) + ' · <a href="https://archive.org/details/' + esc(m.id) + '">Source ↗</a></span></figcaption></figure>';
-      return '<figure class="mclip lnk' + (m.f === 'sound' ? ' snd' : '') + '"><a class="mlink" href="' + esc(m.u) + '"><span class="mbtn" aria-hidden="true"></span><span>' + (m.f === 'sound' ? 'Listen' : 'Watch') + ' at ' + esc(m.by) + ' ↗</span></a>' + cap + '<span class="ms">' + esc(m.by) + ' (opens their site)</span></figcaption></figure>';
+      return '<figure class="mclip lnk' + (m.f === 'sound' ? ' snd' : '') + (m.w ? ' hasph' : '') + '"' + (m.w ? ' data-w="' + esc(m.w.join('|')) + '"' : '') + '><a class="mlink" href="' + esc(m.u) + '"><span class="mph" aria-hidden="true"></span><span class="mbtn" aria-hidden="true"></span><span class="mgo">' + (m.f === 'sound' ? 'Listen' : 'Watch') + ' at ' + esc(m.by) + ' ↗</span></a>' + cap + '<span class="ms">' + esc(m.by) + ' (opens their site)<span class="mpc"></span></span></figcaption></figure>';
+    },
+    photos: function (root) {
+      root.querySelectorAll('.mclip.hasph:not(.phd)').forEach(function (f) {
+        f.classList.add('phd');
+        var ws = f.getAttribute('data-w').split('|');
+        (function next(i) {
+          if (i >= ws.length) return;
+          var w = ws[i]; MED.cache = MED.cache || {};
+          var p = MED.cache[w] || (MED.cache[w] = fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(w.replace(/ /g, '_'))).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+          p.then(function (d) {
+            if (!d || !d.thumbnail || /\/wikipedia\/en\//.test(d.thumbnail.source)) return next(i + 1); /* en-only files are usually non-free */
+            var src = d.thumbnail.source.replace(/\/\d+px-/, '/640px-');
+            f.querySelector('.mph').innerHTML = '<img loading="lazy" alt="" src="' + esc(src) + '" onerror="this.remove()">';
+            f.querySelector('.mpc').innerHTML = '<br>Photo, not from the clip: <a href="' + esc(d.content_urls.desktop.page) + '">Wikipedia, ' + esc(d.title) + '</a> (licence on the file page)';
+          });
+        })(0);
+      });
     },
     bind: function (root) {
-      if (root.__mb) return; root.__mb = 1;
+      MED.photos(root);
+      if (root.__mb) { return; } root.__mb = 1;
+      new MutationObserver(function () { MED.photos(root); }).observe(root, { childList: true, subtree: true });
       root.addEventListener('click', function (ev) {
         var b = ev.target.closest('.mplay'); if (!b) return;
         var f = b.closest('.mclip'), id = f.getAttribute('data-yt');

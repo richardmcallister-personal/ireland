@@ -9,6 +9,9 @@ Read `CLAUDE.md` first. This file says where things stand.
   played natively from the Internet Archive (Library of Congress National Jukebox: McCormack, Moore's Irish Melodies, Patsy Touhey,
   Morrison), and 26 link cards to RTÉ Archives and the IFI Archive Player (RTÉ requires a licence for any reuse), including the 2RN
   opening, de Valera 1943 and his 1945 reply to Churchill.
+- Same day, later: 11 RTÉ/IFI links replaced by the same event from AP Archive or British Pathé, with the RTÉ/IFI page kept as
+  "Also at"; one new clip (2015 marriage referendum, AP). The 15 remaining RTÉ links show a labelled Wikipedia photo of the subject.
+  A request to RTÉ Archives (archivesales@rte.ie) for thumbnails or embedding was drafted for Richard to send.
 - New page film/ ("Film and sound" in the top bar), a Film and sound section on six era homes (replacing On film), and the clip at
   the top of 26 matching 1912–1923 event pages.
 - Not done: Wikimedia Commons film and sound (rate-limited; tools/media_fetch.py ready); no media yet for Prehistory, Viking age,

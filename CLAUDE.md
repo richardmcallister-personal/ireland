@@ -147,7 +147,10 @@ wrangler.jsonc        assets-only config
   AP Archive, Reuters, British Movietone, Government of Ireland; check `youtube.com/oembed` returns 200 and the author is the
   archive), played through youtube-nocookie only after a click; public-domain or CC recordings on the Internet Archive (Library
   of Congress National Jukebox, PD mark; CC BY-SA uploads credited) as native audio. RTÉ Archives and the IFI Archive Player
-  require a licence for reuse: links only. Never re-host a file; never use a re-upload by someone other than the archive.
+  require a licence for reuse (stills included): links only. Never re-host a file; never use a re-upload by someone other than the archive.
+- Where an archive channel has the same event, clips.tsv column 9 (`also`) holds the RTÉ/IFI page: the clip embeds and the link shows as
+  "Also at …", and the separate link card is dropped. Remaining link cards carry `w` (Wikipedia titles, PHOTO in build_media.py): the
+  visitor's browser fetches that article's lead photo, labelled "Photo, not from the clip", skipping en-only (non-free) files.
 - Captions are ours and neutral; the date shown is the archive's. For eras before film, say when the song or place was recorded or
   filmed. Wikimedia Commons film and sound (tools/media_fetch.py) is not in yet: the crawl was rate-limited on 23 Dec.
 - Era homes: `<section id="media">` filled by IH.media.section(el, era); event pages by IH.media.card; IH.media.bind handles play.
