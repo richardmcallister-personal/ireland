@@ -15,11 +15,10 @@ function ERAKIT(era) {
     return '<a class="pcard" href="' + pHref(p) + '"><span class="ph" aria-hidden="true">' + E(ini) + (p.img ? '<img loading="lazy" width="56" height="56" alt="" src="' + IH.thumb(p.img, 120) + '" onerror="this.remove()">' : '') + '</span>' +
       '<span><b>' + E(p.n) + '</b><span>' + E(p.life || '') + (p.desc ? (p.life ? ' · ' : '') + E(p.desc) : '') + '</span></span></a>';
   }
-  function wCard(p) { return IH.wCard(p, pHref(p)); }
   function mRow(m, byW) {
     var s = byW[m.w], link = s ? (s.life !== undefined || s.r ? pHref(s) : href(s)) : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(m.w.replace(/ /g, '_'));
     return '<li class="wide"><time>' + E(m.d) + '</time><div><a href="' + link + '">' + E(m.t) + '</a>' + (m.p ? '<span class="tag">' + E(m.p) + '</span>' : '') + '</div></li>';
   }
   function index(list) { var o = {}; list.forEach(function (s) { o[s.w] = s; }); return o; }
-  return { card: card, pCard: pCard, wCard: wCard, mRow: mRow, href: href, pHref: pHref, where: where, cap: cap, index: index, NI: NI, root: R };
+  return { card: card, pCard: pCard, mRow: mRow, href: href, pHref: pHref, where: where, cap: cap, index: index, NI: NI, root: R };
 }

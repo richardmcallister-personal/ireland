@@ -3,8 +3,8 @@
  "short_name": "Irish History",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#fdf2cc",
- "theme_color": "#fdf2cc",
+ "background_color": "#e6e9e3",
+ "theme_color": "#14201c",
  "icons": [
   {
    "src": "/icon-192.png",

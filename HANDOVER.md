@@ -2,15 +2,12 @@
 
 Read `CLAUDE.md` first. This file says where things stand.
 
-## 27 Dec 2026: picture-led look; the old one kept at old.irishhistory.app
+## 27 Dec 2026: picture-led look tried live, then taken back
 
-- Richard called the outside review's design plain, was shown a picture-led mockup, and asked for it live with the old site saved.
-- Whole site rebuilt on it: home, ten era homes, timelines, people, places, maps, film, turning points, person, place and event pages.
-  41 Library of Congress picture files in site/img/pics/, the rest from Commons; all listed on the About page. How it works: CLAUDE.md, "Design".
-- old.irishhistory.app is a frozen copy, hidden from search. Later data corrections do not reach it, except on the shared p/ and pl/ pages.
-- Checked: 156 pages at five widths, light and dark, English and Irish: no errors or overflow. Text contrast at least 4.5:1.
-- Fixed on the way: the 1912–1923 "Read more" link led to a missing page.
-- The new captions in Irish are Claude's and not yet reviewed (end of ui.tsv).
+- A picture-led redesign of the whole site was live for part of the day. Richard asked for the previous look back as the live site, so this is it.
+- The redesign is complete and tested in the history of main, last commit 20798775 (docs included). Don't bring it back unless Richard asks.
+- old.irishhistory.app (site/_old/, worker.js) still serves the same look; it is a frozen copy made that morning.
+- Kept from it: the 1912–1923 "Read more" link, which led to a missing page.
 
 ## 27 Dec 2026: Irish version
 
