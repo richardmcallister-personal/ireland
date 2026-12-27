@@ -37,7 +37,11 @@ site/turning-points/  every era's key dates in one timeline (data/turning.json)
 site/atlas/           all-eras map (header "Map"): every mapped place and 1912–1923 event from data/atlas.json (built by
                       build_index.py), a year slider under the map (Play, era jumps, All dates, ?y=YEAR); points dated to a
                       period or century show for all of it; the window widens with distance from today
+                      Opens at 1014 (`go()`), not on every point. Its base is our own plain map, no borders, roads or modern
+                      names: land.json and relief.webp from tools/basemap.py (run by hand), coloured by `.bm-*` in ih.css.
+                      The era maps still use OpenStreetMap tiles. Popups on every map: IH.pop.
 site/film/            Film and sound (header): every clip in data/media.json by era, era and film/sound filters (?e= ?k=)
+                      With all eras showing, each era lists six clips (three on phones) and "Show all"; one era lists all
 site/p/<Q>/ site/pl/<Q>/  static person and place pages joining every era (built, about 7900; do not edit by hand)
 site/404.html sitemap.xml robots.txt  404 page (wrangler not_found_handling) and search-engine files (sitemap built)
 tools/build_media.py  data/media.json from tools/data/media/clips.tsv (YouTube), audio.tsv (sound) and the era films.json links

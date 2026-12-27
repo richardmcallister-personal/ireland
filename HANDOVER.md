@@ -176,3 +176,13 @@ Round tower (option 3 of six on the design canvas). Files in site/ root, linked 
 - Famine era home: census population chart 1821–1911 (data/famine/population.json, figures as given in Wikipedia's
   "Irish population analysis", which cites Ó Gráda 1979). Province figures were not used: no single citable table was found.
 - Not done, by choice: timeline drag filter, proportional spacing on Turning points, inline quotes beyond public-domain texts.
+
+## 27 Dec 2026: second design review (Grok), the points we agreed with
+
+- Map list on /atlas/ had an empty box on every row: it now shows the place's photo, or its initial (the year for events) where there is none.
+- Popups on every map: photo, kind and date, one line from Wikidata (IH.pop).
+- /atlas/ has its own plain base map without modern borders, roads or names (tools/basemap.py) and opens in 1014. The coastline is
+  today's, Dublin port included.
+- Film and sound: six clips an era (three on phones) with "Show all". On a phone the page went from about 45 screens to about 10.
+- Already done before the review: muted tiles, era-coloured markers, portraits in People. Not found: "No photograph" text.
+- Next, if Richard agrees: more mapped places in Famine to Home Rule (21) and Two states (8). Irish toggle waits on its scope.

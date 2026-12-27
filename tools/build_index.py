@@ -174,6 +174,11 @@ def date_range(e, s):
     if e == 'prehistory': return -8000, 400, 0
     a, b = yrs.split('–'); return int(a), (2026 if b == 'today' else int(b)), 0
 
+def short(t, n=130):
+    t = (t or '').strip()
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+# lat, lon, from, to, name, era, link, kind, exact date?, photo (Commons file), one line
 atlas = []
 for e in ORDER:
     ei = EI[e]
@@ -181,12 +186,12 @@ for e in ORDER:
         for ev in data[e]['events']:
             if ev.get('lat') is None: continue
             y = int(ev['d'][:4])
-            atlas.append([round(ev['lat'], 4), round(ev['lon'], 4), y, y, ev['t'][:140], ei, 'event/?id=' + ev['id'], 'event · ' + nice_date(ev['d']) if len(ev['d']) == 10 else 'event', 1])
+            atlas.append([round(ev['lat'], 4), round(ev['lon'], 4), y, y, ev['t'][:140], ei, 'event/?id=' + ev['id'], 'event · ' + nice_date(ev['d']) if len(ev['d']) == 10 else 'event', 1, '', ''])
         continue
     for s in data[e]['sites']:
         if s.get('lat') is None: continue
         a, b, ex = date_range(e, s)
-        atlas.append([round(s['lat'], 4), round(s['lon'], 4), a, b, s['n'], ei, 'pl/' + s['id'] + '/', (s.get('ty') or '') + ((' · ' + s['p']) if s.get('p') else ''), ex])
+        atlas.append([round(s['lat'], 4), round(s['lon'], 4), a, b, s['n'], ei, 'pl/' + s['id'] + '/', (s.get('ty') or '') + ((' · ' + s['p']) if s.get('p') else ''), ex, s.get('img') or '', short(s.get('desc'))])
 json.dump({'eras': [[e['id'], e['t'], e['yrs'], e['c'], e['cd']] for e in ERAS], 'pts': atlas}, open(D('atlas.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # ---------- static pages ----------

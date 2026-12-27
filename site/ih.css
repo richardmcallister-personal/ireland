@@ -424,7 +424,7 @@ body.snoscroll{overflow:hidden}
 .mlist li{display:flex;align-items:stretch;border-bottom:1px solid var(--rule)}
 .mlist li.on{background:var(--tint);box-shadow:inset 5px 0 0 var(--accent)}
 .mlist button{flex:1;display:flex;gap:10px;align-items:center;min-height:56px;padding:8px 10px;background:none;border:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
-.mlist img,.mlist .mph{flex:0 0 48px;width:48px;height:48px;object-fit:cover;background:var(--tint);border-bottom:3px solid var(--accent)}
+.mlist .mph{flex:0 0 48px;width:48px;height:48px;object-fit:cover;background:var(--tint);border-bottom:3px solid var(--accent)}
 .mlist b{display:block;font-weight:600;font-size:15px;line-height:1.25}.mlist small{color:var(--muted);font-size:13px}
 .mlist a{display:flex;align-items:center;padding:0 12px;font:500 12px var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 @media (max-width:860px){.mapx{grid-template-columns:1fr}.mapx #map{height:56vh}.mlist{height:auto;max-height:60vh;min-height:0}}
@@ -548,3 +548,23 @@ body.snoscroll{overflow:hidden}
 .mclip.hasph .mbtn,.mclip.hasph .mgo{position:relative;z-index:1}
 .mclip.hasph .mlink .mbtn{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;flex:none}
 .mclip.hasph .mlink .mbtn:after{left:26px;top:20px;border-left-width:19px;border-top-width:12px;border-bottom-width:12px}
+
+/* Map list pictures and popups; the all-eras map's own plain base (tools/basemap.py) */
+.mlist .mph{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;font:900 22px/1 var(--head);color:var(--accent)}
+.mlist .mph i{font:500 13px/1 var(--label);letter-spacing:.06em}
+.mlist .mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.leaflet-container .leaflet-popup-content-wrapper,.leaflet-container .leaflet-popup-tip{background:var(--paper);color:var(--ink);border-radius:0}
+.mpop{font:15px/1.4 var(--body)}
+.mpop img{display:block;width:100%;height:130px;object-fit:cover;background:var(--tint);margin:0 0 10px}
+.mpop b{display:block;font:700 18px/1.25 var(--head)}.leaflet-container .mpop a{color:var(--ink)}
+.mpop small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.leaflet-container .mpop p{margin:8px 0 0}
+.atlas{--sea:color-mix(in srgb,var(--ink) 16%,var(--bg));--land:var(--paper);--far:var(--tint)}
+:root[data-theme="dark"] .atlas{--sea:var(--bg);--land:color-mix(in srgb,var(--ink) 24%,var(--paper));--far:color-mix(in srgb,var(--ink) 10%,var(--paper))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .atlas{--sea:var(--bg);--land:color-mix(in srgb,var(--ink) 24%,var(--paper));--far:color-mix(in srgb,var(--ink) 10%,var(--paper))}}
+.atlas #map{background:var(--sea)}
+.bm-land,.bm-far{fill:var(--land);fill-opacity:1;stroke:var(--muted);stroke-opacity:.7}
+.bm-far{fill:var(--far);stroke-opacity:.35}
+.bm-lake{fill:var(--sea);fill-opacity:1;stroke:var(--muted);stroke-opacity:.5}
+.bm-river{fill:none;stroke:var(--muted);stroke-opacity:.45}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

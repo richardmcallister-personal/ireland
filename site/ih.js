@@ -310,5 +310,9 @@ var IH = (function () {
       }).catch(function () { el.hidden = true; });
     }
   };
-  return { media: MED, shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
+  /* Map popup: photo (credited on the page it opens), linked name, kind and date, one line. o: {img, href, n, meta, desc} */
+  function pop(o) {
+    return '<div class="mpop">' + (o.img ? '<img alt="" src="' + thumb(o.img, 330) + '" onerror="this.remove()">' : '') + '<b><a href="' + o.href + '">' + esc(o.n) + '</a></b><small>' + esc(o.meta) + '</small>' + (o.desc ? '<p>' + esc(o.desc) + '</p>' : '') + '</div>';
+  }
+  return { media: MED, pop: pop, shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();

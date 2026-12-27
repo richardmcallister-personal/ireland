@@ -9,7 +9,7 @@
 <script src="../ih.js"></script><script>
 IH.shell('film');
 Promise.all([IH.json('media'),IH.json('eras')]).then(function(r){
-  var it=r[0].items,eras=r[1].eras,E=IH.esc,era=IH.qs('e')||'',kind=IH.qs('k')||'';
+  var it=r[0].items,eras=r[1].eras,E=IH.esc,era=IH.qs('e')||'',kind=IH.qs('k')||'',open={},few=innerWidth<600?3:6;
   var used=eras.filter(function(e){return it.some(function(m){return m.e===e.id})});
   function cnt(f){return it.filter(f).length}
   function chips(){
@@ -23,14 +23,21 @@ Promise.all([IH.json('media'),IH.json('eras')]).then(function(r){
     var l=it.filter(function(m){return (!era||m.e===era)&&(!kind||m.f===kind)}),h='';
     var by={};eras.forEach(function(e){by[e.id]=e});
     used.forEach(function(e){
-      var g=l.filter(function(m){return m.e===e.id});if(!g.length)return;
-      h+='<section class="fgroup" data-era="'+e.id+'"><h2><a href="../'+e.id+'/">'+E(e.t)+'</a> <span>'+E(e.yrs)+'</span></h2><div class="mgrid">'+g.map(function(m){return IH.media.card(m)}).join('')+'</div></section>';
+      var g=l.filter(function(m){return m.e===e.id});if(!g.length)return;var cut=!era&&!open[e.id]&&g.length>few+1;
+      h+='<section class="fgroup" data-era="'+e.id+'"><h2><a href="../'+e.id+'/">'+E(e.t)+'</a> <span>'+E(e.yrs)+'</span></h2><div class="mgrid">'+g.slice(0,cut?few:g.length).map(function(m){return IH.media.card(m)}).join('')+'</div>'+(cut?'<p class="mmore"><button type="button" class="btn" data-all="'+e.id+'">Show all '+g.length+'<span class="vh"> from '+E(e.t)+'</span></button></p>':'')+'</section>';
     });
     document.getElementById('list').innerHTML=h||'<p>Nothing to show for this choice.</p>';
     var q=[];if(era)q.push('e='+era);if(kind)q.push('k='+kind);history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):''));
   }
   document.getElementById('eras').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){era=b.getAttribute('data-v');draw()}});
   document.getElementById('kinds').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){kind=b.getAttribute('data-v');draw()}});
+  document.getElementById('list').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-all]');if(!b)return;
+    // add the rest in place, so a clip already playing carries on
+    var id=b.getAttribute('data-all'),grid=b.closest('.fgroup').querySelector('.mgrid'),rest=it.filter(function(m){return m.e===id&&(!kind||m.f===kind)}).slice(few);
+    open[id]=1;grid.insertAdjacentHTML('beforeend',rest.map(function(m){return IH.media.card(m)}).join(''));b.parentNode.remove();
+    var next=grid.children[few].querySelector('button,a,audio');if(next)next.focus({preventScroll:true});
+  });
   draw();IH.media.bind(document.getElementById('list'));
 });
 </script></body></html>
