@@ -47,3 +47,5 @@ python3 tools/late_build.py troubles
 python3 tools/dib_era.py troubles && python3 tools/late_build.py troubles
 python3 tools/build_media.py   # film and sound: data/media.json from tools/data/media/*.tsv
 python3 tools/build_index.py   # last: On this day months, turning points, search index, person/place pages, sitemap
+python3 tools/build_i18n.py    # Irish: site/i18n/{ga,names}.json from tools/data/i18n; lists hand-written text with no Irish yet
+# python3 tools/ga_names.py    # by hand after adding people or places: Irish names from Wikidata -> tools/data/i18n/wd_ga.json

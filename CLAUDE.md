@@ -159,6 +159,23 @@ wrangler.jsonc        assets-only config
   filmed. Wikimedia Commons film and sound (tools/media_fetch.py) is not in yet: the crawl was rate-limited on 23 Dec.
 - Era homes: `<section id="media">` filled by IH.media.section(el, era); event pages by IH.media.card; IH.media.bind handles play.
 
+## Irish version (27 Dec 2026)
+
+- Richard's scope: menus, names and everything hand-written is in Irish; the dated entries from English Wikipedia stay in English.
+- `site/lang.js` (first script in every page's head) reads `ih:lang` from the browser (or `?lang=ga|en`), and only in Irish loads
+  `site/i18n.js` with `site/i18n/ga.json` (exact strings and patterns) and `names.json`. Pages stay English in the source; i18n.js
+  swaps text as it is drawn. English visitors download nothing extra. The GA/EN button is in the top bar and the footer (IH.shell).
+- **New or changed English text needs a line in `tools/data/i18n/`**: text.tsv (hand-written data text), ui.tsv (page text and labels),
+  patterns.tsv (regex, for text with numbers or names in it; `{t1}` translates group 1 in lower case, `{T1}` as is, `$1` leaves it).
+  Then run `python3 tools/build_i18n.py`: it lists data text with no Irish. Never edit site/i18n/ by hand.
+- Names come from Wikidata and the Irish Wikipedia (`tools/ga_names.py` -> wd_ga.json); corrections go in names_fix.tsv.
+  `IH.json` puts the Irish name in `n` and keeps the English in `en`; searches must use `IH.has(p, q)` or `IH.fold` so both names work.
+- Short Wikidata descriptions ("Irish politician") are built by tools/ga_desc.py; those it can't build stay English.
+- `data-noi18n` leaves an element alone; `data-ga` gives its Irish where one English word has two meanings. Keep logic off `textContent`.
+- Article summaries come from ga.wikipedia.org where it has the article (names.json `w`), else English.
+- Richard reviews the Irish. Terms to keep: Rialtas Dúchais, Éirí Amach na Cásca, Cogadh na Saoirse, Cogadh Cathartha, an Gorta Mór,
+  Ré na Lochlannach, Deich mbliana na réabhlóide, Dhá stát, Na Trioblóidí agus an tsíocháin.
+
 ## Design
 
 Chosen 29 Nov 2026 from the Design canvas (board E): one shell for every era, imagery-led, one colour per era.
@@ -193,7 +210,7 @@ Re-check (7 Dec 2026) matrix: 420 and 466 x 678, 678 x 466, 669 x 951, 951 x 669
 ## Checks before pushing
 
 `node --check` each page's last script block and `site/ih.js`; load every page at 1280 and 390, light and dark, plus 466, 669 and 951 (the Duo's closed and open widths):
-no page errors, no horizontal overflow.
+no page errors, no horizontal overflow, in English and in Irish.
 
 ## Richard's preferences
 

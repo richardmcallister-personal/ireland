@@ -195,6 +195,7 @@ for t,o in info.items():
     if not (irish or hand or any(c in('Battles involving Ireland','Sieges involving Ireland') for c in cs)): continue
     m=re.search(r'County ([A-Z][a-zé]+)',desc) or re.search(r'County ([A-Z][a-zé]+)',x)
     co=m.group(1) if m else ''
+    if co=='Council': co=''   # "County Council"
     if co=='Derry': co='Londonderry'
     if t=='Derry' or 'Derry' in t: co='Londonderry'
     if ty in G['NOPLACE']: co=''

@@ -2,6 +2,16 @@
 
 Read `CLAUDE.md` first. This file says where things stand.
 
+## 27 Dec 2026: Irish version
+
+- GA/EN button on every page, remembered on the device. Menus, page introductions, era text, key dates, stories, captions and sources
+  are in Irish (about 1630 pieces plus 75 patterns), 1764 names, and 1154 of 3740 short descriptions. Timeline entries from
+  Wikipedia stay in English, as Richard chose. How it works: CLAUDE.md, "Irish version".
+- The Irish was written by Claude and has not been checked by a fluent reader. Richard has the list to review
+  (irish-translations.xlsx); corrections go in tools/data/i18n/*.tsv, then tools/build_i18n.py.
+- Phones: the language button sits beside the site name. Person and place pages no longer overflow at 669 wide.
+- Request to RTÉ Archives sent by Richard on 27 Dec; waiting for a reply.
+
 ## 23 Dec 2026: film and sound
 
 - 118 clips across six eras: 81 newsreel and TV clips embedded from the archives' own YouTube channels (British Pathé 57, AP Archive 16,
@@ -16,7 +26,6 @@ Read `CLAUDE.md` first. This file says where things stand.
   the top of 26 matching 1912–1923 event pages.
 - Not done: Wikimedia Commons film and sound (rate-limited; tools/media_fetch.py ready); no media yet for Prehistory, Viking age,
   Normans or Conquest beyond what could be honestly labelled as filmed or recorded later.
-- Next: Irish-language toggle across the site (asked 23 Dec).
 
 ## 23 Dec 2026: all-eras map
 

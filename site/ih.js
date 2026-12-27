@@ -18,6 +18,26 @@ var IH = (function () {
   var KINDS = { politics: 'Politics', military: 'Conflict', labour: 'Labour', war: 'World War', society: 'Society', organisation: 'Organisations', election: 'Elections' };
   var root = document.currentScript.src.replace(/ih\.js.*$/, '');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Irish: lang.js sets IH_LANG in <head>; the switch is the name of the other language, on the header and in the footer.
+  var GA = window.IH_LANG === 'ga';
+  function langBtn(c) { return '<button type="button" class="' + c + '" data-lang="' + (GA ? 'en' : 'ga') + '" lang="' + (GA ? 'en' : 'ga') + '" data-noi18n aria-label="' + (GA ? 'Switch to English' : 'Athraigh go Gaeilge (Irish)') + '">' + (c ? (GA ? 'EN' : 'GA') : (GA ? 'English' : 'Gaeilge')) + '</button>'; }
+  function setLang(l) {
+    try { localStorage.setItem('ih:lang', l); } catch (e) { }
+    var u = new URL(location.href); u.searchParams.delete('lang'); if (u.href === location.href) location.reload(); else location.replace(u.href);
+  }
+  // Irish names go into the data itself, so lists, initials and searches use them; en keeps the English name so a search finds either.
+  function irish(d, N) {
+    var ga = function (id, n) { return N.q[id] || (Object.prototype.hasOwnProperty.call(N.n, n) ? N.n[n] : null); };
+    (function go(o) {
+      if (!o || typeof o !== 'object') return;
+      if (typeof o.n === 'string' && !o.u) { var g = ga(o.id || (/Q\d+/.exec(o.href || '') || [])[0], o.n); if (g) { o.en = o.n; o.n = g; } }
+      (Array.isArray(o) ? o : Object.keys(o).map(function (k) { return o[k]; })).forEach(go);
+    })(d);
+    if (d.p && d.l && d.k) { d.p.concat(d.l).forEach(function (x) { var g = ga(x[1], x[0]); if (g) { x.en = x[0]; x[0] = g; } }); d.k.forEach(function (x) { var g = window.IH_TR ? IH_TR(x[1]) : x[1]; if (g !== x[1]) { x.en = x[1]; x[1] = g; } }); }
+    if (d.pts) d.pts.forEach(function (x) { var g = ga((/Q\d+/.exec(x[6]) || [])[0], x[4]); if (g) { x.en = x[4]; x[4] = g; } });
+    return d;
+  }
+  function has(o, q) { return fold(o.n + ' ' + (o.en || '')).indexOf(fold(q)) >= 0; }
   function shell(cur) {
     try { var t = localStorage.getItem('ih:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
     var ERA = null; Object.keys(ERAS).forEach(function (k) { if (ERAS[k].nav.some(function (n) { return n[2] === cur; })) ERA = ERAS[k]; });
@@ -25,7 +45,7 @@ var IH = (function () {
     if (inEra) document.documentElement.setAttribute('data-era', ERA.id);
     var h = document.createElement('header'); h.className = 'site';
     h.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="in"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a><nav class="main" aria-label="Site">' +
-      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav><button type="button" class="sbtn" id="ihSearch" aria-haspopup="dialog" aria-label="Search people, places and dates"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button><button type="button" class="tbtn" id="ihTheme2" aria-label="Switch light or dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>' +
+      NAV.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[0].replace('/', '') === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav><button type="button" class="sbtn" id="ihSearch" aria-haspopup="dialog" aria-label="Search people, places and dates"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button>' + langBtn('lbtn') + '<button type="button" class="tbtn" id="ihTheme2" aria-label="Switch light or dark"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></div>' +
       (inEra ? '<div class="erabar"><nav class="in" aria-label="' + ERA.yrs + '"><span>' + ERA.yrs + ' · ' + ERA.t + '</span>' +
         ERA.nav.map(function (n) { return '<a href="' + root + n[0] + '"' + (n[2] === cur ? ' aria-current="page" style="text-decoration:underline;text-underline-offset:5px"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav></div>' : '');
     document.body.insertBefore(h, document.body.firstChild);
@@ -35,7 +55,7 @@ var IH = (function () {
     var f = document.createElement('footer'); f.className = 'site';
     f.innerHTML = '<div class="in"><div class="fb"><a class="brand" href="' + root + '"><b>IRELAND</b><i>a history, indexed</i></a>' +
       '<p>Every event, person and place in Irish history, each linked to its sources. Dates and descriptions from Wikidata and Wikipedia (CC BY-SA 4.0).</p>' +
-      '<button type="button" id="ihTheme">Light / dark</button></div>' +
+      '<button type="button" id="ihTheme">Light / dark</button> ' + langBtn('') + '</div>' +
       '<nav aria-label="Eras"><h2>Eras</h2><ul>' + ALL.map(function (e) {
         return ERAS[e[0]] ? '<li><a href="' + root + e[0] + '/"><span>' + e[1] + '</span>' + e[2] + '</a></li>' : '<li class="soon"><span>' + e[1] + '</span>' + e[2] + ' <em>coming</em></li>';
       }).join('') + '</ul></nav>' +
@@ -72,11 +92,12 @@ var IH = (function () {
       var d = document.documentElement, now = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
       var nx = now === 'dark' ? 'light' : 'dark'; d.setAttribute('data-theme', nx); try { localStorage.setItem('ih:theme', nx); } catch (e) { }
     };
+    [].forEach.call(document.querySelectorAll('button[data-lang]'), function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
     document.getElementById('ihTheme2').onclick = function () { document.getElementById('ihTheme').click(); };
   }
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   var cache = {};
-  function json(name) { return cache[name] || (cache[name] = fetch(root + 'data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json(); })); }
+  function json(name) { return cache[name] || (cache[name] = fetch(root + 'data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json(); }).then(function (d) { return GA ? IH_GA.then(function (g) { return irish(d, g[1]); }, function () { return d; }) : d; })); }
   function fmtDate(d) {
     if (!d) return '';
     var p = d.split('-');
@@ -128,7 +149,8 @@ var IH = (function () {
   }
   // Site search: people, places and key dates from every era (data/search.json, built by tools/build_index.py, loaded on first use)
   var SIX = null, sdlg = null;
-  function fold(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  // Irish: a séimhiú doesn't count, so "Cluain Tarbh" finds "Cath Chluain Tarbh"
+  function fold(s) { s = (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return window.IH_LANG === 'ga' ? s.replace(/(^|[^a-z])([bcdfgmpst])h/g, '$1$2') : s; }
   function openSearch() {
     if (!sdlg) {
       sdlg = document.createElement('div'); sdlg.className = 'sdlg'; sdlg.setAttribute('role', 'dialog'); sdlg.setAttribute('aria-modal', 'true'); sdlg.setAttribute('aria-label', 'Search');
@@ -141,7 +163,7 @@ var IH = (function () {
       q.addEventListener('input', function () { runSearch(q.value); });
     }
     sdlg.hidden = false; document.body.classList.add('snoscroll'); var q = sdlg.querySelector('#sq'); q.focus(); q.select();
-    if (!SIX) json('search').then(function (d) { SIX = d; d.p.forEach(function (x) { x.f = fold(x[0]); }); d.l.forEach(function (x) { x.f = fold(x[0]); }); d.k.forEach(function (x) { x.f = fold(x[1]); }); runSearch(q.value); });
+    if (!SIX) json('search').then(function (d) { SIX = d; d.p.forEach(function (x) { x.f = fold(x[0] + (x.en ? ' ' + x.en : '')); }); d.l.forEach(function (x) { x.f = fold(x[0] + (x.en ? ' ' + x.en : '')); }); d.k.forEach(function (x) { x.f = fold(x[1] + (x.en ? ' ' + x.en : '')); }); runSearch(q.value); });
   }
   function runSearch(v) {
     var out = document.getElementById('sres'); if (!SIX) { out.innerHTML = '<p class="shint">Loading the index…</p>'; return; }
@@ -236,13 +258,18 @@ var IH = (function () {
   /* Wikipedia lead paragraph, fetched in the visitor's browser and credited. */
   function wikiLead(title, el, noimg) {
     if (!title) return;
-    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.extract) return;
-        var img = !noimg && d.thumbnail && d.originalimage ? '<img class="hero-img" alt="" src="' + esc(d.thumbnail.source.replace(/\/\d+px-/, '/500px-')) + '" style="max-width:330px;float:right;margin:0 0 10px 16px">' : '';
-        el.innerHTML = img + '<p>' + esc(d.extract) + '</p><p class="credit">Text ' + (img ? 'and image ' : '') + 'from <a href="' + esc(d.content_urls.desktop.page) + '">Wikipedia: ' + esc(d.title) + '</a>, CC BY-SA 4.0' + (img ? ' (image licence on its file page)' : '') + '.</p>';
-      }).catch(function () { });
+    var get = function (l, t) { return fetch('https://' + l + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_'))).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d && d.extract ? d : null; }); };
+    var put = function (d, l) {
+      if (!d) return;
+      var img = !noimg && d.thumbnail && d.originalimage ? '<img class="hero-img" alt="" src="' + esc(d.thumbnail.source.replace(/\/\d+px-/, '/500px-')) + '" style="max-width:330px;float:right;margin:0 0 10px 16px">' : '';
+      var a = '<a href="' + esc(d.content_urls.desktop.page) + '">';
+      el.innerHTML = '<div data-noi18n>' + img + '<p lang="' + l + '">' + esc(d.extract) + '</p><p class="credit">' + (GA ?
+        'Téacs ' + (img ? 'agus íomhá ' : '') + 'ó ' + a + (l === 'ga' ? 'Vicipéid' : 'Wikipedia') + ': ' + esc(d.title) + '</a>' + (l === 'ga' ? '' : ' (Béarla)') + ', CC BY-SA 4.0' + (img ? ' (ceadúnas na híomhá ar leathanach an chomhaid)' : '') + '.' :
+        'Text ' + (img ? 'and image ' : '') + 'from ' + a + 'Wikipedia: ' + esc(d.title) + '</a>, CC BY-SA 4.0' + (img ? ' (image licence on its file page)' : '') + '.') + '</p></div>';
+    };
+    var en = function () { return get('en', title).then(function (d) { put(d, 'en'); }); };
+    // In Irish: the Irish Wikipedia's article where there is one, else the English one.
+    (GA ? IH_GA.then(function (g) { var t = g[1].w[title]; return t ? get('ga', t).catch(function () { }).then(function (d) { return d ? put(d, 'ga') : en(); }) : en(); }, en) : en()).catch(function () { });
   }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
 
@@ -314,5 +341,5 @@ var IH = (function () {
   function pop(o) {
     return '<div class="mpop">' + (o.img ? '<img alt="" src="' + thumb(o.img, 330) + '" onerror="this.remove()">' : '') + '<b><a href="' + o.href + '">' + esc(o.n) + '</a></b><small>' + esc(o.meta) + '</small>' + (o.desc ? '<p>' + esc(o.desc) + '</p>' : '') + '</div>';
   }
-  return { media: MED, pop: pop, shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
+  return { media: MED, pop: pop, shell: shell, json: json, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay, evRow: evRow, ruler: ruler, otd: otd, dayOf: dayOf, pCard: pCard, evHref: evHref, pHref: pHref, wikiLead: wikiLead, has: has, fold: fold, GA: GA, qs: qs, span: span, KINDS: KINDS, MONTHS: MONTHS, cssVar: cssVar, ERAS: ERAS, thumb: thumb, life: life, root: root };
 })();

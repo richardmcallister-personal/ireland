@@ -1,0 +1,76 @@
+english	irish
+^Start here: (.+)$	Tosaigh anseo: {T1}
+^Play: (.+)$	Seinn: {T1}
+^← (.+)$	← {T1}
+^(.+) →$	{T1} →
+^Nothing found for “(.*)”\.$	Níor aimsíodh aon rud do “$1”.
+^Remove filter (.+)$	Bain an scagaire {T1}
+^Nothing on record for (.+)\. The next date with an entry is (.+)\.$	Níl aon rud ar taifead don {T1}. Is é {T2} an chéad dáta eile a bhfuil iontráil aige.
+^All ([\d]+)$	Gach ceann ($1)
+^Film (\d+)$	Scannáin ($1)
+^Sound (\d+)$	Fuaim ($1)
+^Show all (\d+)$	Taispeáin gach ceann ($1)
+^Show (\d+) more$	Taispeáin $1 eile
+^and (\d+) more\. Click to see them\.$	agus $1 eile. Cliceáil le feiceáil.
+^Click to jump to the list\.$	Cliceáil chun léim go dtí an liosta.
+^and (\d+) more entries on the era page$	agus $1 iontráil eile ar leathanach na ré
+^(.+) \((\d+)\)$	{T1} ($2)
+^(\d+) (?:entry|entries)$	$1 iontráil
+^(\d+) people$	$1 duine
+^(\d+) events?$	$1 imeacht
+^(\d+) mapped events$	$1 imeacht ar an léarscáil
+^(\d+) places on the map$	$1 áit ar an léarscáil
+^(\d+) places and treasures$	$1 áit agus seod
+^(\d+) places and records$	$1 áit agus taifead
+^(\d+) sites and finds$	$1 suíomh agus fionnachtain
+^(\d+) key dates?$	$1 príomhdháta
+^(.+), (\d+) events?, (\d+) key dates?$	{T1}, $2 imeacht, $3 príomhdháta
+^(.+), (\d+) events?$	{T1}, $2 imeacht
+^(.+)[:,] (\d+) (?:entry|entries)$	{T1}: $2 iontráil
+^from (.+)$	ó {T1}
+^filmed (.+)$	scannánaithe {T1}
+^recorded (.+)$	taifeadta {T1}
+^Watch at (.+) ↗$	Féach ar {T1} ↗
+^Listen at (.+) ↗$	Éist ar {T1} ↗
+^Also at (.+) ↗$	Ar {T1} freisin ↗
+^(.+) \(opens their site\)$	{T1} (osclaítear a láithreán)
+^(\d{4}) in full$	$1 ina iomláine
+^(.+) across every era$	{T1} i ngach ré
+^This place or record across every era$	An áit nó an taifead seo i ngach ré
+^Open (.+) in (.+)$	Oscail {T1} sa rannóg “{T2}”
+^Year by year, (.+)$	Bliain ar bhliain, {T1}
+^(.+) on the map$	{T1} ar an léarscáil
+^showing (.+) to (.+)$	ag taispeáint {T1} go {T2}
+^Prehistory covers about (\d+) per cent of the time people have lived in Ireland\. The nine eras of written history, AD 400 to today, drawn to the same scale as each other:$	Clúdaíonn an réamhstair timpeall $1 faoin gcéad den am a bhfuil daoine ina gcónaí in Éirinn. Na naoi ré den stair scríofa, AD 400 go dtí an lá inniu, tarraingthe ar an scála céanna lena chéile:
+^Structured record; source of the date$	Taifead struchtúrtha; foinse an dáta
+^((?:c\. )?\d+(?:[–-]\d+)?) BC$	$1 R.Ch.
+^((?:c\. )?\d+) BC–AD (\d+)$	$1 R.Ch.–AD $2
+^(\d+)(?:st|nd|rd|th) millennium BC$	$1ú mílaois R.Ch.
+^(\d+)(?:st|nd|rd|th) century BC$	$1ú haois R.Ch.
+^(\d+)(?:st|nd|rd|th) century AD$	$1ú haois AD
+^(\d+)(?:st|nd|rd|th) century$	$1ú haois
+^Autumn (\d+)$	Fómhar $1
+^Spring (\d+)$	Earrach $1
+^Summer (\d+)$	Samhradh $1
+^Winter (\d+)$	Geimhreadh $1
+^Early (\d.+)$	Go luath: {T1}
+^Late (\d.+)$	Go déanach: {T1}
+^About (\d.+|AD .+)$	Timpeall {T1}
+^about (\d.+|AD .+)$	timpeall {T1}
+^(.+) \(O\.S\.\)$	{T1} (S.F.)
+^(\d+) or (\d+)$	$1 nó $2
+^(\d+) \(or (\d+)\)$	$1 (nó $2)
+^(\d+) and (\d+)$	$1 agus $2
+^(.+), (\d{3,4}–(?:\d{4}))$	{T1}, $2
+^(.+), (\d{4})(?:–| to )today$	{T1}, $2–inniu
+^(\d{3,4}) to today$	$1 go dtí an lá inniu
+^(\d{3,4}) to (\d{3,4})$	$1 go $2
+^(\d+(?:\.\d+)?)m$	$1m
+^(\d{4}): ([\d.]+) million$	$1: $2 milliún
+^b\. (.+)$	rugadh $1
+^d\. (.+)$	d’éag $1
+^fl\. (.+)$	fl. $1
+^(\w+): (.+)$	{T1}: {T2}
+^(\d{3,4})–today$	$1–inniu
+^(.+), (\d{4}) to (\d{4})$	{T1}, $2 go $3
+^(Early Christian Ireland|The Viking age|Normans and Gaelic lordships|Conquest and plantation|Ascendancy and Union|Famine to Home Rule|The revolutionary decade|Two states), (\d{3,4}–\d{3,4})$	{T1}, $2

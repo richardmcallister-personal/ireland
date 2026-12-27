@@ -196,7 +196,7 @@ json.dump({'eras': [[e['id'], e['t'], e['yrs'], e['c'], e['cd']] for e in ERAS],
 
 # ---------- static pages ----------
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta name="color-scheme" content="light dark"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">'
+        '<meta name="color-scheme" content="light dark"><script src="/lang.js"></script><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">'
         '<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta property="og:type" content="article">{ogimg}'
         '<link rel="stylesheet" href="../../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
@@ -232,7 +232,7 @@ for p in people.values():
     body.append('<div class="two"><div><div class="card" id="lead"></div>')
     for e in p['eras']:
         ms = mentions[q].get(e, [])
-        body.append('<h2>%s <small>%s</small></h2><div class="card"><p><a href="../../%s">Open %s in the %s era</a></p>' % (esc(EB[e]['t']), esc(EB[e]['yrs']), era_person_href(e, q), esc(p['n']), esc(EB[e]['t'])))
+        body.append('<h2>%s <small>%s</small></h2><div class="card"><p><a href="../../%s">Open %s in %s</a></p>' % (esc(EB[e]['t']), esc(EB[e]['yrs']), era_person_href(e, q), esc(p['n']), esc(EB[e]['t'])))
         if ms:
             body.append('<ul class="tl">' + ''.join('<li class="wide"><time>%s</time><div>%s</div></li>' % (esc(((m.get('d') + ' ') if m.get('d') and e != '1912-1923' else '') + str(nice_date(m['d']) if e == '1912-1923' else (m.get('yl') or m.get('y')))), esc(m['t'])) for m in ms[:12]) + '</ul>')
             if len(ms) > 12: body.append('<p class="credit">and %d more entries on the era page</p>' % (len(ms) - 12))
@@ -261,7 +261,7 @@ for s in places.values():
     if s.get('desc'): body.append('<p class="lede">%s</p>' % esc(s['desc'][0].upper() + s['desc'][1:]))
     body.append('<div class="two"><div><div class="card" id="lead"></div>')
     for e in s['eras']:
-        body.append('<h2>%s <small>%s</small></h2><div class="card"><p><a href="../../%s">Open %s in the %s era</a></p></div>' % (esc(EB[e]['t']), esc(EB[e]['yrs']), era_site_href(e, q), esc(s['n']), esc(EB[e]['t'])))
+        body.append('<h2>%s <small>%s</small></h2><div class="card"><p><a href="../../%s">Open %s in %s</a></p></div>' % (esc(EB[e]['t']), esc(EB[e]['yrs']), era_site_href(e, q), esc(s['n']), esc(EB[e]['t'])))
     body.append('</div><aside>')
     if s.get('img'): body.append('<figure class="card hubimg"><img src="%s" alt="%s" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="credit">Image: Wikimedia Commons</figcaption></figure>' % (esc(commons(s['img'], 400)), esc(s['n'])))
     facts = ''

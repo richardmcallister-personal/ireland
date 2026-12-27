@@ -195,6 +195,7 @@ cnt={}
 for ev in events:
     for p in ev.get('p',[]): cnt[p]=cnt.get(p,0)+1
 pl=sorted(people.values(), key=lambda p:(-cnt.get(p['id'],0), p['n']))
+for e in events: e['t'] = __import__('html').unescape(e['t'])
 json.dump(events, open('site/data/events.json','w'), ensure_ascii=False, separators=(',',':'))
 json.dump(pl, open('site/data/people.json','w'), ensure_ascii=False, separators=(',',':'))
 from collections import Counter
