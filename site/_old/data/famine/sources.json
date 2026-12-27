@@ -1,0 +1,83 @@
+[
+ {
+  "g": "Records",
+  "items": [
+   {
+    "n": "Census of Ireland 1901 and 1911",
+    "u": "https://www.census.nationalarchives.ie/",
+    "by": "National Archives of Ireland",
+    "d": "Every household on the island on census night, searchable and free."
+   },
+   {
+    "n": "Griffith's Valuation",
+    "u": "https://www.askaboutireland.ie/griffith-valuation/",
+    "by": "Ask About Ireland",
+    "d": "The valuation of every landholding, 1847 to 1864, with maps; often the only record of famine-era families."
+   },
+   {
+    "n": "Civil records of births, marriages and deaths",
+    "u": "https://civilrecords.irishgenealogy.ie/",
+    "by": "Department of Tourism, Culture, Arts, Gaeltacht, Sport and Media",
+    "d": "State registration from 1864 (Protestant marriages from 1845)."
+   },
+   {
+    "n": "Landed Estates Database",
+    "u": "https://www.landedestates.ie/",
+    "by": "University of Galway",
+    "d": "Estates, landlords and tenants of Connacht and Munster through the famine and the land war."
+   },
+   {
+    "n": "Irish Famine records",
+    "u": "https://www.nationalarchives.ie/",
+    "by": "National Archives of Ireland",
+    "d": "Relief Commission papers, workhouse records and the outrage papers of the 1840s."
+   }
+  ]
+ },
+ {
+  "g": "Newspapers and debates",
+  "items": [
+   {
+    "n": "Hansard: House of Commons debates",
+    "u": "https://hansard.parliament.uk/",
+    "by": "UK Parliament",
+    "d": "The famine, land and Home Rule debates at Westminster."
+   },
+   {
+    "n": "Irish Newspaper Archives",
+    "u": "https://www.irishnewsarchive.com/",
+    "by": "Irish Newspaper Archives",
+    "d": "The Nation, the Freeman's Journal and provincial papers. Subscription."
+   }
+  ]
+ },
+ {
+  "g": "Lives, memory and emigration",
+  "items": [
+   {
+    "n": "Dictionary of Irish Biography",
+    "u": "https://www.dib.ie/",
+    "by": "Royal Irish Academy",
+    "d": "Scholarly lives of everyone on this section's people pages who has one."
+   },
+   {
+    "n": "Dúchas",
+    "u": "https://www.duchas.ie/",
+    "by": "University College Dublin",
+    "d": "The Schools' Collection of 1937–39, in which older people recall the famine and the land war."
+   },
+   {
+    "n": "Ireland's Great Hunger Institute",
+    "u": "https://www.qu.edu/academics/centers-and-institutes/irelands-great-hunger-institute/",
+    "by": "Quinnipiac University",
+    "d": "Research, lectures and exhibitions on the Great Famine."
+   },
+   {
+    "n": "Emigrant letters and passenger lists",
+    "u": "https://www.nli.ie/",
+    "by": "National Library of Ireland",
+    "d": "Letters, ship lists and emigration papers."
+   }
+  ]
+ }
+]

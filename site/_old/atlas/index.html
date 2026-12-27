@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><script src="/lang.js"></script><title>Map of Irish history, every era · Ireland: a history</title><meta name="description" content="Every mapped place and event in Irish history on one map, from the first settlers to today. Move along the timeline to see what was there when."><link rel="canonical" href="https://irishhistory.app/atlas/"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main" class="atlas"><p class="label">All ten eras</p><h1>Ireland on the map, through time</h1>
+<p class="lede at-lede">Every mapped place and event from every era. Move along the timeline under the map to see what was there, or happening, at each point; places dated only to a period or century show for the whole of it. It opens in 1014, the year of the Battle of Clontarf.</p>
+<div class="mapx at-grid"><div id="map" role="region" aria-label="Map"></div><ol class="mlist" id="ml" aria-label="Places shown on the map"></ol>
+<section class="at-time" aria-label="Timeline">
+  <div class="at-head"><button type="button" class="btn at-play" id="play" aria-pressed="false">Play</button><output id="yr" class="at-yr" aria-live="polite"></output><span id="win" class="at-win"></span><label class="at-all"><input type="checkbox" id="all"> All dates</label></div>
+  <div class="at-track"><div class="at-bands" id="bands" aria-hidden="true"></div><input type="range" id="t" min="0" max="1000" step="0.5" value="943" aria-label="Year"></div>
+  <div class="at-ticks" id="ticks" aria-hidden="true"></div>
+  <nav class="at-eras" id="eras" aria-label="Jump to an era"></nav>
+</section></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../ih.js"></script><script>
+IH.shell('atlas');
+var E=IH.esc,R=IH.root,NOW=new Date().getFullYear(),SPLIT=0.16,dk=function(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function yearOf(t){t/=1000;return Math.round(t<SPLIT?-10500+t/SPLIT*10900:400+(t-SPLIT)/(1-SPLIT)*(NOW-400))}
+function posOf(y){return y<400?(y+10500)/10900*SPLIT:SPLIT+(y-400)/(NOW-400)*(1-SPLIT)}
+function fmt(y){return y<0?(-y)+' BC':y<1000?'AD '+y:''+y}
+function win(y){return y<400?600:y<1200?40:y<1700?20:y<1900?8:3}
+IH.json('atlas').then(function(D){
+  var eras=D.eras,P=D.pts,m=L.map('map',{scrollWheelZoom:false,zoomSnap:.5,minZoom:5.5,maxZoom:11,maxBounds:[[50.4,-13],[56.2,-3.5]]}).fitBounds([[51.35,-10.65],[55.45,-5.4]]);
+  // plain map: land, hills, loughs and rivers only (tools/basemap.py), coloured in ih.css
+  ['land','relief','water'].forEach(function(n,i){m.createPane(n).style.zIndex=210+i*10;m.getPane(n).style.pointerEvents='none'});
+  fetch('land.json').then(function(r){return r.json()}).then(function(g){
+    L.imageOverlay('relief.webp',g.bounds,{pane:'relief'}).addTo(m);
+    // the hill shading is drawn for the whole island, so soften it close up
+    function soft(){m.getPane('relief').style.opacity=m.getZoom()>8?.35:.7}m.on('zoomend',soft);soft();
+    ['land','water'].forEach(function(pane){L.geoJSON(g,{pane:pane,interactive:false,filter:function(f){return /land|far/.test(f.properties.k)===(pane==='land')},style:function(f){return {className:'bm-'+f.properties.k,weight:1,smoothFactor:.5}}}).addTo(m)});
+  });
+  m.attributionControl.addAttribution('Land &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ONS; Natural Earth; heights Mapzen');
+  var layer=L.layerGroup().addTo(m),mk=[],rng=document.getElementById('t'),all=document.getElementById('all'),timer=null,shown=[],exact=null;
+  function col(i){return dk()?eras[i][4]:eras[i][3]}
+  P.forEach(function(p,i){mk[i]=L.circleMarker([p[0],p[1]],{radius:p[8]?6:5,weight:1.5,color:'#14201c',fillColor:col(p[5]),fillOpacity:.9}).bindPopup(function(){return IH.pop({img:p[9],href:R+p[6],n:p[4],meta:eras[p[5]][1]+(p[7]?' · '+p[7]:'')+(/\d{4}|century/.test(p[7])?'':' · '+(p[2]===p[3]?fmt(p[2]):fmt(p[2])+' to '+fmt(p[3]))),desc:p[10]})},{minWidth:220,maxWidth:260});
+    mk[i].on('click',function(){var c=document.querySelector('#ml li[data-i="'+i+'"]');if(c){[].forEach.call(document.querySelectorAll('#ml li.on'),function(o){o.classList.remove('on')});c.classList.add('on');c.scrollIntoView({block:'nearest',behavior:'smooth'})}})});
+  // bands and ticks
+  var ticks='';
+  (innerWidth<640?[-8000,400,1200,1600,1900]:[-8000,-4000,400,800,1200,1600,1800,1900,2000]).forEach(function(y){ticks+='<span style="left:'+(posOf(y)*100)+'%">'+fmt(y)+'</span>'});
+  function paintBands(){document.getElementById('bands').innerHTML=eras.map(function(e,i){var r=e[0]==='prehistory'?[-10500,400]:e[2].split('–').map(function(x){return x==='today'?NOW:+x}),a=posOf(r[0])*100,b=posOf(r[1])*100;return '<span style="left:'+a+'%;width:'+(b-a)+'%;background:'+col(i)+'" title="'+E(e[1])+'"></span>'}).join('')}
+  paintBands();document.getElementById('ticks').innerHTML=ticks;
+  document.getElementById('eras').innerHTML=eras.map(function(e,i){return '<button type="button" data-i="'+i+'" style="--era:'+col(i)+'"><span>'+E(e[2])+'</span>'+E(e[1])+'</button>'}).join('');
+  document.getElementById('eras').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var e=eras[+b.dataset.i],r=e[0]==='prehistory'?[-3000,-3000]:e[2].split('–').map(function(x){return x==='today'?NOW:+x});go(Math.round((r[0]+r[1])/2))};
+  function go(y){exact=y;all.checked=false;rng.value=posOf(y)*1000;draw()}
+  function draw(){
+    var y=exact===null?yearOf(+rng.value):exact,w=win(y),lo=y-w,hi=y+w;
+    document.getElementById('yr').textContent=all.checked?'All dates':fmt(y);
+    document.getElementById('win').textContent=all.checked?'':'showing '+fmt(lo)+' to '+fmt(hi);
+    layer.clearLayers();shown=[];
+    P.forEach(function(p,i){if(all.checked||(p[3]>=lo&&p[2]<=hi)){mk[i].setStyle({fillColor:col(p[5])}).addTo(layer);shown.push(i)}});
+    var cur=eras.filter(function(e){var r=e[0]==='prehistory'?[-10500,400]:e[2].split('–').map(function(x){return x==='today'?NOW:+x});return y>=r[0]&&y<=r[1]}).pop();
+    [].forEach.call(document.querySelectorAll('#eras button'),function(b){b.setAttribute('aria-pressed',!all.checked&&cur&&eras[+b.dataset.i][0]===cur[0]?'true':'false')});
+    shown.sort(function(a,b){return P[a][2]-P[b][2]||P[a][4].localeCompare(P[b][4])});
+    document.getElementById('ml').innerHTML=shown.length?shown.map(function(i){var p=P[i];return '<li data-i="'+i+'" style="--accent:'+col(p[5])+'"><button type="button"><span class="mph" aria-hidden="true">'+(p[6].indexOf('event')===0?'<i>'+p[2]+'</i>':E(p[4].replace(/^(The|An|Na) /,'').charAt(0)))+(p[9]?'<img loading="lazy" alt="" src="'+IH.thumb(p[9],120)+'" onerror="this.remove()">':'')+'</span><span><b>'+E(p[4])+'</b><small>'+(p[2]===p[3]?fmt(p[2]):fmt(p[2])+'–'+fmt(p[3]))+' · '+E(eras[p[5]][1])+'</small></span></button><a href="'+R+p[6]+'">Open</a></li>'}).join(''):'<li class="at-none">Nothing mapped in these years. Move the timeline, or tick All dates.</li>';
+  }
+  document.getElementById('ml').onclick=function(ev){var li=ev.target.closest('li[data-i]');if(!li||ev.target.closest('a'))return;var k=mk[+li.dataset.i];m.flyTo(k.getLatLng(),Math.max(m.getZoom(),10),{duration:.6});m.once('moveend',function(){k.openPopup()});[].forEach.call(document.querySelectorAll('#ml li.on'),function(o){o.classList.remove('on')});li.classList.add('on')};
+  rng.addEventListener('input',function(){exact=null;all.checked=false;draw()});all.addEventListener('change',draw);
+  var play=document.getElementById('play');
+  play.onclick=function(){if(timer){clearInterval(timer);timer=null;play.textContent='Play';play.setAttribute('aria-pressed','false');return}
+    exact=null;all.checked=false;if(+rng.value>=1000)rng.value=0;play.textContent='Pause';play.setAttribute('aria-pressed','true');
+    timer=setInterval(function(){var v=+rng.value+(+rng.value<SPLIT*1000?4:2);if(v>1000){clearInterval(timer);timer=null;play.textContent='Play';play.setAttribute('aria-pressed','false');v=1000}rng.value=v;draw()},120)};
+  go(+IH.qs('y')||1014); // opens on Clontarf, not on all 871 points
+  document.getElementById('ihTheme').addEventListener('click',function(){setTimeout(function(){paintBands();draw()},0)});
+});
+</script></body></html>

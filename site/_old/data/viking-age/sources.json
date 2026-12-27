@@ -1,0 +1,16 @@
+[
+{"g":"Texts","items":[
+ {"n":"CELT: Corpus of Electronic Texts","u":"https://celt.ucc.ie/","by":"University College Cork","d":"The Annals of Ulster, Inisfallen and Tigernach, the Chronicon Scotorum and the Fragmentary Annals, in Irish and in translation."},
+ {"n":"Irish Script on Screen","u":"https://www.isos.dias.ie/","by":"Dublin Institute for Advanced Studies","d":"Images of Lebor na hUidre, the Book of Leinster and other manuscripts of the period."},
+ {"n":"Digital Collections, Trinity College Dublin","u":"https://digitalcollections.tcd.ie/","by":"The Library of Trinity College Dublin","d":"The Book of Armagh and the Book of Leinster, page by page."},
+ {"n":"Dictionary of Irish Biography","u":"https://www.dib.ie/","by":"Royal Irish Academy","d":"Scholarly lives of the kings, churchmen and Norse rulers of the period."}]},
+{"g":"Museums","items":[
+ {"n":"National Museum of Ireland: Archaeology","u":"https://www.museum.ie/en-IE/Museums/Archaeology","by":"Kildare Street, Dublin","d":"The Viking Ireland gallery, with the finds from the Dublin excavations and the Kilmainham and Islandbridge graves, and the Treasury with the Cross of Cong."},
+ {"n":"Dublinia","u":"https://www.dublinia.ie/","by":"Christ Church, Dublin","d":"Museum of Viking and medieval Dublin beside Christ Church Cathedral."},
+ {"n":"Waterford Treasures","u":"https://www.waterfordtreasures.com/","by":"Waterford City and County Council","d":"Reginald's Tower and the Medieval Museum, with the finds from Viking Waterford and Woodstown."}]},
+{"g":"Churches, towns and monuments","items":[
+ {"n":"Monasticon Hibernicum","u":"https://monasticon.celt.dias.ie/","by":"Maynooth University and DIAS","d":"Early church sites in Ireland from the fifth to the twelfth century."},
+ {"n":"Excavations.ie","u":"https://excavations.ie/","by":"Database of Irish Excavation Reports","d":"Summaries of the urban excavations in Dublin, Waterford, Wexford, Cork and Limerick."},
+ {"n":"National Monuments Service","u":"https://www.archaeology.ie/","by":"Government of Ireland","d":"The Sites and Monuments Record for the Republic and its map viewer."},
+ {"n":"Historic environment of Northern Ireland","u":"https://www.communities-ni.gov.uk/topics/historic-environment","by":"Department for Communities","d":"The Historic Environment Record of Northern Ireland."}]}
+]

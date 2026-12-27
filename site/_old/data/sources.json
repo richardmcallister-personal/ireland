@@ -1,0 +1,23 @@
+[
+{"g":"Witness and service records","items":[
+ {"n":"Bureau of Military History","u":"https://bmh.militaryarchives.ie/","by":"Military Archives, Dublin","d":"1773 witness statements collected between 1947 and 1957 from people active between 1913 and 1921, with contemporary documents and photographs."},
+ {"n":"Military Service Pensions Collection","u":"https://www.militaryarchives.ie/collections/online-collections/military-service-pensions-collection-1916-1923","by":"Military Archives, Dublin","d":"Pension and medal files for those who claimed service from 1916 to 1923, with brigade activity reports."}]},
+{"g":"People","items":[
+ {"n":"Dictionary of Irish Biography","u":"https://www.dib.ie/","by":"Royal Irish Academy","d":"Scholarly lives of about 11000 people, free to read. People pages here link to their entry where one exists."},
+ {"n":"Census of Ireland 1901 and 1911","u":"https://nationalarchives.ie/collections/search-the-census/","by":"National Archives of Ireland","d":"Every surviving household return, searchable by name and address."},
+ {"n":"Ulster Covenant signatures","u":"https://www.nidirect.gov.uk/services/search-ulster-covenant","by":"Public Record Office of Northern Ireland","d":"The signature sheets of the Covenant and the women's Declaration of 1912."}]},
+{"g":"Government and politics","items":[
+ {"n":"Dáil Éireann debates","u":"https://www.oireachtas.ie/en/debates/find/","by":"Houses of the Oireachtas","d":"The official record from the first meeting on 21 January 1919, including the Treaty debates."},
+ {"n":"Documents on Irish Foreign Policy","u":"https://www.difp.ie/","by":"Royal Irish Academy, National Archives, Department of Foreign Affairs","d":"Selected state papers from 1919, including the Treaty negotiations."},
+ {"n":"Virtual Record Treasury of Ireland","u":"https://virtualtreasury.ie/","by":"Trinity College Dublin and partner archives","d":"A reconstruction of the Public Record Office destroyed at the Four Courts on 30 June 1922."}]},
+{"g":"Day by day","items":[
+ {"n":"Century Ireland","u":"https://www.rte.ie/centuryireland/","by":"RTÉ and Boston College","d":"An online newspaper that followed the decade as it happened, with essays and archive film."},
+ {"n":"Letters 1916–1923","u":"https://letters1916.ie/","by":"Maynooth University","d":"Private and official letters written in Ireland during the period, transcribed by volunteers."}]},
+{"g":"Research and reference","items":[
+ {"n":"The Irish Revolution","u":"https://www.ucc.ie/en/theirishrevolution/","by":"University College Cork","d":"Maps and essays from the Atlas of the Irish Revolution project, with the Cork fatality register."},
+ {"n":"CELT: Corpus of Electronic Texts","u":"https://celt.ucc.ie/","by":"University College Cork","d":"Full texts of speeches, pamphlets and writings, including Pearse, Connolly and Casement."},
+ {"n":"National Library of Ireland catalogue","u":"https://catalogue.nli.ie/","by":"National Library of Ireland","d":"Digitised photographs, posters, papers and newspapers."},
+ {"n":"UCD Digital Library","u":"https://digital.ucd.ie/","by":"University College Dublin","d":"Papers of de Valera, Mulcahy and others, and the Irish Folklore Commission."},
+ {"n":"Dúchas","u":"https://www.duchas.ie/","by":"National Folklore Collection, UCD","d":"Folklore and local memory, including the Schools' Collection of the 1930s."},
+ {"n":"Logainm","u":"https://www.logainm.ie/","by":"Dublin City University and the Placenames Branch","d":"The official Irish and English forms of every place name."}]}
+]

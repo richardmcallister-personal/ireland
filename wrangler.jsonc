@@ -1,12 +1,20 @@
 {
-  // Static site only: no Worker script yet. Worker and repo are both named "ireland".
+  // Static files, plus worker.js for old.irishhistory.app (the look before 27 Dec 2026). Worker and repo are both named "ireland".
   "name": "ireland",
   "compatibility_date": "2026-09-11",
-  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "main": "worker.js",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    // The script sees only what differs between the two addresses; the rest is served straight from the files.
+    "run_worker_first": ["/*", "!/p/*", "!/pl/*", "!/fonts/*", "!/*.png", "!/favicon.*", "!/robots.txt", "!/sitemap.xml"]
+  },
   // Served at irishhistory.app (Cloudflare custom domains; the zone is in Richard's account).
   "routes": [
     { "pattern": "irishhistory.app", "custom_domain": true },
-    { "pattern": "www.irishhistory.app", "custom_domain": true }
+    { "pattern": "www.irishhistory.app", "custom_domain": true },
+    { "pattern": "old.irishhistory.app", "custom_domain": true }
   ],
   "observability": { "enabled": true }
 }

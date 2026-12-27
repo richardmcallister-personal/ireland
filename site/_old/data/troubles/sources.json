@@ -1,0 +1,94 @@
+[
+ {
+  "g": "Debates, papers and agreements",
+  "items": [
+   {
+    "n": "CAIN Archive",
+    "u": "https://cain.ulster.ac.uk/",
+    "by": "Ulster University",
+    "d": "Conflict and politics in Northern Ireland, 1968 to today: chronologies, documents, agreements, election results and the Sutton index of deaths."
+   },
+   {
+    "n": "Houses of the Oireachtas: debates",
+    "u": "https://www.oireachtas.ie/en/debates/",
+    "by": "Houses of the Oireachtas",
+    "d": "Every Dáil and Seanad debate, searchable."
+   },
+   {
+    "n": "Northern Ireland Assembly: Official Report",
+    "u": "https://www.niassembly.gov.uk/assembly-business/official-report/",
+    "by": "Northern Ireland Assembly",
+    "d": "Hansard of the Assembly since 1998."
+   },
+   {
+    "n": "The Belfast/Good Friday Agreement",
+    "u": "https://www.gov.uk/government/publications/the-belfast-agreement",
+    "by": "UK government",
+    "d": "The text of the agreement of 10 April 1998."
+   },
+   {
+    "n": "National Archives of Ireland",
+    "u": "https://www.nationalarchives.ie/",
+    "by": "National Archives of Ireland",
+    "d": "Government records released under the thirty-year rule, including Taoiseach's department files."
+   },
+   {
+    "n": "Public Record Office of Northern Ireland",
+    "u": "https://www.nidirect.gov.uk/proni",
+    "by": "PRONI",
+    "d": "Stormont and Northern Ireland Office records released each year."
+   }
+  ]
+ },
+ {
+  "g": "Inquiries",
+  "items": [
+   {
+    "n": "Report of the Bloody Sunday Inquiry",
+    "u": "https://www.gov.uk/government/publications/report-of-the-bloody-sunday-inquiry",
+    "by": "UK government",
+    "d": "Lord Saville's report, 2010."
+   }
+  ]
+ },
+ {
+  "g": "Elections",
+  "items": [
+   {
+    "n": "ElectionsIreland.org",
+    "u": "https://electionsireland.org/",
+    "by": "Seán Donnelly",
+    "d": "Every Dáil, presidential and referendum result."
+   },
+   {
+    "n": "Northern Ireland Elections (ARK)",
+    "u": "https://www.ark.ac.uk/elections/",
+    "by": "Nicholas Whyte, ARK",
+    "d": "Results for every Northern Ireland election since 1973."
+   }
+  ]
+ },
+ {
+  "g": "Film, radio and lives",
+  "items": [
+   {
+    "n": "RTÉ Archives",
+    "u": "https://www.rte.ie/archives/",
+    "by": "RTÉ",
+    "d": "News reports and programmes from 1968 to today."
+   },
+   {
+    "n": "Dictionary of Irish Biography",
+    "u": "https://www.dib.ie/",
+    "by": "Royal Irish Academy",
+    "d": "Lives of people who have died, including politicians and activists of the period."
+   },
+   {
+    "n": "Accounts of the Conflict",
+    "u": "https://accounts.ulster.ac.uk/",
+    "by": "Ulster University",
+    "d": "Personal accounts of the Troubles, recorded and published with consent."
+   }
+  ]
+ }
+]

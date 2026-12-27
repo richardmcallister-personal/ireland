@@ -1,0 +1,77 @@
+[
+ {
+  "g": "Records",
+  "items": [
+   {
+    "n": "Registry of Deeds",
+    "u": "https://www.registryofdeeds.ie/",
+    "by": "Tailte Éireann",
+    "d": "Land and property deeds registered from 1708 onward; the main record of who leased, sold and mortgaged land in the period."
+   },
+   {
+    "n": "Landed Estates Database",
+    "u": "https://www.landedestates.ie/",
+    "by": "University of Galway",
+    "d": "Estates, houses and families of Connacht and Munster, from about 1700 to 1914."
+   },
+   {
+    "n": "Irish Legislation Database",
+    "u": "https://www.qub.ac.uk/ild/",
+    "by": "Queen's University Belfast",
+    "d": "Every bill considered by the Irish parliament from 1692 to 1800, including the penal laws and their repeal."
+   },
+   {
+    "n": "1798 Rebellion collections",
+    "u": "https://www.nli.ie/",
+    "by": "National Library of Ireland",
+    "d": "Manuscripts, prints, ballads and papers of the United Irishmen and the government."
+   },
+   {
+    "n": "Ordnance Survey Memoirs and first maps",
+    "u": "https://www.tailte.ie/",
+    "by": "Tailte Éireann",
+    "d": "The six-inch survey of the 1830s and 1840s, the first complete map of the country."
+   }
+  ]
+ },
+ {
+  "g": "Newspapers and debates",
+  "items": [
+   {
+    "n": "Hansard: House of Commons debates",
+    "u": "https://hansard.parliament.uk/",
+    "by": "UK Parliament",
+    "d": "Westminster debates from 1803, including the Irish MPs after the Union."
+   },
+   {
+    "n": "Irish Newspaper Archives",
+    "u": "https://www.irishnewsarchive.com/",
+    "by": "Irish Newspaper Archives",
+    "d": "Dublin, Belfast and provincial papers from the 18th century. Subscription."
+   }
+  ]
+ },
+ {
+  "g": "Lives and the Irish language",
+  "items": [
+   {
+    "n": "Dictionary of Irish Biography",
+    "u": "https://www.dib.ie/",
+    "by": "Royal Irish Academy",
+    "d": "Scholarly lives of everyone on this section's people pages who has one."
+   },
+   {
+    "n": "Dúchas",
+    "u": "https://www.duchas.ie/",
+    "by": "University College Dublin",
+    "d": "The National Folklore Collection, with songs and stories about the penal era, hedge schools and 1798."
+   },
+   {
+    "n": "CELT: Corpus of Electronic Texts",
+    "u": "https://celt.ucc.ie/",
+    "by": "University College Cork",
+    "d": "Irish-language poetry of the period, including the aisling poems and laments."
+   }
+  ]
+ }
+]
