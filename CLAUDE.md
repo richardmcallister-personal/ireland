@@ -48,7 +48,8 @@ tools/build_media.py  data/media.json from tools/data/media/clips.tsv (YouTube),
 tools/build_index.py  run after any era build: data/otd/MM.json (home On this day), turning.json, search.json, p/, pl/, sitemap
 tools/                Python builders; tools/update.sh runs them in order
 tools/data/anchors.json  70 hand-entered turning points (date, title, article, place)
-wrangler.jsonc        assets-only config
+worker.js             serves site/_old/ on old.irishhistory.app; irishhistory.app is plain static files
+wrangler.jsonc        config, both custom domains
 ```
 
 ## Data rules
@@ -178,19 +179,22 @@ wrangler.jsonc        assets-only config
 
 ## Design
 
-Chosen 29 Nov 2026 from the Design canvas (board E): one shell for every era, imagery-led, one colour per era.
-Limestone ground, ink band, index cards (square, offset shadow), Playfair Display 900 headings, Oswald letterspaced
-labels, Source Serif 4 body; all three self-hosted. Tokens in `ih.css` `:root` (`--bg --paper --ink --muted --rule
---shadow --accent --accent-ink --tint --band --on-band --mark --gold`), dark variants below. `--accent` is the era
-colour: `IH.shell(cur)` sets `data-era` on `<html>` for era pages and `ih.css` has one colour block per open era
-(light `c`, dark `cd` from eras.json). Top bar has Eras, Turning points, Map, Film and sound ("Film" under 640 px) and Search (IH.shell; panel loads data/search.json on first use, '/' opens it); About, method, credits and all ten eras live in the footer (IH.shell, ALL list in ih.js).
-Era pages (2 Dec 2026, from Richard's redesign brief): `.eraopen` puts title, lede and "Explore the era" beside the captioned
-hero image (caption from eras.json); `#feature` is filled from data/features.json, one hand-written "Start here" story per
-era, worded only from that era's sourced key dates and linked to its place page and article; IH.shell adds `.erastrip`
-(ten bars, previous and next open era) at the foot of every era page. Kept against the brief: one colour per era, People in the nav.
-Never hard-code a colour in a page. Every image needs its credit in eras.json;
-the about page lists them. Period-specific heading faces per era (broadside for 1912–1923, uncial for Early
-Christian) were discussed but are not built. 44px tap targets, sentence case.
+Chosen by Richard on 27 Dec 2026 (picture-led; it replaced the limestone index-card look of 29 Nov). The old look is kept at
+https://old.irishhistory.app: a frozen copy in `site/_old/`, served by `worker.js` for that host only. Never edit `_old`. That host falls back
+to the live files for anything not in it (`p/`, `pl/`, most data), so keep the class names and structure of `p/` and `pl/` pages.
+- Cream ground, no shadows, no boxes round text, sentence case, no letter-spacing. Playfair Display 900 headings, Oswald labels, Source
+  Serif 4 body; all three self-hosted. Tokens in `ih.css` `:root`, dark variants below. `--accent` is the era colour for text;
+  `--field` is the same colour as a solid ground, the same in light and dark, with `--on-field`, `--on-field-muted` and `--gold` on it
+  (keep 4.5:1 against gold; `c` in eras.json, the copies in atlas.json and `--field` must match). `--g` is the page gutter, `.bleed` runs edge to edge.
+- `IH.heading()` moves each page's leading label, h1 and lede into the coloured band `.phead`, and adds the gold section strip and
+  the section's picture. Pages keep plain markup.
+- Pictures are chosen in `site/data/looks.json` (edited by hand): home, each era's opening, parts and people picture, and the credits list
+  shown on the About page. `src` = a local file in `site/img/pics/` (Library of Congress, no known restrictions, linked to its item page);
+  `cw` = a Wikimedia Commons file loaded in the visitor's browser. Every picture needs `cap`, `by`, `page`, and its caption in Irish in ui.tsv.
+  The cloud container can fetch loc.gov but Commons refuses it image downloads.
+- Era homes: opening picture, "Start here" story from data/features.json (worded only from that era's key dates; "Read the full story" opens
+  `#story`), parts as picture-and-colour halves, places, key dates, people. People pages: portraits first, then "More names".
+- Never hard-code a colour in a page. 44px tap targets. `IH.shell` adds the era strip at the foot of era pages.
 Favicon (chosen 2 Dec 2026, option 3 on the canvas): round tower, limestone on ink with a gold cap. site/favicon.svg is
 the source; favicon.ico, apple-touch-icon.png (square, no rounding), icon-192/512, icon-mask-512 and site.webmanifest
 are made from it with rsvg-convert. Every page head links them and names the home-screen icon "Irish History"
