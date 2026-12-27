@@ -657,3 +657,4 @@ footer.site button{font:500 17px/1 var(--label);background:none;color:inherit;bo
 ul.tl time{font:500 17px/1.5 var(--label);color:var(--accent)}
 @media (max-width:599px){.filters[role=group]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--g));padding-right:var(--g)}.filters[role=group] button{flex:none}}
 .leaflet-container .leaflet-control-attribution{background:var(--paper);color:var(--muted)}.leaflet-container .leaflet-control-attribution a{color:var(--ink)}
+@media (min-width:861px){.erahome .ph-t{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.erahome .phead .lede{max-width:none;font-size:18px;line-height:1.55}}
