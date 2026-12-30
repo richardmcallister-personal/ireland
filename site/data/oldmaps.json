@@ -1,0 +1,468 @@
+[
+ {
+  "id": "1598",
+  "era": "conquest",
+  "d": "1598",
+  "t": "Ireland by Ortelius",
+  "by": "Abraham Ortelius",
+  "o": "Hiberniae, Britannicae Insulae, Nova Descriptio",
+  "p": "Ireland lies on its side: west is at the top and north is to the right. The south and east are crowded with towns, while the north and west are filled mostly with the names of lords, such as O’Connor Sligo and the Earl of Clanricarde. The empty corners carry notes in Latin, several taken from Gerald of Wales, who wrote in the 1180s.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/99466749/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5780:g5780:ea000001",
+  "w": 6274,
+  "h": 4884,
+  "look": [
+   {
+    "t": "The Aran Islands, where the note says bodies do not decay",
+    "b": [
+     0.3294,
+     0.0907,
+     0.5294,
+     0.2797
+    ]
+   },
+   {
+    "t": "St Patrick’s Purgatory, drawn as a sight to see",
+    "b": [
+     0.6353,
+     0.4082,
+     0.7824,
+     0.5442
+    ]
+   },
+   {
+    "t": "The Ards, with a note on Thomas Smith’s colony of 1572",
+    "b": [
+     0.5647,
+     0.7256,
+     0.7412,
+     0.9033
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1606",
+  "era": "conquest",
+  "d": "About 1606",
+  "t": "Boazio’s map of Ireland",
+  "by": "Baptista Boazio; published in Antwerp by Jan Baptista Vrients",
+  "o": "Irlandiae Accurata Descriptio",
+  "p": "West is at the top again. The map was printed in Antwerp around the time of the Flight of the Earls, and it still shows the country by its lords: O’Donnell’s, O’Cahan’s and O’Doherty’s countries fill the north. Lough Erne is drawn as large as Lough Neagh, and ships and sea monsters fill the water.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/99466746/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5780:g5780:ct000403",
+  "w": 6847,
+  "h": 5135,
+  "look": [
+   {
+    "t": "A man in a small boat, with a fishing spear",
+    "b": [
+     0.6853,
+     0.0471,
+     0.9706,
+     0.2119
+    ]
+   },
+   {
+    "t": "A word list: glyn, knoc, slew and lough put into Latin",
+    "b": [
+     0.0176,
+     0.7535,
+     0.1353,
+     0.989
+    ]
+   },
+   {
+    "t": "The arms, with St George’s cross and three harps",
+    "b": [
+     0.2706,
+     0.0078,
+     0.4118,
+     0.259
+    ]
+   },
+   {
+    "t": "Lough Erne, drawn far too large",
+    "b": [
+     0.6471,
+     0.2355,
+     0.8,
+     0.5259
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1665",
+  "era": "conquest",
+  "d": "1665",
+  "t": "The north of Ireland, from Paris",
+  "by": "Nicolas Sanson; published by Pierre Mariette",
+  "o": "Partie septentrionale du royaume d’Irlande",
+  "p": "Nicolas Sanson was geographer to the King of France. This sheet covers Ulster in pink, Connacht in yellow and the north of Leinster in green, each divided into its counties. Louth is coloured with Ulster, and Coleraine is still marked as a county.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/99446221/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5780:g5780:ct000409",
+  "w": 6852,
+  "h": 5637,
+  "look": [
+   {
+    "t": "The title, held up by sea creatures",
+    "b": [
+     0.1133,
+     0.0729,
+     0.3633,
+     0.3444
+    ]
+   },
+   {
+    "t": "Lough Derg, “called St Patrick’s Purgatory”",
+    "b": [
+     0.3933,
+     0.3323,
+     0.5333,
+     0.4214
+    ]
+   },
+   {
+    "t": "Dublin and its harbour",
+    "b": [
+     0.6667,
+     0.6645,
+     0.8133,
+     0.778
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1689",
+  "era": "conquest",
+  "d": "About 1689",
+  "t": "Ulster, from Petty’s survey",
+  "by": "Surveyed by William Petty; sold in London by William Berry",
+  "o": "The Province of Ulster Surveyed by Sr. William Petty",
+  "p": "This map comes from the Down Survey of 1656–58, in which William Petty measured Irish land so that it could be taken from its owners and given to others after the Cromwellian war. North is now at the top and the outline is close to the true one. It marks baronies, roads, bridges and the towns that sent members to parliament.",
+  "held": "Library of Congress, World Digital Library; original at the University of Wisconsin–Milwaukee Libraries",
+  "item": "https://www.loc.gov/item/2021668671/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:15:67:7:wdl_15677:am011981",
+  "w": 6829,
+  "h": 5397,
+  "look": [
+   {
+    "t": "Derry and Lough Foyle",
+    "b": [
+     0.3467,
+     0.211,
+     0.5267,
+     0.3713
+    ]
+   },
+   {
+    "t": "Belfast, a small town at the head of the lough",
+    "b": [
+     0.6533,
+     0.4051,
+     0.8067,
+     0.5401
+    ]
+   },
+   {
+    "t": "Two scales, one in Irish miles and one in English",
+    "b": [
+     0.02,
+     0.8354,
+     0.1833,
+     0.9705
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1715",
+  "era": "ascendancy",
+  "d": "About 1715",
+  "t": "The four provinces",
+  "by": "Johann Baptist Homann, Nuremberg",
+  "o": "Hiberniae Regnum",
+  "p": "A German mapmaker’s Ireland, taken from Petty and the Dutch Visscher family and coloured by province. The names of counties and baronies are packed in from coast to coast. In the corner fishermen haul a net beside the royal arms, and the title sits under a harp.",
+  "held": "Library of Congress, World Digital Library; original at the University of Wisconsin–Milwaukee Libraries",
+  "item": "https://www.loc.gov/item/2021668670/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:15:67:6:wdl_15676:am011980",
+  "w": 6441,
+  "h": 7288,
+  "look": [
+   {
+    "t": "The harp over the title",
+    "b": [
+     0.0716,
+     0.05,
+     0.3167,
+     0.2867
+    ]
+   },
+   {
+    "t": "Fishermen with their net",
+    "b": [
+     0.3544,
+     0.7767,
+     0.641,
+     0.9533
+    ]
+   },
+   {
+    "t": "Clare, coloured with Connacht",
+    "b": [
+     0.1584,
+     0.5133,
+     0.4223,
+     0.6867
+    ]
+   },
+   {
+    "t": "Dublin and the coast of Leinster",
+    "b": [
+     0.5581,
+     0.44,
+     0.7315,
+     0.5533
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1795",
+  "era": "ascendancy",
+  "d": "About 1795",
+  "t": "Who held Ireland around 1600",
+  "by": "Engraved by S. Thompson, Dame Street, Dublin",
+  "o": "Ortelius Improved, or a new map of Ireland",
+  "p": "A Dublin map of the 1790s that looks back two centuries. In place of towns it gives the main families, Irish and English, said to have held each part of the country at the start of the seventeenth century: O’Neills in Tyrone, Burkes in Mayo and Galway, Butlers in Kilkenny and Tipperary.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/2006626086/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5781:g5781e:ct000407",
+  "w": 6792,
+  "h": 7345,
+  "look": [
+   {
+    "t": "O’Neills and O’Donnells in the north",
+    "b": [
+     0.3389,
+     0.0867,
+     0.6489,
+     0.28
+    ]
+   },
+   {
+    "t": "MacCarthys and O’Sullivans in the south-west",
+    "b": [
+     0.0433,
+     0.7533,
+     0.3749,
+     0.9467
+    ]
+   },
+   {
+    "t": "A woman with a harp beside the title",
+    "b": [
+     0.0288,
+     0.03,
+     0.2848,
+     0.2733
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1797",
+  "era": "ascendancy",
+  "d": "1797",
+  "t": "Dublin before the Union",
+  "by": "William Faden, London; sold in Dublin by W. Allen and J. Archer",
+  "o": "A Plan of the City of Dublin",
+  "p": "The city as it stood the year before the 1798 rising, when it still had its own parliament. The Circular Road rings it, with fields still inside. The numbers mark six wards. New work is shown too: the Custom House, the Royal and Grand canals and the canal harbour.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/2004626017/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5784:g5784d:ct000416",
+  "w": 9945,
+  "h": 6846,
+  "look": [
+   {
+    "t": "Dublin Castle, College Green and Trinity College",
+    "b": [
+     0.4824,
+     0.4615,
+     0.6647,
+     0.6239
+    ]
+   },
+   {
+    "t": "St Stephen’s Green and Merrion Square",
+    "b": [
+     0.5471,
+     0.5641,
+     0.7706,
+     0.7949
+    ]
+   },
+   {
+    "t": "The canal harbour at Ringsend",
+    "b": [
+     0.8059,
+     0.4615,
+     0.9647,
+     0.6667
+    ]
+   },
+   {
+    "t": "Sackville Street, now O’Connell Street",
+    "b": [
+     0.5176,
+     0.2735,
+     0.6412,
+     0.4444
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1861",
+  "era": "famine",
+  "d": "About 1861",
+  "t": "Railways, canals and lighthouses",
+  "by": "Charles Copley, New York",
+  "o": "Map exhibiting the navigable rivers, the completed and proposed canals and rail-roads of Great Britain and Ireland",
+  "p": "A folding map of the railways, canals, coalfields and lighthouses of Ireland and Britain, engraved in New York. In Ireland lines run out from Dublin and the west is almost bare. This copy was signed on the back by Millard Fillmore, a former president of the United States, on 15 May 1861.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/2015591068/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5741:g5741p:fi000110",
+  "w": 7400,
+  "h": 6380,
+  "look": [
+   {
+    "t": "Ireland on its own",
+    "b": [
+     0.04,
+     0.116,
+     0.46,
+     0.7618
+    ]
+   },
+   {
+    "t": "Dublin Bay, with its depths and lights",
+    "b": [
+     0.7633,
+     0.0271,
+     0.9867,
+     0.2282
+    ]
+   },
+   {
+    "t": "The lines around Dublin",
+    "b": [
+     0.2667,
+     0.4022,
+     0.4533,
+     0.5568
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1886",
+  "era": "famine",
+  "d": "5 June 1886",
+  "t": "Six maps of Irish life",
+  "by": "Compiled by William Leigh Bernard for The Graphic, London",
+  "o": "The “Graphic” Statistical Maps of Ireland",
+  "p": "A London magazine gave its readers these maps three days before the House of Commons voted down the first Home Rule Bill. Each shades the counties by one measure: population, education, religion, agriculture, wealth and poor relief. The figures are the ones printed in 1886, in the words of the time.",
+  "held": "Library of Congress, World Digital Library; original at the University of Wisconsin–Milwaukee Libraries",
+  "item": "https://www.loc.gov/item/2021668657/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gdc:gdcwdl:wd:l_:15:66:2:wdl_15662:am004015",
+  "w": 7358,
+  "h": 5003,
+  "look": [
+   {
+    "t": "Education: people who could not read or write",
+    "b": [
+     0.35,
+     0.0589,
+     0.6467,
+     0.4907
+    ]
+   },
+   {
+    "t": "Religion: the Catholic share of each county",
+    "b": [
+     0.65,
+     0.0589,
+     0.95,
+     0.4907
+    ]
+   },
+   {
+    "t": "Wealth, with the centres of industry",
+    "b": [
+     0.35,
+     0.5005,
+     0.6467,
+     0.9323
+    ]
+   },
+   {
+    "t": "Pauperism: people on poor relief",
+    "b": [
+     0.65,
+     0.5005,
+     0.95,
+     0.9323
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1893",
+  "era": "famine",
+  "d": "July 1893",
+  "t": "Home Rule map of Ireland",
+  "by": "James Ballance, Malden, Massachusetts",
+  "o": "Home Rule Map of Ireland: Éirinn go Brách",
+  "p": "A campaign map made in Massachusetts in the year of the second Home Rule Bill. Portraits of Parnell, Gladstone and other leaders surround a coloured map of the counties, with a summary of the bill and the results of the 1892 election. It argues for Home Rule, so read its figures as part of that case.",
+  "held": "Library of Congress, Geography and Map Division",
+  "item": "https://www.loc.gov/item/99466748/",
+  "iiif": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd5:g5781:g5781f:ct000405",
+  "w": 7750,
+  "h": 11571,
+  "look": [
+   {
+    "t": "Parnell, Gladstone and the bill",
+    "b": [
+     0.3421,
+     0.0417,
+     0.6717,
+     0.1999
+    ]
+   },
+   {
+    "t": "The title and its harp",
+    "b": [
+     0.0995,
+     0.0958,
+     0.3483,
+     0.3208
+    ]
+   },
+   {
+    "t": "Three elections: Unionist seats in black",
+    "b": [
+     0.0571,
+     0.8588,
+     0.3714,
+     0.9449
+    ]
+   }
+  ]
+ }
+]

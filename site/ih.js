@@ -59,7 +59,7 @@ var IH = (function () {
       '<nav aria-label="Eras"><h2>Eras</h2><ul>' + ALL.map(function (e) {
         return ERAS[e[0]] ? '<li><a href="' + root + e[0] + '/"><span>' + e[1] + '</span>' + e[2] + '</a></li>' : '<li class="soon"><span>' + e[1] + '</span>' + e[2] + ' <em>coming</em></li>';
       }).join('') + '</ul></nav>' +
-      '<nav aria-label="About"><h2>About</h2><ul><li><a href="' + root + 'about/"' + (cur === 'about' ? ' aria-current="page"' : '') + '>About this site</a></li><li><a href="' + root + 'about/">Method and limits</a></li><li><a href="' + root + 'about/#credits">Image credits</a></li><li><a href="https://richardmcallister.app">More sites by Richard McAllister</a></li></ul></nav></div>';
+      '<nav aria-label="About"><h2>About</h2><ul><li><a href="' + root + 'about/"' + (cur === 'about' ? ' aria-current="page"' : '') + '>About this site</a></li><li><a href="' + root + 'old-maps/"' + (cur === 'old-maps' ? ' aria-current="page"' : '') + '>Old maps of Ireland</a></li><li><a href="' + root + 'about/">Method and limits</a></li><li><a href="' + root + 'about/#credits">Image credits</a></li><li><a href="https://richardmcallister.app">More sites by Richard McAllister</a></li></ul></nav></div>';
     if (inEra) {
       var ix = ALL.map(function (e) { return e[0]; }).indexOf(ERA.id), openI = ALL.map(function (e, i) { return ERAS[e[0]] ? i : -1; }).filter(function (i) { return i >= 0; });
       var prev = openI.filter(function (i) { return i < ix; }).pop(), next = openI.filter(function (i) { return i > ix; })[0];

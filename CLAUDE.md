@@ -42,6 +42,10 @@ site/atlas/           all-eras map (header "Map"): every mapped place and 1912â€
                       The era maps still use OpenStreetMap tiles. Popups on every map: IH.pop.
 site/film/            Film and sound (header): every clip in data/media.json by era, era and film/sound filters (?e= ?k=)
                       With all eras showing, each era lists six clips (three on phones) and "Show all"; one era lists all
+site/old-maps/        Old maps (30 Dec 2026): ten maps of Ireland, 1598 to 1893, from data/oldmaps.json (hand-written; Irish in text.tsv, where = map).
+                      ?m=<id> opens one: our 1500 px copy (img/maps/) with 512 px tiles from the Library of Congress IIIF server on top,
+                      loaded by the visitor. `look` = places to fly to, as fractions of the scan. Three era homes show one (.om-era).
+                      Only scans the Library marks free to use and reuse. Say what is on the map; check it on the scan first.
 site/p/<Q>/ site/pl/<Q>/  static person and place pages joining every era (built, about 7900; do not edit by hand)
 site/404.html sitemap.xml robots.txt  404 page (wrangler not_found_handling) and search-engine files (sitemap built)
 tools/build_media.py  data/media.json from tools/data/media/clips.tsv (YouTube), audio.tsv (sound) and the era films.json links

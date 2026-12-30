@@ -79,7 +79,7 @@ def sweep(where, o, keys):
             else: sweep(where, v, keys)
 for e in ('prehistory', 'early-christian', 'viking-age', 'normans', 'conquest', 'ascendancy', 'famine', 'two-states', 'troubles'):
     sweep(e + '/periods', J(e + '/periods.json'), ('t', 'p', 'ie', 'ni')); sweep(e + '/milestones', J(e + '/milestones.json'), ('t',)); sweep(e + '/sources', J(e + '/sources.json'), ('g', 'n', 'by', 'd'))
-sweep('chapters', J('chapters.json'), ('t', 'p')); sweep('sources', J('sources.json'), ('g', 'n', 'by', 'd')); sweep('eras', J('eras.json'), ('t', 'hook')); sweep('features', J('features.json'), ('t', 'p', 'h')); sweep('media', J('media.json'), ('t', 'p')); sweep('turning', J('turning.json'), ('t',))
+sweep('chapters', J('chapters.json'), ('t', 'p')); sweep('sources', J('sources.json'), ('g', 'n', 'by', 'd')); sweep('eras', J('eras.json'), ('t', 'hook')); sweep('features', J('features.json'), ('t', 'p', 'h')); sweep('media', J('media.json'), ('t', 'p')); sweep('turning', J('turning.json'), ('t',)); sweep('map', J('oldmaps.json'), ('t', 'd', 'by', 'p', 'held'))
 os.makedirs(os.path.join(S, 'i18n'), exist_ok=True)
 D = lambda n, o: json.dump(o, open(os.path.join(S, 'i18n', n), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 D('ga.json', {'exact': exact, 'patterns': pats, 'blocks': blocks}); D('names.json', {'n': N, 'q': Q, 'w': W})

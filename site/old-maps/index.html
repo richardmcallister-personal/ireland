@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><script src="/lang.js"></script><title>Old maps of Ireland · Ireland: a history</title><meta name="description" content="Ten maps of Ireland from 1598 to 1893, from Ortelius to Home Rule. Open one and zoom in until you can read the smallest name."><link rel="canonical" href="https://irishhistory.app/old-maps/"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="../ih.css"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Irish History"><meta name="application-name" content="Irish History"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14201c"></head><body>
+<main id="main" class="omaps"><div id="om"><p class="label">1598 to 1893</p><h1>Old maps of Ireland</h1>
+<p class="lede">Ten maps, from Ortelius to Home Rule. Open one and zoom in until you can read the smallest name. Each shows the country as its maker saw it, or wanted it seen.</p>
+<div class="om-grid" id="list"></div>
+<p class="credit">Scans from the Library of Congress, free to use and reuse. The close-up detail loads straight from the Library.</p></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../ih.js"></script><script>
+IH.shell('old-maps');
+Promise.all([IH.json('oldmaps'),IH.json('eras')]).then(function(r){
+  var E=IH.esc,D=r[0],era={},id=IH.qs('m'),i=D.findIndex(function(x){return x.id===id}),x=D[i],box=document.getElementById('om');
+  r[1].eras.forEach(function(e){era[e.id]=e});
+  if(!x){document.getElementById('list').innerHTML=D.map(function(m){return '<a class="om-card" href="?m='+m.id+'"><img src="../img/maps/'+m.id+'-s.jpg" alt="" loading="lazy"><span class="om-t"><span class="ty">'+E(m.d)+'</span><b>'+E(m.t)+'</b><small>'+E(m.by)+'</small></span></a>'}).join('');return}
+  document.title=x.t+' · Ireland: a history';
+  var p=D[i-1],n=D[i+1],e=era[x.era];
+  box.innerHTML='<p class="om-back"><a href="./">All old maps</a></p><p class="label">'+E(x.d)+'</p><h1>'+E(x.t)+'</h1><div class="om-view"><div class="om-box" id="ob"><div id="omap" role="region" aria-label="Map"></div><button type="button" class="om-full" id="full" aria-pressed="false">Full screen</button></div>'+
+    '<div class="om-side"><p>'+E(x.p)+'</p><h2>Look closer</h2><div class="om-look" id="look">'+x.look.map(function(l,k){return '<button type="button" data-k="'+k+'">'+E(l.t)+'</button>'}).join('')+'<button type="button" data-k="all">The whole map</button></div>'+
+    '<dl class="facts"><dt>Maker</dt><dd>'+E(x.by)+'</dd><dt>Title on the map</dt><dd data-noi18n lang="'+(/^(Hib|Irl)/.test(x.o)?'la':/^Partie/.test(x.o)?'fr':'en')+'">'+E(x.o)+'</dd><dt>Era</dt><dd><a href="../'+x.era+'/">'+E(e.t)+'</a></dd><dt>Held by</dt><dd>'+E(x.held)+'</dd></dl><p><a class="btn" href="'+E(x.item)+'">See it at the Library</a></p></div></div>'+
+    '<nav class="om-nav" aria-label="Old maps">'+(p?'<a href="?m='+p.id+'"><small>'+E(p.d)+'</small><span>'+E(p.t)+'</span></a>':'<span></span>')+(n?'<a href="?m='+n.id+'"><small>'+E(n.d)+'</small><span>'+E(n.t)+'</span></a>':'<span></span>')+'</nav>';
+  // The scan at 1500 px is ours; closer in, 512 px tiles come from the Library of Congress image server (IIIF).
+  var N=5,S=Math.pow(2,N),pt=function(fx,fy){return L.latLng(-fy*x.h/S,fx*x.w/S)},area=function(b){return L.latLngBounds(pt(b[0],b[1]),pt(b[2],b[3]))},whole=area([0,0,1,1]);
+  var m=L.map('omap',{crs:L.CRS.Simple,zoomSnap:0,zoomDelta:1,minZoom:-2,maxZoom:N+1,scrollWheelZoom:false,maxBounds:whole.pad(.15),maxBoundsViscosity:.8,keyboardPanDelta:120});
+  m.createPane('scan').style.zIndex=250; // its own pane: the site's map filters are for the modern base maps
+  L.imageOverlay('../img/maps/'+x.id+'.jpg',whole,{pane:'overlayPane',zIndex:1}).addTo(m);m.getPane('overlayPane').style.zIndex=240;
+  var dpr=window.devicePixelRatio>1?1:0; // sharp screens take the next size up
+  var T=L.TileLayer.extend({
+    getTileUrl:function(c){var s=Math.pow(2,N-c.z-dpr),g=512*s,X=c.x*g,Y=c.y*g,w=Math.min(g,x.w-X),h=Math.min(g,x.h-Y);return x.iiif+'/'+X+','+Y+','+w+','+h+'/'+Math.ceil(w/s)+',/0/default.jpg'},
+    _isValidTile:function(c){var g=512*Math.pow(2,N-c.z-dpr);return c.x>=0&&c.y>=0&&c.x*g<x.w&&c.y*g<x.h}
+  });
+  new T('',{pane:'scan',tileSize:512/Math.pow(2,dpr),zoomOffset:dpr,minNativeZoom:2-dpr,minZoom:2-dpr,maxNativeZoom:N-dpr,maxZoom:N+1,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}).on('tileload',function(v){
+    // edge tiles are smaller than 512: keep their true size instead of stretching them
+    var t=v.tile,z=this._tileZoom+dpr,s=Math.pow(2,N-z),c=v.coords,g=512*s;t.style.width=Math.min(g,x.w-c.x*g)/s/Math.pow(2,dpr)+'px';t.style.height=Math.min(g,x.h-c.y*g)/s/Math.pow(2,dpr)+'px'}).addTo(m);
+  m.attributionControl.setPrefix('').addAttribution('<a href="'+E(x.item)+'">Library of Congress</a>');
+  m.fitBounds(whole);function floor(){m.setMinZoom(m.getBoundsZoom(whole))}floor();
+  m.on('focus',function(){m.scrollWheelZoom.enable()}).on('blur',function(){m.scrollWheelZoom.disable()});
+  window.IH_OM=m;
+  document.getElementById('look').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var k=b.dataset.k;m.flyToBounds(k==='all'?whole:area(x.look[+k].b),{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1});[].forEach.call(this.children,function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});var q=document.getElementById('ob').getBoundingClientRect();if(q.top<0||q.top>innerHeight*.5)document.getElementById('ob').scrollIntoView({block:'start',behavior:'smooth'})};
+  var fb=document.getElementById('full');function full(on){var c=m.getCenter(),z=m.getZoom(),was=z<=m.getMinZoom()+.01;document.documentElement.classList.toggle('om-on',on);fb.textContent=on?'Close':'Full screen';fb.setAttribute('aria-pressed',on);m.setMinZoom(-2);m.invalidateSize({animate:false});if(was)m.fitBounds(whole,{animate:false});else m.setView(c,z,{animate:false});floor()}
+  fb.onclick=function(){full(!document.documentElement.classList.contains('om-on'))};
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.documentElement.classList.contains('om-on'))full(false)});
+  addEventListener('resize',function(){var was=m.getZoom()<=m.getMinZoom()+.01;m.setMinZoom(-2);if(was)m.fitBounds(whole,{animate:false});floor()});
+});
+</script></body></html>

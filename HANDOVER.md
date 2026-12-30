@@ -202,3 +202,9 @@ Round tower (option 3 of six on the design canvas). Files in site/ root, linked 
 - Film and sound: six clips an era (three on phones) with "Show all". On a phone the page went from about 45 screens to about 10.
 - Already done before the review: muted tiles, era-coloured markers, portraits in People. Not found: "No photograph" text.
 - Next, if Richard agrees: more mapped places in Famine to Home Rule (21) and Two states (8). Irish toggle waits on its scope.
+
+## 30 Dec 2026: old maps (Richard's idea)
+
+- /old-maps/: ten maps from the Library of Congress with zoom, "Look closer" points and full screen; linked from the footer, the
+  all-eras map and three era homes (Conquest 1606, Ascendancy 1715, Famine 1893). Other eras have none yet: no maps of the right date.
+- If the Library's tile server is down, the 1500 px copy still shows.
