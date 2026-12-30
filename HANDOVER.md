@@ -2,6 +2,13 @@
 
 Read `CLAUDE.md` first. This file says where things stand.
 
+## 30 Dec 2026: history of adoption, unlisted
+
+- irishhistory.app/adoption/, asked for by Richard as a section not linked from the homepage. Seven parts, 63 dates, 47 places, two charts,
+  a guide to finding records north and south, 48 sources, all in English and Irish. How it works: CLAUDE.md, "Adoption section".
+- Anyone with the address can open it; it is only kept out of links and search. A password would be a separate job.
+- The Irish has not been checked by a fluent reader. Map positions are to the street or town.
+
 ## 27 Dec 2026: picture-led look tried live, then taken back
 
 - A picture-led redesign of the whole site was live for part of the day. Richard asked for the previous look back as the live site, so this is it.

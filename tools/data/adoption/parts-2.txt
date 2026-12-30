@@ -1,0 +1,168 @@
+@ abroad
+# Children sent abroad
+= Leanaí a cuireadh thar lear
+% At least 1638 children left the homes for adoption in other countries, most of them for the United States.
+= D'fhág 1638 leanbh ar a laghad na tithe lena n-uchtú i dtíortha eile, a bhformhór sna Stáit Aontaithe.
+
+## Who went, and where
+= Cé a chuaigh, agus cén áit
+The Commission traced 1638 children who left the homes it examined for adoption abroad. Of these, 1427 went to the United States, 149 to Great Britain, 39 to Northern Ireland and 5 to Canada. Sean Ross in Roscrea sent 508, Castlepollard 435, Pelletstown 367 and Bessborough 180. [mbhc]
+= Lorg an Coimisiún 1638 leanbh a d'fhág na tithe a scrúdaigh sé lena n-uchtú thar lear. Chuaigh 1427 díobh go dtí na Stáit Aontaithe, 149 go dtí an Bhreatain Mhór, 39 go Tuaisceart Éireann agus 5 go Ceanada. Chuir Sean Ross i Ros Cré 508 amach, Baile na gCros 435, Pelletstown 367 agus Bessborough 180.
+!chart abroad
+These are not all the children who went. Societies sent others straight from families or nurseries: St Patrick's Guild alone sent 643 between 1947 and 1967. [mbhc]
+= Ní hiad seo na leanaí uile a chuaigh. Chuir cumainn leanaí eile amach díreach ó theaghlaigh nó ó naíolanna: chuir St Patrick's Guild amháin 643 amach idir 1947 agus 1967.
+
+## Why America
+= Cén fáth Meiriceá
+After the Second World War many American couples wanted to adopt and there were few children to be had at home. Irish homes were full, and until 1953 there was no legal adoption in the Republic. The first years of the traffic had no rules beyond the need for a passport. [mbhc, okee]
+= Tar éis an Dara Cogadh Domhanda bhí go leor lánúineacha Meiriceánacha ag iarraidh uchtú agus ba bheag leanbh a bhí ar fáil sa bhaile. Bhí tithe na hÉireann lán, agus go dtí 1953 ní raibh uchtáil dhlíthiúil sa Phoblacht. Ní raibh aon riail ann sna chéad bhlianta ach gur theastaigh pas.
+
+## Who made the rules
+= Cé a rinne na rialacha
+No Irish law governed these adoptions. The Archbishop of Dublin and his adviser, Father Cecil Barrett, drew up conditions: the couple had to be practising Catholics, with a report on their home from Catholic Charities. The Commission noted that, strictly speaking, neither man had any right to be involved. [mbhx, mbhc]
+= Ní raibh aon dlí Éireannach i bhfeidhm ar na huchtálacha seo. Leag Ardeaspag Bhaile Átha Cliath agus a chomhairleoir, an tAthair Cecil Barrett, coinníollacha síos: bhí ar an lánúin a bheith ina gCaitlicigh chleachtacha, le tuairisc ar a dteach ó Catholic Charities. Thug an Coimisiún faoi deara nach raibh ceart ag ceachtar den bheirt, go docht daingean, a bheith páirteach ann.
+The Department of External Affairs took over much the same conditions for issuing passports. It began to count "adoption passports" in November 1950 and had issued 330 by October 1952. In 1956 and 1957 it emerged that county councils and health authorities, which were behind the adoptions from Tuam and Pelletstown, had never had the power to send children abroad. [mbhc, difp, difp2]
+= Ghlac an Roinn Gnóthaí Eachtracha leis na coinníollacha céanna nach mór chun pasanna a eisiúint. Thosaigh sí ag comhaireamh "pasanna uchtála" i mí na Samhna 1950 agus bhí 330 eisithe aici faoi Dheireadh Fómhair 1952. In 1956 agus 1957 tháinig sé chun solais nach raibh cumhacht riamh ag comhairlí contae ná ag údaráis sláinte, a bhí taobh thiar de na huchtálacha ó Thuaim agus ó Pelletstown, leanaí a chur thar lear.
+The 1952 Act did not end it. It banned taking a child under seven abroad, but with exceptions. In practice a child over one whose parents were not married could still go if the mother approved. The peak year for children from the homes was 1958, five years after the Act came in. [a1952, mbhc]
+= Níor chuir Acht 1952 deireadh leis. Chuir sé cosc ar leanbh faoi bhun seacht mbliana a thabhairt thar lear, ach bhí eisceachtaí ann. Go praiticiúil, d'fhéadfadh leanbh os cionn bliana nach raibh a thuismitheoirí pósta imeacht fós dá gceadódh an mháthair é. Ba in 1958 is mó leanaí a d'fhág na tithe, cúig bliana tar éis don Acht teacht i bhfeidhm.
+
+## Was money paid
+= Ar íocadh airgead
+It has long been said that large sums changed hands. The Commission wrote that the claims were impossible to prove or disprove. It had the papers of one adoption from the 1950s: 273 dollars for the airfare, and 142 dollars to Sean Ross, partly towards the fare of the adult who travelled with the child. Donations were certainly made. In 2021 the Special Rapporteur on Child Protection said that payments deserved to be investigated. [mbhx, illrep]
+= Tá sé ráite le fada gur malartaíodh suimeanna móra airgid. Scríobh an Coimisiún nárbh fhéidir na líomhaintí a chruthú ná a bhréagnú. Bhí páipéir aige faoi uchtáil amháin ó na 1950idí: 273 dollar ar an táille eitleáin, agus 142 dollar do Sean Ross, cuid de i leith tháille an duine fásta a thaistil leis an leanbh. Is cinnte gur tugadh síntiúis. In 2021 dúirt an Rapóirtéir Speisialta um Chosaint Leanaí gur chóir na híocaíochtaí a fhiosrú.
+
+## The end, and the files
+= An deireadh, agus na comhaid
+Numbers fell away in the 1960s as more couples in Ireland came forward to adopt. In March 1996 RTÉ reported that files on more than 1500 children sent to America between 1948 and 1962 had been found in the National Archives. For many of the people adopted, it was the first sign that there was a record to look for. [mbhc, rte96]
+= Laghdaigh na huimhreacha sna 1960idí de réir mar a tháinig níos mó lánúineacha in Éirinn chun cinn chun uchtú. I mí an Mhárta 1996 thuairiscigh RTÉ gur aimsíodh comhaid sa Chartlann Náisiúnta faoi bhreis is 1500 leanbh a cuireadh go Meiriceá idir 1948 agus 1962. Do go leor de na daoine a uchtaíodh, ba é sin an chéad chomhartha go raibh taifead ann le lorg.
+
+@ illegal
+# Illegal registrations
+= Clárú mídhleathach
+% Some births were registered as if the adopters were the birth parents. Many of those people have never been told.
+= Cláraíodh roinnt breitheanna amhail is gurbh iad na huchtálaithe na tuismitheoirí breithe. Níor insíodh riamh do go leor de na daoine sin é.
+
+## What it was
+= Cad a bhí ann
+In an illegal registration, the birth certificate itself is false. A baby was handed to a couple who registered the birth as their own, so no adoption was ever recorded and no file showed who the mother was. It has been a crime to register a birth falsely since an Act of 1874. [mbhc, illrep]
+= I gcás clárú mídhleathach, tá an teastas breithe féin bréagach. Tugadh leanbh do lánúin a chláraigh an bhreith mar a mbreith féin, agus mar sin níor taifeadadh aon uchtáil agus níor léirigh aon chomhad cérbh í an mháthair. Is coir é breith a chlárú go bréagach ó Acht in 1874.
+The people concerned have no adoption order to find and may have no idea that anything is wrong. Some learn it late in life, from a relative or a DNA test. Family medical history given to doctors in good faith may be someone else's. [illrep]
+= Níl ordú uchtála le haimsiú ag na daoine seo agus b'fhéidir nach bhfuil aon tuairim acu go bhfuil rud ar bith cearr. Faigheann cuid acu amach é go déanach sa saol, ó ghaol nó ó thástáil DNA. D'fhéadfadh gur stair leighis duine eile a thug siad go macánta dá ndochtúirí.
+
+## What the State knew
+= Cad a bhí ar eolas ag an Stát
+The Department of Health knew of cases from 1950. In 1954 the American embassy asked about children whose papers did not seem right, and the trail led to a private nursing home in Dublin. In the 1960s one case there reached court, and the Probation Act was applied. Officials noted 43 more registrations from the same home, between January 1960 and January 1963, that seemed to be false. They were not followed up. [mbhc, illrep]
+= Bhí cásanna ar eolas ag an Roinn Sláinte ó 1950. In 1954 chuir ambasáid Mheiriceá ceist faoi leanaí nach raibh an chuma cheart ar a gcuid páipéar, agus lean an lorg go teach banaltrais príobháideach i mBaile Átha Cliath. Sna 1960idí chuaigh cás amháin ón áit sin chun na cúirte, agus cuireadh an tAcht um Promhadh i bhfeidhm. Thug oifigigh 43 chlárú eile ón teach céanna faoi deara, idir Eanáir 1960 agus Eanáir 1963, a raibh an chuma orthu go raibh siad bréagach. Níor leanadh leo.
+St Patrick's Guild told the Adoption Board in 1992 of 74 cases marked in its own records. A woman whose son was registered in this way, Tressa Reeves, spent years asking for the truth before her story was published in 2010. An audit in 2011 found about 120 likely cases and then stopped for want of resources. [illrep]
+= D'inis St Patrick's Guild don Bhord Uchtála in 1992 faoi 74 chás a bhí marcáilte ina thaifid féin. Chaith bean ar cláraíodh a mac ar an gcaoi seo, Tressa Reeves, blianta ag iarraidh na fírinne sular foilsíodh a scéal in 2010. D'aimsigh iniúchadh in 2011 thart ar 120 cás dóchúil agus stad sé ansin de cheal acmhainní.
+
+## 2018 and after
+= 2018 agus ina dhiaidh
+When the Guild's files passed to the child and family agency, Tusla, staff found the words "adopted from birth" on some of them. On 29 May 2018 the government announced 126 confirmed cases. The number later rose to 151. [illrep, mbhc]
+= Nuair a chuaigh comhaid an Guild chuig an ngníomhaireacht leanaí agus teaghlaigh, Tusla, fuair an fhoireann na focail "adopted from birth" ar chuid acu. Ar 29 Bealtaine 2018 d'fhógair an rialtas 126 chás deimhnithe. D'ardaigh an líon go 151 ina dhiaidh sin.
+An independent review then checked a sample of other societies' files. Its report, published in March 2021, estimated that between 4900 and 18900 of the records held by Tusla might carry signs of an illegal registration, though such signs were not proof. It said the possible scale deserved further investigation. [shadow, illrep]
+= Sheiceáil athbhreithniú neamhspleách sampla de chomhaid cumann eile ansin. Mheas a thuarascáil, a foilsíodh i mí an Mhárta 2021, go bhféadfadh comharthaí de chlárú mídhleathach a bheith ar idir 4900 agus 18900 de na taifid atá ag Tusla, cé nár chruthúnas iad na comharthaí sin. Dúirt sí gur fiú an scála féideartha a fhiosrú tuilleadh.
+In September 2021 the Special Rapporteur, Conor O'Mahony, called for a dedicated tracing team, for the people affected to be told, and for a commission to establish the truth. The Birth Information and Tracing Act 2022 gave people who were illegally registered the same right to their records as adopted people. The scholars behind the Alternative Executive Summary say that the wider proposals have not been acted on. [illrep, a2022, alt]
+= I mí Mheán Fómhair 2021 d'iarr an Rapóirtéir Speisialta, Conor O'Mahony, foireann lorgaireachta ar leith, go n-inseofaí do na daoine lena mbaineann, agus coimisiún chun an fhírinne a shuíomh. Thug an tAcht um Fhaisnéis agus Rianú Breithe 2022 an ceart céanna chun a dtaifead do dhaoine a cláraíodh go mídhleathach is a thug sé do dhaoine uchtaithe. Deir na scoláirí taobh thiar den achoimre mhalartach nár gníomhaíodh ar na moltaí níos leithne.
+False registration was found in Northern Ireland too. The 2026 panel reported that some births at the northern homes had been falsely registered. [ni26]
+= Fuarthas clárú bréagach i dTuaisceart Éireann chomh maith. Thuairiscigh painéal 2026 gur cláraíodh roinnt breitheanna i dtithe an tuaiscirt go bréagach.
+
+@ records
+# Opening the records
+= Na taifid á n-oscailt
+% How closed files became a public question: campaigns, inquiries, a State apology and the right to know.
+= Conas a rinneadh ceist phoiblí de chomhaid dhúnta: feachtais, fiosrúcháin, leithscéal ón Stát agus an ceart chun eolais.
+
+## A closed system
+= Córas dúnta
+For most of the twentieth century an adopted person in either state had no right to see their original birth certificate. A government committee in Northern Ireland considered the idea in 1963 and turned it down. A review in the Republic recommended access in 1984, for future adoptions only, and the government did not accept even that. [ni26, mbhc]
+= Ar feadh fhormhór an fichiú haois ní raibh aon cheart ag duine uchtaithe i gceachtar den dá stát a theastas breithe bunaidh a fheiceáil. Phléigh coiste rialtais i dTuaisceart Éireann an smaoineamh in 1963 agus dhiúltaigh sé dó. Mhol athbhreithniú sa Phoblacht rochtain in 1984, d'uchtálacha amach anseo amháin, agus níor ghlac an rialtas leis sin féin.
+The north moved first. Since December 1987 adopted people there have been able to apply for their original birth certificate at 18. In the Republic the Supreme Court held in 1998 that a person has a right to know who their mother was, but one that must be weighed against her privacy, and for more than twenty years that balance kept most files shut. [ni26, illrep]
+= Ghluais an tuaisceart ar dtús. Ó mhí na Nollag 1987 is féidir le daoine uchtaithe ansin iarratas a dhéanamh ar a dteastas breithe bunaidh ag 18 mbliana d'aois. Sa Phoblacht chinn an Chúirt Uachtarach in 1998 go bhfuil ceart ag duine a fháil amach cérbh í a mháthair, ach go gcaithfear é a mheá in aghaidh a príobháideachais, agus ar feadh breis is fiche bliain choinnigh an chothromaíocht sin formhór na gcomhad dúnta.
+
+## People who would not let it rest
+= Daoine nár lig dó
+Adopted people and mothers organised. The Adopted People's Association and, from 2007, the Adoption Rights Alliance pressed for a legal right to records. A voluntary contact register opened in 2005, and nearly 8000 people had joined it by the end of 2008. [mbhc]
+= D'eagraigh daoine uchtaithe agus máithreacha iad féin. Bhrúigh an Adopted People's Association agus, ó 2007, an Adoption Rights Alliance ar son ceart dlí chun taifead. Osclaíodh clár deonach teagmhála in 2005, agus bhí beagnach 8000 duine air faoi dheireadh 2008.
+In Tuam a local historian, Catherine Corless, gathered the death certificates of the children who had died in the home and found no burial records for almost all of them. Her work became known across the world in 2014, and a Commission of Investigation was set up in 2015. In 2017 it confirmed that human remains lay in underground chambers on the site. [mbhc]
+= I dTuaim bhailigh staraí áitiúil, Catherine Corless, teastais bháis na leanaí a fuair bás sa teach agus ní bhfuair sí taifead adhlactha do bheagnach aon duine acu. Tháinig a cuid oibre chun solais ar fud an domhain in 2014, agus bunaíodh Coimisiún Imscrúdúcháin in 2015. In 2017 dheimhnigh sé go raibh taisí daonna i seomraí faoi thalamh ar an láthair.
+
+## Report and apology
+= Tuarascáil agus leithscéal
+The Commission's report was published on 12 January 2021. The next day the Taoiseach, Micheál Martin, apologised in the Dáil on behalf of the State to the mothers and children who had been in the homes. Many survivors welcomed the apology and rejected the report, above all what it said about adoption and forced work. [mbhc, apol, alt]
+= Foilsíodh tuarascáil an Choimisiúin ar 12 Eanáir 2021. An lá dár gcionn ghabh an Taoiseach, Micheál Martin, leithscéal sa Dáil thar ceann an Stáit leis na máithreacha agus na leanaí a bhí sna tithe. Chuir go leor marthanóirí fáilte roimh an leithscéal agus dhiúltaigh siad don tuarascáil, go háirithe an méid a dúirt sí faoin uchtáil agus faoi obair éigeantach.
+
+## The right to know, 2022
+= An ceart chun eolais, 2022
+The Birth Information and Tracing Act 2022 gave adopted people, and others separated from their parents as children, a full right to their birth certificate and early records. Records were opened to them on 3 October 2022. If a parent has asked for no contact, the person is told so in an information session, and is then given everything all the same. [a2022, aaireq]
+= Thug an tAcht um Fhaisnéis agus Rianú Breithe 2022 ceart iomlán do dhaoine uchtaithe, agus do dhaoine eile a scaradh óna dtuismitheoirí ina leanaí, chun a dteastais bhreithe agus a dtaifead luath. Osclaíodh na taifid dóibh ar 3 Deireadh Fómhair 2022. Má d'iarr tuismitheoir gan teagmháil a dhéanamh, insítear sin don duine i seisiún faisnéise, agus tugtar gach rud dó ina dhiaidh sin mar sin féin.
+
+## Payments, and who was left out
+= Íocaíochtaí, agus cé a fágadh amach
+A payment scheme for people who spent time in the homes opened in March 2024 and closes in March 2029. Anyone who was there only as a child must have stayed at least 180 days. About 34000 people can apply. About 24000 cannot, because they left before six months or were boarded out. By July 2026, 7385 people had applied and 5453 had been paid, on average 15500 euro. [a2023, it8]
+= Osclaíodh scéim íocaíochta do dhaoine a chaith tréimhse sna tithe i mí an Mhárta 2024 agus dúnfar í i mí an Mhárta 2029. Aon duine nach raibh ann ach ina leanbh, ní mór dó 180 lá ar a laghad a bheith caite ann aige. Tá thart ar 34000 duine i dteideal iarratas a dhéanamh. Níl thart ar 24000 ina dteideal, mar gur fhág siad roimh shé mhí nó gur cuireadh ar altram iad. Faoi Iúil 2026 bhí 7385 iarratas déanta agus 5453 duine íoctha, 15500 euro ar an meán.
+Adoption alone brings no payment. Someone placed from a hospital or a nursery, or through a society, without a long enough stay in a listed home has no claim under the scheme. [a2023]
+= Ní thugann uchtáil inti féin aon íocaíocht. Duine a cuireadh amach ó ospidéal nó ó naíolann, nó trí chumann, gan tréimhse sách fada i dteach atá ar an liosta, níl aon éileamh aige faoin scéim.
+
+## Northern Ireland: from research to inquiry
+= Tuaisceart Éireann: ó thaighde go fiosrúchán
+A university study in January 2021 was followed by a panel of experts working with survivors, and in 2022 by a law making it an offence to destroy records. The Truth Recovery Independent Panel then heard 284 testimonies and helped to digitise more than 5500 records. Its report of July 2026 made 70 recommendations. [ni21, ni26, teo]
+= I ndiaidh staidéir ollscoile i mí Eanáir 2021 tháinig painéal saineolaithe a d'oibrigh le marthanóirí, agus in 2022 dlí a rinne coir de thaifid a scriosadh. D'éist an Painéal Neamhspleách um Aisghabháil na Fírinne le 284 fhianaise ansin agus chabhraigh sé le breis is 5500 taifead a dhigitiú. Rinne a thuarascáil i mí Iúil 2026 70 moladh.
+The Act that sets up a public inquiry and a redress scheme became law on 7 October 2026. It covers mother and baby institutions, Magdalene laundries and workhouses between 1922 and 1995. [a2026ni]
+= Rinneadh dlí ar 7 Deireadh Fómhair 2026 den Acht a bhunaíonn fiosrúchán poiblí agus scéim sásaimh. Baineann sé le hinstitiúidí máithreacha is leanaí, neachtlanna Mhaigdiléana agus tithe na mbocht idir 1922 agus 1995.
+
+## Tuam now
+= Tuaim anois
+Excavation of the Tuam site began in the summer of 2025 under the Institutional Burials Act. By 4 December 2026 the remains of 130 infants had been recovered. Relatives can give DNA so that children may be identified. [a2022b, tuam26, odait]
+= Thosaigh tochailt láthair Thuama i samhradh 2025 faoin Acht um Adhlacthaí Institiúideacha. Faoin 4 Nollaig 2026 bhí taisí 130 naíonán aimsithe. Is féidir le gaolta DNA a thabhairt ionas go bhféadfaí leanaí a aithint.
+
+@ find
+# Finding records today
+= Taifid a aimsiú inniu
+% Which bodies hold what, north and south, and how to ask.
+= Cé na comhlachtaí a bhfuil na taifid acu, thuaidh agus theas, agus conas iad a iarraidh.
+
+## Before you start
+= Sula dtosaíonn tú
+Applying is free in the Republic, and you do not need a solicitor. What comes back differs a great deal: some people get a full file, others very little. It can help to have someone with you when it arrives. [aaireq]
+= Tá iarratas saor in aisce sa Phoblacht, agus ní gá dlíodóir a bheith agat. Tá difríocht mhór idir an méid a thagann ar ais: faigheann daoine áirithe comhad iomlán, agus daoine eile fíorbheagán. Is féidir gur chabhair é duine a bheith in éineacht leat nuair a thagann sé.
+Start with the state where the adoption was arranged. If a child was born on one side of the border and adopted on the other, ask on both. [ni26]
+= Tosaigh leis an stát inar socraíodh an uchtáil. Má rugadh leanbh ar thaobh amháin den teorainn agus gur uchtaíodh ar an taobh eile é, fiafraigh ar an dá thaobh.
+
+## The Republic, step by step
+= An Phoblacht, céim ar chéim
+* Who can ask: people who were adopted, boarded out, resident in a mother and baby or county home, or illegally registered. If the person has died, their children can ask. You can apply from 16, with some differences until you are 18. [aaireq, a2022]
+= Cé atá in ann iarraidh: daoine a uchtaíodh, a cuireadh ar altram, a chónaigh i dteach máithreacha is leanaí nó i dteach contae, nó a cláraíodh go mídhleathach. Má tá an duine marbh, is féidir lena leanaí iarraidh. Is féidir iarratas a dhéanamh ó 16 bliana d'aois, le difríochtaí áirithe go dtí 18.
+* Make a birth information request to the Adoption Authority of Ireland, with photo identification. It holds the State's adoption files and the records of several closed societies. [aaireq]
+= Déan iarratas ar fhaisnéis bhreithe chuig Údarás Uchtála na hÉireann, le haitheantas grianghraif. Tá comhaid uchtála an Stáit agus taifid roinnt cumann dúnta aige.
+* Make a second request to Tusla, the child and family agency, which holds most of the other societies' files. Ask both: each holds records the other may not. [aaireq]
+= Déan an dara hiarratas chuig Tusla, an ghníomhaireacht leanaí agus teaghlaigh, a bhfuil formhór chomhaid na gcumann eile aici. Iarr ar an mbeirt: tá taifid ag gach ceann acu nach bhfuil ag an gceann eile, b'fhéidir.
+* Expect an answer in about a month, or up to three months if the search is hard. You can ask for a review if you are refused. [a2022]
+= Bí ag súil le freagra i gceann tuairim is míosa, nó suas le trí mhí má tá an cuardach deacair. Is féidir athbhreithniú a iarraidh má dhiúltaítear duit.
+* If you want contact with relatives, or want to say that you do not, join the Contact Preference Register. The Adoption Authority and Tusla can also trace relatives for you. [a2022, birthinfo]
+= Más mian leat teagmháil le gaolta, nó más mian leat a rá nach mian, cláraigh ar Chlár na Roghanna Teagmhála. Is féidir leis an Údarás Uchtála agus le Tusla gaolta a lorg ar do shon freisin.
+* If you or your mother were in one of the homes, the archive of the Commission of Investigation, held by the Department of Children, may name you. The payment scheme has its own form and a freephone line, 1800 843 354. [birthinfo, pay, it9]
+= Má bhí tú féin nó do mháthair i gceann de na tithe, seans go bhfuil d'ainm i gcartlann an Choimisiúin Imscrúdúcháin, atá ag an Roinn Leanaí. Tá foirm dá cuid féin ag an scéim íocaíochta agus líne saorghlao, 1800 843 354.
+
+## Northern Ireland, step by step
+= Tuaisceart Éireann, céim ar chéim
+* At 18, apply to the General Register Office for Northern Ireland, at Colby House in Belfast, for your original birth certificate. Telephone 0300 200 7890. [guini]
+= Ag 18 mbliana d'aois, cuir iarratas chuig Oifig an Ard-Chláraitheora do Thuaisceart Éireann, i dTeach Colby i mBéal Feirste, ar do theastas breithe bunaidh. Teileafón 0300 200 7890.
+* If you were adopted before 18 December 1987 and do not know your birth details, you must first meet a counsellor. If you already know them, or were adopted later, you need not. [guini]
+= Má uchtaíodh thú roimh 18 Nollaig 1987 agus mura bhfuil sonraí do bhreithe ar eolas agat, ní mór duit bualadh le comhairleoir ar dtús. Má tá siad ar eolas agat cheana, nó má uchtaíodh thú ina dhiaidh sin, ní gá é.
+* The same office has a form that lets you ask the court which agency arranged the adoption. [guini]
+= Tá foirm ag an oifig chéanna a ligeann duit fiafraí den chúirt cén ghníomhaireacht a shocraigh an uchtáil.
+* Then ask that agency for the file. The five Health and Social Care Trusts hold their own. Family Care Adoption Services in Belfast holds or can reach the files of most Catholic societies and homes. Adoption Routes holds those of Church of Ireland bodies, among them Kennedy House and Hopedene. [guini]
+= Iarr an comhad ar an ngníomhaireacht sin ansin. Tá a gcomhaid féin ag na cúig Iontaobhas Sláinte agus Cúraim Shóisialta. Tá comhaid fhormhór na gcumann agus na dtithe Caitliceacha ag Family Care Adoption Services i mBéal Feirste, nó tá teacht aige orthu. Tá comhaid chomhlachtaí Eaglais na hÉireann ag Adoption Routes, ina measc Teach Kennedy agus Hopedene.
+* The Public Record Office of Northern Ireland holds the Malone Place records and digital copies of many others. The Adoption Contact Register puts adopted people and relatives in touch where both have joined. [guini]
+= Tá taifid Malone Place agus cóipeanna digiteacha de go leor taifead eile ag Oifig Taifead Poiblí Thuaisceart Éireann. Cuireann an Clár Teagmhála Uchtála daoine uchtaithe agus gaolta i dteagmháil lena chéile nuair atá an bheirt cláraithe.
+
+## If you were adopted from Ireland to another country
+= Más ó Éirinn go tír eile a uchtaíodh thú
+The right to records does not depend on where you live now. Apply to the Adoption Authority and to Tusla as above. Children who went to America usually needed a passport, so there may also be a file from the Department of External Affairs in the National Archives in Dublin. The adoption order itself was normally made by a court in the state where you grew up. [aaireq, mbhc]
+= Ní bhraitheann an ceart chun taifead ar an áit a bhfuil tú i do chónaí anois. Cuir iarratas chuig an Údarás Uchtála agus chuig Tusla mar atá thuas. De ghnáth bhí pas ag teastáil ó leanaí a chuaigh go Meiriceá, mar sin seans go bhfuil comhad ón Roinn Gnóthaí Eachtracha sa Chartlann Náisiúnta i mBaile Átha Cliath freisin. Cúirt sa stát inar tógadh thú a rinne an t-ordú uchtála féin de ghnáth.
+
+## Support
+= Tacaíocht
+In the Republic, the Samaritans answer at any hour on 116 123. In Northern Ireland the same number works, and the Victims and Survivors Service supports people affected by the homes on 028 9027 9100. [guini]
+= Sa Phoblacht, freagraíonn na Samáraigh ag am ar bith ar 116 123. Oibríonn an uimhir chéanna i dTuaisceart Éireann, agus tugann an tSeirbhís d'Íospartaigh agus do Mharthanóirí tacaíocht do dhaoine a ndearna na tithe difear dóibh ar 028 9027 9100.

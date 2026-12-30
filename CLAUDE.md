@@ -46,6 +46,8 @@ site/old-maps/        Old maps (30 Dec 2026): ten maps of Ireland, 1598 to 1893,
                       ?m=<id> opens one: our 1500 px copy (img/maps/) with 512 px tiles from the Library of Congress IIIF server on top,
                       loaded by the visitor. `look` = places to fly to, as fractions of the scan. Three era homes show one (.om-era).
                       Only scans the Library marks free to use and reuse. Say what is on the map; check it on the scan first.
+site/adoption/        History of adoption (30 Dec 2026). UNLISTED at Richard's wish: noindex, no link from any page, menu, search, sitemap or
+                      robots.txt; keep it that way. See "Adoption section" below.
 site/p/<Q>/ site/pl/<Q>/  static person and place pages joining every era (built, about 7900; do not edit by hand)
 site/404.html sitemap.xml robots.txt  404 page (wrangler not_found_handling) and search-engine files (sitemap built)
 tools/build_media.py  data/media.json from tools/data/media/clips.tsv (YouTube), audio.tsv (sound) and the era films.json links
@@ -179,6 +181,18 @@ wrangler.jsonc        assets-only config
 - Article summaries come from ga.wikipedia.org where it has the article (names.json `w`), else English.
 - Richard reviews the Irish. Terms to keep: Rialtas Dúchais, Éirí Amach na Cásca, Cogadh na Saoirse, Cogadh Cathartha, an Gorta Mór,
   Ré na Lochlannach, Deich mbliana na réabhlóide, Dhá stát, Na Trioblóidí agus an tsíocháin.
+
+## Adoption section (unlisted, 30 Dec 2026)
+
+- site/adoption/: seven parts (`?p=before|law|homes|abroad|illegal|records|find`), timeline/, map/, sources/. ad.js and ad.css are its own; its
+  accent is slate blue. Text, dates, places, figures and Irish are in tools/data/adoption/*.txt (English and Irish side by side);
+  `python3 tools/build_adoption.py` writes site/data/adoption/ and site/i18n/adoption.json, which only these pages load
+  (`<html data-i18n="adoption">`, read by lang.js). It is not part of tools/build_i18n.py or build_index.py.
+- Every paragraph, date and place carries source ids from sources.txt; the build stops on an unknown id, missing Irish, or if the yearly
+  figures don't add up to the published totals (45288 orders; 1638 sent abroad).
+- Figures only where a source gives them. No private person is named unless they told their story publicly. Consent is disputed: give the
+  Commission's view and its critics' side by side. Our own words; no text copied from the reports.
+- Goes out of date: payment scheme and Tuam figures, the northern inquiry, commencement of the NI 2022 Act, adoption orders each year.
 
 ## Design
 

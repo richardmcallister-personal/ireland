@@ -1,0 +1,8 @@
+# regular expression | Irish; $1 = as it is
+^Part (\d) of 7$|Cuid $1 de 7
+^([\d.]+) in (\d{4})$|$1 in $2
+^(\d+) places$|$1 áit
+^Source (\d+)$|Foinse $1
+^from (\d{4})$|ó $1
+^to (\d{4})$|go dtí $1
+^about (\d+)$|thart ar $1
