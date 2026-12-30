@@ -1,4 +1,4 @@
-@ before
+@ before dining
 # Before legal adoption
 = Roimh an uchtáil dhlíthiúil
 % From the fosterage of the law tracts to foundling hospitals, workhouses and children boarded out.
@@ -12,13 +12,16 @@ Fosterage tied families together. Foster parents answered for a child's wrongdoi
 = Cheangail an t-altramas teaghlaigh le chéile. Bhí na tuismitheoirí altrama freagrach as éagóir an linbh fad a bhí an leanbh leo, agus d'fhéadfadh go mbeadh dualgas ar an dalta fásta cabhrú leo ina seanaois. De réir na seanleabhar tháinig deireadh leis ag 14 bliana d'aois do chailíní agus 17 do bhuachaillí; tá staraithe fós ag plé cén aois ar thosaigh sé.
 It was not adoption as the word is used now. The child kept their own name, kin and inheritance. But the bond was close enough to change the language: the everyday Old Irish words for mammy and daddy, muime and aite, came to mean foster mother and foster father. [fost]
 = Níorbh ionann é agus uchtáil mar a thuigtear inniu í. Choinnigh an leanbh a ainm, a fhine agus a oidhreacht féin. Ach bhí an ceangal chomh dlúth sin gur athraigh sé an teanga: tháinig muime agus aite, na focail a bhí ag leanaí ar a máthair agus a n-athair sa tSean-Ghaeilge, chun an mháthair agus an t-athair altrama a chiallú.
+!img lawschool
 
 ## The foundling hospitals
 = Ospidéil na leanaí tréigthe
 Dublin's workhouse opened in 1704 and took in abandoned infants from 1730, when a cradle on a turning wheel was set in the gate so that a baby could be left without anyone being seen. In the first year 263 infants came. [fhuhf]
 = Osclaíodh teach na mbocht i mBaile Átha Cliath in 1704 agus ghlac sé le naíonáin thréigthe ó 1730, nuair a cuireadh cliabhán ar roth casta sa gheata ionas go bhféadfaí leanbh a fhágáil gan aon duine a fheiceáil. Tháinig 263 naíonán sa chéad bhliain.
+!img poorhouse
 Few lived. A parliamentary inquiry in 1797 found that of 25253 children who entered between 1784 and 1796, 11253 had died. The hospital was reorganised, yet of 51150 admitted between 1796 and 1826, 41524 are recorded as dying. Admissions were stopped after another inquiry in the late 1820s. [fhuhf, fhwp]
 = Is beag díobh a mhair. Fuair fiosrúchán parlaiminte in 1797 gur cailleadh 11253 den 25253 leanbh a tháinig isteach idir 1784 agus 1796. Atheagraíodh an t-ospidéal, ach den 51150 a glacadh isteach idir 1796 agus 1826, tá bás 41524 díobh ar taifead. Cuireadh stop le leanaí a ghlacadh isteach tar éis fiosrúcháin eile i ndeireadh na 1820idí.
+!img dining
 Cork had a foundling hospital from 1747. Before 1820 the two together took in about 2200 babies a year. The Dublin buildings later became the South Dublin Union workhouse, and the site is now St James's Hospital. [mbhc, fhwp]
 = Bhí ospidéal do leanaí tréigthe i gCorcaigh ó 1747. Roimh 1820 ghlac an dá cheann le chéile le thart ar 2200 leanbh sa bhliain. Rinneadh teach na mbocht Aontas Bhaile Átha Cliath Theas d'fhoirgnimh Bhaile Átha Cliath ina dhiaidh sin, agus is ann atá Ospidéal San Séamas anois.
 
@@ -26,6 +29,7 @@ Cork had a foundling hospital from 1747. Before 1820 the two together took in ab
 = Teach na mbocht agus altram
 From the 1840s the workhouse was the main public refuge for a single woman with a baby. She could leave only if she took the child with her, a rule that passed later to the county homes and to the mother and baby homes. [mbhc]
 = Ó na 1840idí i leith ba é teach na mbocht an príomhthearmann poiblí do bhean shingil a raibh leanbh aici. Ní raibh cead aici imeacht gan an leanbh a thabhairt léi, riail a lean ar aghaidh sna tithe contae agus sna tithe máithreacha is leanaí.
+!img bwyard bwdorm
 An Act of 1862 let workhouse guardians pay families to rear orphaned or deserted children. This was called boarding out. The age limit was 5 at first, then 10 from 1869 and 15 from 1898. In 1905 there were 2207 boarded-out children in Ireland, while 2764 children described as deserted or "illegitimate" were still in workhouses. [mbhc]
 = Le hAcht in 1862 bhí cead ag caomhnóirí thithe na mbocht teaghlaigh a íoc as dílleachtaí nó leanaí tréigthe a thógáil. Altram a tugadh air seo. 5 bliana d'aois an teorainn ar dtús, 10 mbliana ó 1869 agus 15 bliana ó 1898. In 1905 bhí 2207 leanbh ar altram in Éirinn, agus bhí 2764 leanbh ar tugadh "tréigthe" nó "neamhdhlisteanach" orthu fós i dtithe na mbocht.
 Other children were placed privately, or "nursed out", for a fee. Laws of 1897 and 1908 brought in inspection. In March 1902 a woman was appointed for the first time to inspect boarded-out children across the country. [mbhc]
@@ -38,7 +42,7 @@ Until the law changed, "adoption" in Ireland was a private arrangement. Societie
 Such an adoption gave nobody any legal right. The mother could ask for the child back, the family could hand the child back, and the child could not inherit. An inspector, Alice Litster, counted about 120 adoptions arranged by four Dublin societies in 1938 alone, and argued that the law should protect the families they made. [mbhc]
 = Níor thug uchtáil den sórt sin ceart dlí d'aon duine. D'fhéadfadh an mháthair an leanbh a iarraidh ar ais, d'fhéadfadh an teaghlach an leanbh a thabhairt ar ais, agus ní raibh ceart oidhreachta ag an leanbh. D'áirigh cigire, Alice Litster, thart ar 120 uchtáil a shocraigh ceithre chumann i mBaile Átha Cliath in 1938 amháin, agus d'áitigh sí gur cheart don dlí na teaghlaigh nua a chosaint.
 
-@ law
+@ law belcourts
 # The law, north and south
 = An dlí, thuaidh agus theas
 % Northern Ireland had adoption from 1930, the Republic from 1953. How each law began, and how each changed.
@@ -54,6 +58,7 @@ Massachusetts passed what is often called the first modern adoption law in 1851.
 = Tuaisceart Éireann: na cúirteanna a shocraíonn
 The Adoption of Children Act (Northern Ireland) 1929 took effect on 1 July 1930. A court made the order, with an independent guardian to speak for the child's interests, and informal adoptions already in being could be made legal. [ni26, a1929]
 = Tháinig Acht um Uchtáil Leanaí (Tuaisceart Éireann) 1929 i bhfeidhm ar 1 Iúil 1930. Cúirt a rinne an t-ordú, agus caomhnóir neamhspleách ann chun labhairt ar son an linbh. D'fhéadfaí uchtálacha neamhfhoirmiúla a bhí ann cheana a dhéanamh dlíthiúil.
+!img belcourts
 A second Act in 1950 brought in registered adoption societies, barred a mother's consent before her baby was six weeks old, and banned sending a child abroad for adoption without a licence. It also let a mother consent without being told who the adopters were. Private people could still arrange adoptions, and that was not stopped until the 1987 Order came into force in 1989. [ni26, o1987]
 = Thug an dara hAcht in 1950 cumainn uchtála chláraithe isteach, chuir sé cosc ar thoiliú na máthar sula raibh an leanbh sé seachtaine d'aois, agus chuir sé cosc ar leanbh a chur thar lear lena uchtú gan ceadúnas. Lig sé don mháthair toiliú freisin gan insint di cé hiad na huchtálaithe. Bhí cead fós ag daoine príobháideacha uchtálacha a shocrú, agus níor cuireadh stop leis sin go dtí go dtáinig Ordú 1987 i bhfeidhm in 1989.
 A new Act was passed in 2022, but in July 2026 the panel looking into the northern homes noted that its main adoption parts had still not been brought into force. [ni26, a2022ni]
@@ -65,6 +70,7 @@ The Department of Justice was unwilling through the 1930s and 1940s. In a memo o
 = Bhí drogall ar an Roinn Dlí agus Cirt sna 1930idí agus sna 1940idí. I meamram in 1938 bhí amhras uirthi go raibh aon fhíorghá leis. An reiligiún an cheist ba dheacra: bhí eagla ar chomhlachtaí Caitliceacha go n-uchtófaí leanaí amach as a gcreideamh, agus chuaigh airí agus oifigigh i gcomhairle le hArdeaspag Bhaile Átha Cliath, John Charles McQuaid, sula ngníomhóidís.
 The pressure came from outside. An Adoption Society was formed in 1948, and a joint committee of 17 women's societies, speaking for more than 50000 women, wrote to the minister the same year. In November 1950 the government of the day still refused to bring in a bill. [mbhc]
 = Tháinig an brú ón taobh amuigh. Bunaíodh Cumann Uchtála in 1948, agus scríobh comhchoiste de 17 gcumann ban, a labhair ar son breis is 50000 bean, chuig an aire an bhliain chéanna. I mí na Samhna 1950 dhiúltaigh rialtas an lae fós bille a thabhairt isteach.
+!who mcquaid costello boland
 In January 1952 the Catholic hierarchy said it could accept adoption with safeguards for religion. The Bill was introduced on 29 April, became law on 13 December and took effect on 1 January 1953. [mbhc, a1952]
 = I mí Eanáir 1952 dúirt an chliarlathas Caitliceach go bhféadfadh sí glacadh le huchtáil dá mbeadh cosaintí ann don reiligiún. Tugadh an Bille isteach ar 29 Aibreán, rinneadh dlí de ar 13 Nollaig agus tháinig sé i bhfeidhm ar 1 Eanáir 1953.
 
@@ -85,6 +91,7 @@ Court cases raised doubts about orders already made. The 1976 Act protected them
 = Tharraing cásanna cúirte amhras ar orduithe a bhí déanta cheana. Chosain Acht 1976 iad, agus dúirt sé go gcaithfí a rá le máithreacha go bhféadfaidís tarraingt siar. In 1979 cheadaigh vótálaithe leasú ar an mBunreacht ionas nach bhféadfaí ordú a chur ar ceal toisc nár chúirt an Bord.
 From 1988 a child could be adopted without the parents' agreement, but only where the High Court found a lasting failure of duty. In 1998, after a father won his case at the European Court of Human Rights, fathers who were not married to the mother gained a right to be consulted, and private placing with strangers was banned. [a1988, a1998]
 = Ó 1988 d'fhéadfaí leanbh a uchtú gan toiliú na dtuismitheoirí, ach amháin sa chás gur chinn an Ard-Chúirt gur theip orthu ina ndualgas go buan. In 1998, tar éis d'athair a chás a bhuachan sa Chúirt Eorpach um Chearta an Duine, fuair aithreacha nach raibh pósta leis an máthair ceart go rachfaí i gcomhairle leo, agus cuireadh cosc ar leanaí a chur chuig strainséirí go príobháideach.
+!img strasbourg
 The Adoption Act 2010 replaced all of this with one law, set up the Adoption Authority of Ireland and brought in the Hague Convention on adoption between countries. An amendment approved in 2012 put children's rights in the Constitution, and since 2017 civil partners and couples who have lived together for three years can adopt. [a2010, c2012, a2017]
 = Chuir Acht 2010 dlí amháin in áit an iomláin, bhunaigh sé Údarás Uchtála na hÉireann agus thug sé isteach Coinbhinsiún na Háige ar uchtáil idir tíortha. Chuir leasú a ceadaíodh in 2012 cearta leanaí sa Bhunreacht, agus ó 2017 tá cead ag páirtnéirí sibhialta agus ag lánúineacha atá ina gcónaí le chéile le trí bliana uchtú.
 
@@ -96,7 +103,7 @@ Orders peaked at 1493 in 1967, when adoptions came to 97 per cent of the number 
 Adoption in Ireland is now mostly within families. Of 101 orders in 2025, 50 were by a step-parent, 38 by long-term foster carers, 7 by relatives and 5 were infant adoptions. Between 1991 and 2024 the State also recognised 8979 adoptions made abroad. [aai, aai24]
 = Laistigh de theaghlaigh is mó a dhéantar uchtáil in Éirinn anois. As 101 ordú in 2025, rinne leastuismitheoir 50 díobh, cúramóirí altrama fadtéarmacha 38 agus gaolta 7, agus ba naíonáin a uchtaíodh i 5 chás. Idir 1991 agus 2024 d'aithin an Stát 8979 uchtáil a rinneadh thar lear freisin.
 
-@ homes
+@ homes srgates
 # The homes and the societies
 = Na tithe agus na cumainn
 % Who ran the mother and baby homes and the adoption societies, where they were, and the argument about consent.
@@ -108,8 +115,10 @@ After 1922 the new state moved unmarried mothers out of the workhouses, by then 
 = Tar éis 1922 bhog an stát nua máithreacha neamhphósta as tithe na mbocht, ar tugadh tithe contae orthu faoin am sin, isteach i dtithe ar leith. Scrúdaigh an Coimisiún Imscrúdúcháin 14 cinn díobh seo agus sampla de cheithre theach contae, ó 1922 go 1998. Chuaigh thart ar 56000 bean agus 57000 leanbh tríothu. Fuair thart ar 9000 de na leanaí bás, tuairim is 15 faoin gcéad.
 Three of the largest, Bessborough, Sean Ross and Castlepollard, were run by the Congregation of the Sacred Hearts of Jesus and Mary. Tuam was owned by Galway county council and run by the Bon Secours sisters. Pelletstown in Dublin belonged to the local authority and was staffed by the Daughters of Charity. The Bethany Home and Denny House were Protestant. Regina Coeli, run by the Legion of Mary, stood apart because it helped mothers to keep their children. [mbhx]
 = Ba é Comhthionól Chroíthe Ró-Naofa Íosa agus Mhuire a bhí i mbun trí cinn de na tithe ba mhó, Bessborough, Sean Ross agus Baile na gCros. Ba le comhairle contae na Gaillimhe teach Thuama agus siúracha Bon Secours a bhí á reáchtáil. Leis an údarás áitiúil a bhain Pelletstown i mBaile Átha Cliath agus ba iad Iníonacha na Carthanachta a bhí ag obair ann. Tithe Protastúnacha ab ea Teach Bethany agus Teach Denny. Bhí difríocht ag baint le Regina Coeli, a bhí á reáchtáil ag Léigiún Mhuire, mar gur chabhraigh sé le máithreacha a leanaí a choinneáil.
+!img srgates srchapel
 Before 1953 many children left for boarding out, for work or for another institution. After that, adoption became the main way out. [mbhx]
 = Roimh 1953 d'fhág go leor leanaí le dul ar altram, chun oibre nó go hinstitiúid eile. Ina dhiaidh sin, ba í an uchtáil an príomhbhealach amach.
+!img legion
 
 ## The homes in Northern Ireland
 = Na tithe i dTuaisceart Éireann
@@ -117,6 +126,7 @@ The northern homes were run by churches, charities and welfare authorities. The 
 = Eaglaisí, carthanais agus údaráis leasa a bhí i mbun thithe an tuaiscirt. D'áirigh an painéal a thuairiscigh in 2026 beagán os cionn 12000 iontráil sna hinstitiúidí máithreacha is leanaí idir 1922 agus 1995. Ba iad Malone Place agus Teach Thorndale de chuid Arm an tSlánaithe i mBéal Feirste, agus dhá theach Shiúracha an Aoire Mhaith, Marianvale san Iúr agus Marianville i mBéal Feirste, na cinn ba mhó sna taifid atá tagtha slán.
 Most babies went on to a baby home, and many of those crossed the border. The panel traced 225 babies from Marianvale in Newry to the Republic, 111 of them to the baby home at Stamullen in County Meath, and 190 from Marianville. At Nazareth House in Fahan, County Donegal, nearly half of the 1820 babies admitted between 1940 and 1995 came from Northern Ireland. Many were adopted in one state after being born in the other, and the panel said it was troubled by how little proof there was that the law had been followed. [ni26]
 = Chuaigh formhór na naíonán ar aghaidh go teach leanaí, agus thrasnaigh go leor díobh an teorainn. Lorg an painéal 225 naíonán ó Marianvale san Iúr a chuaigh go dtí an Phoblacht, 111 díobh go dtí an teach leanaí i Steach Maoilín i gContae na Mí, agus 190 ó Marianville. I dTeach Nazareth i bhFathain, Contae Dhún na nGall, ba ó Thuaisceart Éireann beagnach leath den 1820 naíonán a glacadh isteach idir 1940 agus 1995. Uchtaíodh go leor i stát amháin tar éis a mbreithe sa stát eile, agus dúirt an painéal gur ábhar imní a laghad cruthúnais a bhí ann gur leanadh an dlí.
+!img fahan
 !map
 
 ## The adoption societies

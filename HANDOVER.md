@@ -3,6 +3,7 @@
 Read `CLAUDE.md` first. This file says where things stand.
 
 ## 30 Dec 2026: history of adoption, unlisted
+- 30 Dec 2026: 35 credited pictures added to the adoption section (parts, map, timeline, Sources). No free photo found of Bessborough, the Castlepollard home, the northern homes, Philomena Lee or Catherine Corless.
 
 - irishhistory.app/adoption/, asked for by Richard as a section not linked from the homepage. Seven parts, 63 dates, 47 places, two charts,
   a guide to finding records north and south, 48 sources, all in English and Irish. How it works: CLAUDE.md, "Adoption section".

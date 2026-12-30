@@ -1,31 +1,31 @@
-# sort year | date shown | where: r Republic (and all Ireland before 1921), n Northern Ireland | text || Irish | sources
-700|about 700|r|A law tract, Cáin Íarraith, sets out the rules of fosterage. || Leagann téacs dlí, Cáin Íarraith, rialacha an altramais amach.|fost
-1730|1730|r|Dublin's workhouse begins to take in foundlings, through a cradle in the gate. || Tosaíonn teach na mbocht i mBaile Átha Cliath ag glacadh le leanaí tréigthe, trí chliabhán sa gheata.|fhuhf
+# sort year | date shown | where: r Republic (and all Ireland before 1921), n Northern Ireland | text || Irish | sources | picture (optional)
+700|about 700|r|A law tract, Cáin Íarraith, sets out the rules of fosterage. || Leagann téacs dlí, Cáin Íarraith, rialacha an altramais amach.|fost|lawschool
+1730|1730|r|Dublin's workhouse begins to take in foundlings, through a cradle in the gate. || Tosaíonn teach na mbocht i mBaile Átha Cliath ag glacadh le leanaí tréigthe, trí chliabhán sa gheata.|fhuhf|poorhouse
 1747|1747|r|A foundling hospital opens in Cork. || Osclaítear ospidéal do leanaí tréigthe i gCorcaigh.|mbhc
-1797|April 1797|r|A parliamentary inquiry reports on the deaths of infants at the Dublin Foundling Hospital. || Tuairiscíonn fiosrúchán parlaiminte ar bhásanna naíonán in Ospidéal na Leanaí Tréigthe i mBaile Átha Cliath.|fhuhf
-1862|1862|r|Workhouse guardians are allowed to board orphaned and deserted children out with families. || Tugtar cead do chaomhnóirí thithe na mbocht dílleachtaí agus leanaí tréigthe a chur ar altram le teaghlaigh.|mbhc
+1797|April 1797|r|A parliamentary inquiry reports on the deaths of infants at the Dublin Foundling Hospital. || Tuairiscíonn fiosrúchán parlaiminte ar bhásanna naíonán in Ospidéal na Leanaí Tréigthe i mBaile Átha Cliath.|fhuhf|dining
+1862|1862|r|Workhouse guardians are allowed to board orphaned and deserted children out with families. || Tugtar cead do chaomhnóirí thithe na mbocht dílleachtaí agus leanaí tréigthe a chur ar altram le teaghlaigh.|mbhc|bwyard
 1874|1874|r|A new Act makes false registration of a birth a crime. || Déanann Acht nua coir de bhreith a chlárú go bréagach.|mbhc
 1902|March 1902|r|The first woman is appointed to inspect boarded-out children. || Ceaptar an chéad bhean chun leanaí ar altram a iniúchadh.|mbhc
 1911|1911|r|St Patrick's Guild is founded in Dublin. || Bunaítear St Patrick's Guild i mBaile Átha Cliath.|mbhx
 1913|1913|r|The Catholic Protection and Rescue Society is founded in Dublin. || Bunaítear an Catholic Protection and Rescue Society i mBaile Átha Cliath.|mbhc
 1922|1922|r|The Bethany Home and Bessborough open. || Osclaítear Teach Bethany agus Bessborough.|mbhx
-1925|1925|r|The children's home at Tuam opens in the old workhouse. || Osclaítear teach na leanaí i dTuaim sa sean-teach na mbocht.|mbhx
+1925|1925|r|The children's home at Tuam opens in the old workhouse. || Osclaítear teach na leanaí i dTuaim sa sean-teach na mbocht.|mbhx|tuammap
 1929|19 December 1929|n|The Adoption of Children Act (Northern Ireland) becomes law, the first on the island. || Déantar dlí den Acht um Uchtáil Leanaí (Tuaisceart Éireann), an chéad cheann ar an oileán.|ni26
-1930|1 July 1930|n|Courts in Northern Ireland begin to make adoption orders. || Tosaíonn cúirteanna i dTuaisceart Éireann ag déanamh orduithe uchtála.|ni26
-1931|1931|r|Sean Ross opens at Roscrea. || Osclaítear Sean Ross i Ros Cré.|mbhx
+1930|1 July 1930|n|Courts in Northern Ireland begin to make adoption orders. || Tosaíonn cúirteanna i dTuaisceart Éireann ag déanamh orduithe uchtála.|ni26|belcourts
+1931|1931|r|Sean Ross opens at Roscrea. || Osclaítear Sean Ross i Ros Cré.|mbhx|srgates
 1935|1935|r|Castlepollard opens. || Osclaítear teach Bhaile na gCros.|mbhx
 1938|August 1938|r|A Department of Justice memo argues against an adoption law. || Áitíonn meamram ón Roinn Dlí agus Cirt i gcoinne dlí uchtála.|mbhc
 1939|December 1939|r|The inspector Alice Litster calls for adoption to be made legal. || Iarrann an cigire Alice Litster go ndéanfaí an uchtáil dlíthiúil.|mbhc
 1948|1948|r|The Adoption Society of Ireland is formed to press for a law. || Bunaítear Cumann Uchtála na hÉireann chun brú a chur ar son dlí.|mbhc
 1950|1950|n|A new Act brings in registered societies, a six-week rule for consent and a ban on sending children abroad without a licence. || Tugann Acht nua cumainn chláraithe isteach, riail sé seachtaine do thoiliú agus cosc ar leanaí a chur thar lear gan ceadúnas.|ni26
-1950.8|November 1950|r|External Affairs starts to count passports issued to children leaving for adoption. || Tosaíonn an Roinn Gnóthaí Eachtracha ag comhaireamh pasanna do leanaí atá ag imeacht lena n-uchtú.|mbhc
-1950.9|November 1950|r|The Minister for Justice refuses to bring in an adoption bill. || Diúltaíonn an tAire Dlí agus Cirt bille uchtála a thabhairt isteach.|mbhc
+1950.8|November 1950|r|External Affairs starts to count passports issued to children leaving for adoption. || Tosaíonn an Roinn Gnóthaí Eachtracha ag comhaireamh pasanna do leanaí atá ag imeacht lena n-uchtú.|mbhc|iveagh
+1950.9|November 1950|r|The Minister for Justice refuses to bring in an adoption bill. || Diúltaíonn an tAire Dlí agus Cirt bille uchtála a thabhairt isteach.|mbhc|costello
 1952|January 1952|r|The Catholic hierarchy says it can accept adoption if religion is safeguarded. || Deir an chliarlathas Caitliceach go bhféadfadh sí glacadh le huchtáil má chosnaítear an reiligiún.|mbhc
-1952.9|13 December 1952|r|The Adoption Act becomes law. || Déantar dlí den Acht Uchtála.|a1952
+1952.9|13 December 1952|r|The Adoption Act becomes law. || Déantar dlí den Acht Uchtála.|a1952|boland
 1953|1 January 1953|r|Legal adoption begins in the Republic. The new Adoption Board makes 381 orders in its first year. || Tosaíonn uchtáil dhlíthiúil sa Phoblacht. Déanann an Bord Uchtála nua 381 ordú ina chéad bhliain.|aai
-1954|1954|r|The American embassy asks about false birth registrations linked to a Dublin nursing home. || Cuireann ambasáid Mheiriceá ceist faoi chlárú bréagach a bhain le teach banaltrais i mBaile Átha Cliath.|mbhc, illrep
+1954|1954|r|The American embassy asks about false birth registrations linked to a Dublin nursing home. || Cuireann ambasáid Mheiriceá ceist faoi chlárú bréagach a bhain le teach banaltrais i mBaile Átha Cliath.|mbhc, illrep|customhouse
 1957|1957|r|Galway county council tells American couples that it can no longer arrange adoptions. || Insíonn comhairle contae na Gaillimhe do lánúineacha Meiriceánacha nach féidir léi uchtálacha a shocrú a thuilleadh.|mbhc
-1958|1958|r|113 children leave the homes for adoption abroad, the highest known number in one year. || Fágann 113 leanbh na tithe lena n-uchtú thar lear, an líon is airde atá ar eolas in aon bhliain.|mbhc
+1958|1958|r|113 children leave the homes for adoption abroad, the highest known number in one year. || Fágann 113 leanbh na tithe lena n-uchtú thar lear, an líon is airde atá ar eolas in aon bhliain.|mbhc|twa
 1961|1961|r|The Tuam home closes. || Dúntar teach Thuama.|mbhx
 1963|1963|n|A government committee counts 1409 applications to adopt in five years, and advises against opening birth records to adults. || Áiríonn coiste rialtais 1409 iarratas ar uchtú i gcúig bliana, agus molann sé gan taifid bhreithe a oscailt do dhaoine fásta.|ni26
 1964|February 1964|r|A new Act lets some children be adopted whose parents have since married. || Ligeann Acht nua roinnt leanaí a uchtú a bhfuil a dtuismitheoirí pósta ó shin.|a1964
@@ -41,7 +41,7 @@
 1989|1 October 1989|n|The 1987 Order takes effect and ends adoptions arranged by private individuals. || Tagann Ordú 1987 i bhfeidhm agus cuireann sé deireadh le huchtálacha a shocraíonn daoine príobháideacha.|ni26
 1991|30 May 1991|r|The Republic recognises adoptions made abroad. || Aithníonn an Phoblacht uchtálacha a rinneadh thar lear.|a1991
 1992|1992|r|St Patrick's Guild tells the Adoption Board of 74 illegal registrations in its records. || Insíonn St Patrick's Guild don Bhord Uchtála faoi 74 chlárú mídhleathach ina thaifid.|illrep
-1996|March 1996|r|Files on more than 1500 children sent to America are found in the National Archives. || Aimsítear comhaid faoi bhreis is 1500 leanbh a cuireadh go Meiriceá sa Chartlann Náisiúnta.|rte96
+1996|March 1996|r|Files on more than 1500 children sent to America are found in the National Archives. || Aimsítear comhaid faoi bhreis is 1500 leanbh a cuireadh go Meiriceá sa Chartlann Náisiúnta.|rte96|natarch
 1998|29 April 1998|r|Unmarried fathers gain a right to be consulted before an adoption. || Faigheann aithreacha neamhphósta ceart go rachfaí i gcomhairle leo roimh uchtáil.|a1998
 2005|2005|r|A voluntary contact register opens. || Osclaítear clár deonach teagmhála.|mbhc
 2010|2010|r|One Act replaces all the earlier ones and sets up the Adoption Authority of Ireland. || Cuirtear Acht amháin in áit na gceann roimhe agus bunaítear Údarás Uchtála na hÉireann.|a2010
@@ -50,15 +50,15 @@
 2015|2015|r|The Commission of Investigation into Mother and Baby Homes is set up. || Bunaítear an Coimisiún Imscrúdúcháin um Árais Máithreacha agus Naíonán.|mbhc
 2017|March 2017|r|The Commission confirms human remains at the Tuam site. || Deimhníonn an Coimisiún go bhfuil taisí daonna ar láthair Thuama.|mbhc
 2017.5|19 July 2017|r|Civil partners and couples who live together can adopt. || Tá cead ag páirtnéirí sibhialta agus ag lánúineacha a chónaíonn le chéile uchtú.|a2017
-2018|29 May 2018|r|The government announces 126 confirmed illegal registrations by St Patrick's Guild. || Fógraíonn an rialtas 126 chlárú mídhleathach deimhnithe ag St Patrick's Guild.|illrep
+2018|29 May 2018|r|The government announces 126 confirmed illegal registrations by St Patrick's Guild. || Fógraíonn an rialtas 126 chlárú mídhleathach deimhnithe ag St Patrick's Guild.|illrep|zappone
 2021|12 January 2021|r|The Commission's final report is published. || Foilsítear tuarascáil deiridh an Choimisiúin.|mbhc
-2021.1|13 January 2021|r|The Taoiseach apologises in the Dáil on behalf of the State. || Gabhann an Taoiseach leithscéal sa Dáil thar ceann an Stáit.|apol
+2021.1|13 January 2021|r|The Taoiseach apologises in the Dáil on behalf of the State. || Gabhann an Taoiseach leithscéal sa Dáil thar ceann an Stáit.|apol|martin
 2021.2|January 2021|n|A university study of the northern homes is published. || Foilsítear staidéar ollscoile ar thithe an tuaiscirt.|ni21
 2021.3|March 2021|r|A review of sample files finds possible signs of illegal registration in other societies' records. || Aimsíonn athbhreithniú ar shampla de chomhaid comharthaí féideartha de chlárú mídhleathach i dtaifid cumann eile.|shadow
-2022|3 October 2022|r|Birth and early life records are opened to adopted people under the Birth Information and Tracing Act. || Osclaítear taifid bhreithe agus luathshaoil do dhaoine uchtaithe faoin Acht um Fhaisnéis agus Rianú Breithe.|a2022
+2022|3 October 2022|r|Birth and early life records are opened to adopted people under the Birth Information and Tracing Act. || Osclaítear taifid bhreithe agus luathshaoil do dhaoine uchtaithe faoin Acht um Fhaisnéis agus Rianú Breithe.|a2022|ogorman
 2022.1|2022|n|A law makes it an offence to destroy records of the homes, and a new adoption Act is passed. || Déanann dlí coir de thaifid na dtithe a scriosadh, agus ritear Acht nua uchtála.|ni26, a2022ni
 2024|March 2024|r|The payment scheme for people who were in the homes opens. || Osclaítear an scéim íocaíochta do dhaoine a bhí sna tithe.|it8
-2025|July 2025|r|The excavation at Tuam begins. || Tosaíonn an tochailt i dTuaim.|tuam26
+2025|July 2025|r|The excavation at Tuam begins. || Tosaíonn an tochailt i dTuaim.|tuam26|tuam
 2026|July 2026|n|The Truth Recovery Independent Panel publishes its final report, with 70 recommendations. || Foilsíonn an Painéal Neamhspleách um Aisghabháil na Fírinne a thuarascáil deiridh, le 70 moladh.|ni26
 2026.5|7 October 2026|n|The Act for a public inquiry and redress scheme becomes law. || Déantar dlí den Acht a bhunaíonn fiosrúchán poiblí agus scéim sásaimh.|a2026ni
 2026.9|4 December 2026|r|The number of infants recovered at Tuam reaches 130. || Sroicheann líon na naíonán atá aimsithe i dTuaim 130.|tuam26

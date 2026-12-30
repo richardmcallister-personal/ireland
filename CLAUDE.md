@@ -190,6 +190,10 @@ wrangler.jsonc        assets-only config
   (`<html data-i18n="adoption">`, read by lang.js). It is not part of tools/build_i18n.py or build_index.py.
 - Every paragraph, date and place carries source ids from sources.txt; the build stops on an unknown id, missing Irish, or if the yearly
   figures don't add up to the published totals (45288 orders; 1638 sent abroad).
+- Pictures (30 Dec 2026): `images.txt` (file, maker, licence, alt and caption in both languages, size). Commons files are shown from Commons, the Sean Ross
+  ones from Flickr (CC BY-NC, so only while the site carries no ads). `!img a b` or `!who a b` in the parts files places them; the last column of
+  places.txt and timeline.txt and the second word of an `@` line name one. All are credited beside the picture and on the section's Sources page. The build
+  stops on an unused or unknown one. Say so when a picture is of the town and not the home; no identifiable children, no private graves.
 - Figures only where a source gives them. No private person is named unless they told their story publicly. Consent is disputed: give the
   Commission's view and its critics' side by side. Our own words; no text copied from the reports.
 - Goes out of date: payment scheme and Tuam figures, the northern inquiry, commencement of the NI 2022 Act, adoption orders each year.

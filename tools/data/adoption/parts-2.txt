@@ -1,4 +1,4 @@
-@ abroad
+@ abroad twa
 # Children sent abroad
 = Leanaí a cuireadh thar lear
 % At least 1638 children left the homes for adoption in other countries, most of them for the United States.
@@ -16,6 +16,7 @@ These are not all the children who went. Societies sent others straight from fam
 = Cén fáth Meiriceá
 After the Second World War many American couples wanted to adopt and there were few children to be had at home. Irish homes were full, and until 1953 there was no legal adoption in the Republic. The first years of the traffic had no rules beyond the need for a passport. [mbhc, okee]
 = Tar éis an Dara Cogadh Domhanda bhí go leor lánúineacha Meiriceánacha ag iarraidh uchtú agus ba bheag leanbh a bhí ar fáil sa bhaile. Bhí tithe na hÉireann lán, agus go dtí 1953 ní raibh uchtáil dhlíthiúil sa Phoblacht. Ní raibh aon riail ann sna chéad bhlianta ach gur theastaigh pas.
+!img twa
 
 ## Who made the rules
 = Cé a rinne na rialacha
@@ -23,6 +24,7 @@ No Irish law governed these adoptions. The Archbishop of Dublin and his adviser,
 = Ní raibh aon dlí Éireannach i bhfeidhm ar na huchtálacha seo. Leag Ardeaspag Bhaile Átha Cliath agus a chomhairleoir, an tAthair Cecil Barrett, coinníollacha síos: bhí ar an lánúin a bheith ina gCaitlicigh chleachtacha, le tuairisc ar a dteach ó Catholic Charities. Thug an Coimisiún faoi deara nach raibh ceart ag ceachtar den bheirt, go docht daingean, a bheith páirteach ann.
 The Department of External Affairs took over much the same conditions for issuing passports. It began to count "adoption passports" in November 1950 and had issued 330 by October 1952. In 1956 and 1957 it emerged that county councils and health authorities, which were behind the adoptions from Tuam and Pelletstown, had never had the power to send children abroad. [mbhc, difp, difp2]
 = Ghlac an Roinn Gnóthaí Eachtracha leis na coinníollacha céanna nach mór chun pasanna a eisiúint. Thosaigh sí ag comhaireamh "pasanna uchtála" i mí na Samhna 1950 agus bhí 330 eisithe aici faoi Dheireadh Fómhair 1952. In 1956 agus 1957 tháinig sé chun solais nach raibh cumhacht riamh ag comhairlí contae ná ag údaráis sláinte, a bhí taobh thiar de na huchtálacha ó Thuaim agus ó Pelletstown, leanaí a chur thar lear.
+!img iveagh
 The 1952 Act did not end it. It banned taking a child under seven abroad, but with exceptions. In practice a child over one whose parents were not married could still go if the mother approved. The peak year for children from the homes was 1958, five years after the Act came in. [a1952, mbhc]
 = Níor chuir Acht 1952 deireadh leis. Chuir sé cosc ar leanbh faoi bhun seacht mbliana a thabhairt thar lear, ach bhí eisceachtaí ann. Go praiticiúil, d'fhéadfadh leanbh os cionn bliana nach raibh a thuismitheoirí pósta imeacht fós dá gceadódh an mháthair é. Ba in 1958 is mó leanaí a d'fhág na tithe, cúig bliana tar éis don Acht teacht i bhfeidhm.
 
@@ -35,8 +37,9 @@ It has long been said that large sums changed hands. The Commission wrote that t
 = An deireadh, agus na comhaid
 Numbers fell away in the 1960s as more couples in Ireland came forward to adopt. In March 1996 RTÉ reported that files on more than 1500 children sent to America between 1948 and 1962 had been found in the National Archives. For many of the people adopted, it was the first sign that there was a record to look for. [mbhc, rte96]
 = Laghdaigh na huimhreacha sna 1960idí de réir mar a tháinig níos mó lánúineacha in Éirinn chun cinn chun uchtú. I mí an Mhárta 1996 thuairiscigh RTÉ gur aimsíodh comhaid sa Chartlann Náisiúnta faoi bhreis is 1500 leanbh a cuireadh go Meiriceá idir 1948 agus 1962. Do go leor de na daoine a uchtaíodh, ba é sin an chéad chomhartha go raibh taifead ann le lorg.
+!img natarch
 
-@ illegal
+@ illegal customhouse
 # Illegal registrations
 = Clárú mídhleathach
 % Some births were registered as if the adopters were the birth parents. Many of those people have never been told.
@@ -53,6 +56,7 @@ The people concerned have no adoption order to find and may have no idea that an
 = Cad a bhí ar eolas ag an Stát
 The Department of Health knew of cases from 1950. In 1954 the American embassy asked about children whose papers did not seem right, and the trail led to a private nursing home in Dublin. In the 1960s one case there reached court, and the Probation Act was applied. Officials noted 43 more registrations from the same home, between January 1960 and January 1963, that seemed to be false. They were not followed up. [mbhc, illrep]
 = Bhí cásanna ar eolas ag an Roinn Sláinte ó 1950. In 1954 chuir ambasáid Mheiriceá ceist faoi leanaí nach raibh an chuma cheart ar a gcuid páipéar, agus lean an lorg go teach banaltrais príobháideach i mBaile Átha Cliath. Sna 1960idí chuaigh cás amháin ón áit sin chun na cúirte, agus cuireadh an tAcht um Promhadh i bhfeidhm. Thug oifigigh 43 chlárú eile ón teach céanna faoi deara, idir Eanáir 1960 agus Eanáir 1963, a raibh an chuma orthu go raibh siad bréagach. Níor leanadh leo.
+!img customhouse
 St Patrick's Guild told the Adoption Board in 1992 of 74 cases marked in its own records. A woman whose son was registered in this way, Tressa Reeves, spent years asking for the truth before her story was published in 2010. An audit in 2011 found about 120 likely cases and then stopped for want of resources. [illrep]
 = D'inis St Patrick's Guild don Bhord Uchtála in 1992 faoi 74 chás a bhí marcáilte ina thaifid féin. Chaith bean ar cláraíodh a mac ar an gcaoi seo, Tressa Reeves, blianta ag iarraidh na fírinne sular foilsíodh a scéal in 2010. D'aimsigh iniúchadh in 2011 thart ar 120 cás dóchúil agus stad sé ansin de cheal acmhainní.
 
@@ -60,6 +64,7 @@ St Patrick's Guild told the Adoption Board in 1992 of 74 cases marked in its own
 = 2018 agus ina dhiaidh
 When the Guild's files passed to the child and family agency, Tusla, staff found the words "adopted from birth" on some of them. On 29 May 2018 the government announced 126 confirmed cases. The number later rose to 151. [illrep, mbhc]
 = Nuair a chuaigh comhaid an Guild chuig an ngníomhaireacht leanaí agus teaghlaigh, Tusla, fuair an fhoireann na focail "adopted from birth" ar chuid acu. Ar 29 Bealtaine 2018 d'fhógair an rialtas 126 chás deimhnithe. D'ardaigh an líon go 151 ina dhiaidh sin.
+!who zappone
 An independent review then checked a sample of other societies' files. Its report, published in March 2021, estimated that between 4900 and 18900 of the records held by Tusla might carry signs of an illegal registration, though such signs were not proof. It said the possible scale deserved further investigation. [shadow, illrep]
 = Sheiceáil athbhreithniú neamhspleách sampla de chomhaid cumann eile ansin. Mheas a thuarascáil, a foilsíodh i mí an Mhárta 2021, go bhféadfadh comharthaí de chlárú mídhleathach a bheith ar idir 4900 agus 18900 de na taifid atá ag Tusla, cé nár chruthúnas iad na comharthaí sin. Dúirt sí gur fiú an scála féideartha a fhiosrú tuilleadh.
 In September 2021 the Special Rapporteur, Conor O'Mahony, called for a dedicated tracing team, for the people affected to be told, and for a commission to establish the truth. The Birth Information and Tracing Act 2022 gave people who were illegally registered the same right to their records as adopted people. The scholars behind the Alternative Executive Summary say that the wider proposals have not been acted on. [illrep, a2022, alt]
@@ -67,7 +72,7 @@ In September 2021 the Special Rapporteur, Conor O'Mahony, called for a dedicated
 False registration was found in Northern Ireland too. The 2026 panel reported that some births at the northern homes had been falsely registered. [ni26]
 = Fuarthas clárú bréagach i dTuaisceart Éireann chomh maith. Thuairiscigh painéal 2026 gur cláraíodh roinnt breitheanna i dtithe an tuaiscirt go bréagach.
 
-@ records
+@ records dail
 # Opening the records
 = Na taifid á n-oscailt
 % How closed files became a public question: campaigns, inquiries, a State apology and the right to know.
@@ -86,16 +91,19 @@ Adopted people and mothers organised. The Adopted People's Association and, from
 = D'eagraigh daoine uchtaithe agus máithreacha iad féin. Bhrúigh an Adopted People's Association agus, ó 2007, an Adoption Rights Alliance ar son ceart dlí chun taifead. Osclaíodh clár deonach teagmhála in 2005, agus bhí beagnach 8000 duine air faoi dheireadh 2008.
 In Tuam a local historian, Catherine Corless, gathered the death certificates of the children who had died in the home and found no burial records for almost all of them. Her work became known across the world in 2014, and a Commission of Investigation was set up in 2015. In 2017 it confirmed that human remains lay in underground chambers on the site. [mbhc]
 = I dTuaim bhailigh staraí áitiúil, Catherine Corless, teastais bháis na leanaí a fuair bás sa teach agus ní bhfuair sí taifead adhlactha do bheagnach aon duine acu. Tháinig a cuid oibre chun solais ar fud an domhain in 2014, agus bunaíodh Coimisiún Imscrúdúcháin in 2015. In 2017 dheimhnigh sé go raibh taisí daonna i seomraí faoi thalamh ar an láthair.
+!img tuammap
 
 ## Report and apology
 = Tuarascáil agus leithscéal
 The Commission's report was published on 12 January 2021. The next day the Taoiseach, Micheál Martin, apologised in the Dáil on behalf of the State to the mothers and children who had been in the homes. Many survivors welcomed the apology and rejected the report, above all what it said about adoption and forced work. [mbhc, apol, alt]
 = Foilsíodh tuarascáil an Choimisiúin ar 12 Eanáir 2021. An lá dár gcionn ghabh an Taoiseach, Micheál Martin, leithscéal sa Dáil thar ceann an Stáit leis na máithreacha agus na leanaí a bhí sna tithe. Chuir go leor marthanóirí fáilte roimh an leithscéal agus dhiúltaigh siad don tuarascáil, go háirithe an méid a dúirt sí faoin uchtáil agus faoi obair éigeantach.
+!img dail
 
 ## The right to know, 2022
 = An ceart chun eolais, 2022
 The Birth Information and Tracing Act 2022 gave adopted people, and others separated from their parents as children, a full right to their birth certificate and early records. Records were opened to them on 3 October 2022. If a parent has asked for no contact, the person is told so in an information session, and is then given everything all the same. [a2022, aaireq]
 = Thug an tAcht um Fhaisnéis agus Rianú Breithe 2022 ceart iomlán do dhaoine uchtaithe, agus do dhaoine eile a scaradh óna dtuismitheoirí ina leanaí, chun a dteastais bhreithe agus a dtaifead luath. Osclaíodh na taifid dóibh ar 3 Deireadh Fómhair 2022. Má d'iarr tuismitheoir gan teagmháil a dhéanamh, insítear sin don duine i seisiún faisnéise, agus tugtar gach rud dó ina dhiaidh sin mar sin féin.
+!who martin ogorman
 
 ## Payments, and who was left out
 = Íocaíochtaí, agus cé a fágadh amach
@@ -115,8 +123,9 @@ The Act that sets up a public inquiry and a redress scheme became law on 7 Octob
 = Tuaim anois
 Excavation of the Tuam site began in the summer of 2025 under the Institutional Burials Act. By 4 December 2026 the remains of 130 infants had been recovered. Relatives can give DNA so that children may be identified. [a2022b, tuam26, odait]
 = Thosaigh tochailt láthair Thuama i samhradh 2025 faoin Acht um Adhlacthaí Institiúideacha. Faoin 4 Nollaig 2026 bhí taisí 130 naíonán aimsithe. Is féidir le gaolta DNA a thabhairt ionas go bhféadfaí leanaí a aithint.
+!img tuam plaque
 
-@ find
+@ find natarch
 # Finding records today
 = Taifid a aimsiú inniu
 % Which bodies hold what, north and south, and how to ask.
